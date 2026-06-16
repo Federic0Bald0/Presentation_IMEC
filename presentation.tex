@@ -1,0 +1,230 @@
+\documentclass[10pt]{beamer}
+
+\usetheme[progressbar=frametitle]{metropolis}
+\usepackage{appendixnumberbeamer}
+\usepackage{booktabs}
+\usepackage[scale=2]{ccicons}
+\usepackage{pgfplots}
+\usepgfplotslibrary{dateplot}
+\usepackage{tikz}
+\usepackage{xspace}
+
+\newcommand{\themename}{\textbf{\textsc{metropolis}}\xspace}
+
+% ── Timeline accent (swap to \colorlet{tlacc}{mLightBrown} to match theme) ──
+\definecolor{tlacc}{HTML}{D14726}
+
+% \mktimeline{<step>}  1..4
+% active = large filled dot   |   past = small faded dot   |   future = ghost
+\newcommand{\mktimeline}[1]{%
+\begin{tikzpicture}[font=\sffamily]
+  \draw[gray!25, line width=0.7pt] (0,0.3) -- (0,-5.1);
+
+  %── Node 1: PhD Bologna ──────────────────────────────────
+  \ifnum#1=1
+    \fill[tlacc](0,0) circle(5pt);
+    \node[anchor=west,text=tlacc,font=\scriptsize\bfseries]
+      at(.22,.22){2019\,--\,2023};
+    \node[anchor=west,text=black,font=\scriptsize\bfseries]
+      at(.22,0){PhD Researcher};
+    \node[anchor=west,text=black!60,font=\tiny]
+      at(.22,-.20){Università di Bologna};
+  \else
+    \fill[gray!35](0,0) circle(3pt);
+    \draw[gray!40,line width=0.4pt](0,0) circle(3pt);
+    \node[anchor=west,text=gray!55,font=\tiny,opacity=.65]
+      at(.16,.12){2019--23};
+    \node[anchor=west,text=gray!55,font=\tiny,opacity=.65]
+      at(.16,-.12){PhD · Bologna};
+  \fi
+
+  %── Node 2: Visiting INSERM ──────────────────────────────
+  \ifnum#1=2
+    \fill[tlacc](0,-1.7) circle(5pt);
+    \node[anchor=west,text=tlacc,font=\scriptsize\bfseries]
+      at(.22,-1.48){2022\,--\,2023};
+    \node[anchor=west,text=black,font=\scriptsize\bfseries]
+      at(.22,-1.70){Visiting Researcher};
+    \node[anchor=west,text=black!60,font=\tiny]
+      at(.22,-1.90){INSERM · Sorbonne, Paris};
+  \else
+    \ifnum#1>2
+      \fill[gray!35](0,-1.7) circle(3pt);
+      \draw[gray!40,line width=0.4pt](0,-1.7) circle(3pt);
+      \node[anchor=west,text=gray!55,font=\tiny,opacity=.65]
+        at(.16,-1.58){2022--23};
+      \node[anchor=west,text=gray!55,font=\tiny,opacity=.65]
+        at(.16,-1.82){Visiting · Paris};
+    \else
+      \fill[gray!15](0,-1.7) circle(3pt);
+      \draw[gray!20,line width=0.4pt](0,-1.7) circle(3pt);
+      \node[anchor=west,text=gray!30,font=\tiny,opacity=.30]
+        at(.16,-1.58){2022--23};
+      \node[anchor=west,text=gray!30,font=\tiny,opacity=.30]
+        at(.16,-1.82){Visiting · Paris};
+    \fi
+  \fi
+
+  %── Node 3: Postdoc Bologna + INSERM ─────────────────────
+  \ifnum#1=3
+    \fill[tlacc](0,-3.4) circle(5pt);
+    \node[anchor=west,text=tlacc,font=\scriptsize\bfseries]
+      at(.22,-3.18){2023\,--\,present};
+    \node[anchor=west,text=black,font=\scriptsize\bfseries]
+      at(.22,-3.40){Postdoc Researcher};
+    \node[anchor=west,text=black!60,font=\tiny]
+      at(.22,-3.60){Bologna $\to$ INSERM, Paris};
+  \else
+    \ifnum#1>3
+      \fill[gray!35](0,-3.4) circle(3pt);
+      \draw[gray!40,line width=0.4pt](0,-3.4) circle(3pt);
+      \node[anchor=west,text=gray!55,font=\tiny,opacity=.65]
+        at(.16,-3.28){2023--};
+      \node[anchor=west,text=gray!55,font=\tiny,opacity=.65]
+        at(.16,-3.52){Postdoc · Paris};
+    \else
+      \fill[gray!15](0,-3.4) circle(3pt);
+      \draw[gray!20,line width=0.4pt](0,-3.4) circle(3pt);
+      \node[anchor=west,text=gray!30,font=\tiny,opacity=.30]
+        at(.16,-3.28){2023--};
+      \node[anchor=west,text=gray!30,font=\tiny,opacity=.30]
+        at(.16,-3.52){Postdoc · Paris};
+    \fi
+  \fi
+
+  %── Node 4: imec AI Labs ─────────────────────────────────
+  \ifnum#1=4
+    \fill[tlacc](0,-5.1) circle(5pt);
+    \node[anchor=west,text=tlacc,font=\scriptsize\bfseries]
+      at(.22,-5.10){next};
+    % \node[anchor=west,text=black,font=\scriptsize\bfseries]
+    %   at(.22,-5.10){};
+    % \node[anchor=west,text=black!60,font=\tiny]
+    %   at(.22,-5.30){};
+  \else
+    \fill[gray!15](0,-5.1) circle(3pt);
+    \draw[gray!20,line width=0.4pt](0,-5.1) circle(3pt);
+    \node[anchor=west,text=gray!30,font=\tiny,opacity=.30]
+      at(.16,-5.10){next};
+    \node[anchor=west,text=gray!30,font=\tiny,opacity=.30]
+      at(.16,-5.22){};
+  \fi
+\end{tikzpicture}%
+}
+
+\title{Metropolis}
+\subtitle{A modern beamer theme}
+\date{June 2026}
+\author{Federico Baldo}
+\institute{imec AI Labs}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}[fragile]{Who am I?}
+\only<1-2>{
+  I am Federico, I come from Italy, but this is not my defining feature \dots
+  \vspace{0.3cm}
+
+  \visible<2>{
+  \begin{center}
+    \includegraphics[width=0.6\columnwidth]{img/dj.jpeg}
+    
+    \dots my cat is
+  \end{center}
+  }
+}
+\end{frame}
+
+% ── Timeline 1 → Constrained Deep Learning ───────────────────
+\begin{frame}[fragile]{Timeline}
+  \begin{columns}[c]
+    \begin{column}{0.38\textwidth}
+      \mktimeline{1}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+    %   {\small\textcolor{tlacc}{\textsc{section 1}}}\\[0.5em]
+      {\large\textbf{Constrained Deep Learning}}\\[0.7em]
+      {\small\itshape Making models respect what we know.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Constrained Deep Learning}
+  placeholder
+\end{frame}
+
+% ── Timeline 2 → Epidemic Forecasting ────────────────────────
+\begin{frame}[fragile]{Timeline}
+  \begin{columns}[c]
+    \begin{column}{0.38\textwidth}
+      \mktimeline{2}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+    %   {\small\textcolor{tlacc}{\textsc{section 2}}}\\[0.5em]
+      {\large\textbf{Deep Learning for\\[0.2em]Epidemic Forecasting}}\\[0.7em]
+      {\small\itshape From physics-informed DL to policy evaluation.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Deep Learning for Epidemics Forecasting}
+  placeholder
+\end{frame}
+
+% ── Timeline 3 → Causal Inference & Discovery ────────────────
+\begin{frame}[fragile]{Timeline}
+  \begin{columns}[c]
+    \begin{column}{0.38\textwidth}
+      \mktimeline{3}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+    %   {\small\textcolor{tlacc}{\textsc{section 3}}}\\[0.5em]
+      {\large\textbf{Causal Inference\\[0.2em]\& Discovery}}\\[0.7em]
+      {\small\itshape Following the problem to its root.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Causal Inference}
+  placeholder
+\end{frame}
+
+\begin{frame}[fragile]{Causal Discovery}
+  placeholder
+\end{frame}
+
+\begin{frame}[fragile]{Federated Causal Discovery}
+  placeholder
+\end{frame}
+
+\begin{frame}[fragile]{Identifying Causal Order with Textual Data}
+  placeholder
+\end{frame}
+
+% ── Timeline 4 → Vision ───────────────────────────────────────
+\begin{frame}[fragile]{Timeline}
+  \begin{columns}[c]
+    \begin{column}{0.38\textwidth}
+      \mktimeline{4}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+    %   {\small\textcolor{tlacc}{\textsc{section 4}}}\\[0.5em]
+      {\large\textbf{Where I am going?}}\\[0.7em]
+      {\small\itshape Reliable reasoning for healthcare AI.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Where I am going?}
+  placeholder
+\end{frame}
+
+{\setbeamercolor{palette primary}{fg=black, bg=yellow}
+\begin{frame}[standout]
+  Questions?
+\end{frame}
+}
+
+\end{document}
