@@ -1,0 +1,507 @@
+% % ====================================================================
+% % SLIDE 1 — the ladder of causation
+% % ====================================================================
+% \begin{frame}{The ladder of causation}
+
+% \begin{columns}[c]
+% \column{0.52\textwidth}
+% \centering
+% \begin{tikzpicture}[
+%     rung/.style={rounded corners=2pt, font=\footnotesize, align=left,
+%                  text width=42mm, minimum height=11mm, inner sep=4pt},
+%     r1/.style={rung, draw=teal, fill=teal!10, text=teal!140!black},
+%     r2/.style={rung, draw=amber, fill=amber!12, text=amber!140!black},
+%     r3/.style={rung, draw=coral, fill=coral!10, text=coral!140!black}]
+%   \node[r1] (a) {\textbf{1. Association}\\[1pt]
+%         {\scriptsize seeing --- $P(y\mid x)$}};
+%   \node[r2, above=4mm of a] (b) {\textbf{2. Intervention}\\[1pt]
+%         {\scriptsize doing --- $P(y\mid do(x))$}};
+%   \node[r3, above=4mm of b] (c) {\textbf{3. Counterfactual}\\[1pt]
+%         {\scriptsize imagining --- $P(y_x\mid x',y')$}};
+%   \draw[flow] (a) -- (b);
+%   \draw[flow] (b) -- (c);
+% \end{tikzpicture}
+
+% \column{0.48\textwidth}
+% \small
+% Pearl's hierarchy ranks questions by what they require, not by difficulty of
+% computation.
+
+% \smallskip
+% {\footnotesize
+% $\bullet$ \textbf{Seeing}: how does observing $X$ change my belief about $Y$?\\
+% $\bullet$ \textbf{Doing}: what happens to $Y$ if I \emph{set} $X$ by intervention?\\
+% $\bullet$ \textbf{Imagining}: what \emph{would} have happened had $X$ been
+% different?}
+
+% \smallskip
+% {\footnotesize\color{softgray}Each rung needs assumptions the rung below
+% cannot supply. Data alone lives on rung 1.}
+% \end{columns}
+
+% \end{frame}
+
+\begin{frame}{The Ladder of Causation}
+
+\centering
+
+Pearl's hierarchy ranks questions by what they \emph{require}.
+
+\includegraphics[width=0.95\textwidth]{img/ladder.png}
+
+\visible<2>{\alert{To go up the ladder you need assumptions!}}
+
+\end{frame}
+
+
+\begin{frame}{Why correlation is not enough: The Simpson Paradox}
+
+	In a study, we measure weekly exercise and cholesterol levels for various age groups.
+
+	\vspace{1em}
+
+	\begin{minipage}[t]{0.45\textwidth}
+		\centering
+		\parbox[c][4cm][c]{\linewidth}{\centering
+			\includegraphics[width=0.8\linewidth]{img/simpson.jpg}}
+
+		\vspace{0.6em}
+		\visible<2->{{\scriptsize\color{softgray}Age acts as \alert{confounder}.}}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.45\textwidth}
+		\centering
+		\parbox[c][4cm][c]{\linewidth}{\centering
+			\visible<3->{%
+			\begin{tikzpicture}[
+				vnode/.style={rectangle, rounded corners=3pt, draw=imecBlue, fill=imecBlue!10,
+					text=imecBlue!140!black, font=\footnotesize,
+					inner sep=2pt, minimum width=15mm, minimum height=7mm}]
+				\node[vnode] (x) {Exercise};
+				\node[vnode, right=14mm of x] (y) {Cholesterol};
+				\node[vnode, above=9mm of $(x)!0.5!(y)$] (z) {Age};
+				\draw[flow] (x) -- node[below,font=\tiny]{?} (y);
+				\draw[flow] (z) -- (x);
+				\draw[flow] (z) -- (y);
+			\end{tikzpicture}}}
+
+		\vspace{0.6em}
+		\visible<3->{{\scriptsize\color{softgray}We can describe graphically what is happening through a \alert{Causal Graph}.}}
+	\end{minipage}
+
+\end{frame}
+
+% ====================================================================
+% SLIDE 2 — why association is not enough
+% ====================================================================
+% \begin{frame}{Why correlation is not enough}
+
+% \small Same data, opposite conclusions --- depending on a variable you may
+% not have drawn.
+
+% \vspace{3mm}
+% \begin{columns}[T]
+% \column{0.5\textwidth}
+% \centering\textbf{\footnotesize Simpson's paradox}\\[2mm]
+% \begin{tikzpicture}[scale=0.9]
+%   \draw[->,softgray] (0,0) -- (4,0) node[right,font=\tiny]{exercise};
+%   \draw[->,softgray] (0,0) -- (0,2.6) node[above,font=\tiny]{cholesterol};
+%   \foreach \dx in {0,1,2} {
+%     \draw[teal, thick] (\dx*0.9+0.2,0.4+\dx*0.55) -- (\dx*0.9+1.0,0.1+\dx*0.55);
+%   }
+%   \draw[coral, thick, dashed] (0.3,0.4) -- (3.6,2.2);
+%   \node[font=\tiny, text=teal!140!black, align=left]
+%         at (2.6,0.45) {within age\\groups: $\downarrow$};
+%   \node[font=\tiny, text=coral!140!black] at (1.2,2.2) {pooled: $\uparrow$};
+% \end{tikzpicture}\\[1mm]
+% {\scriptsize\color{softgray}Age confounds the exercise--cholesterol link.}
+
+% \column{0.5\textwidth}
+% \centering\textbf{\footnotesize The fix: a causal model}\\[2mm]
+% \begin{tikzpicture}[node distance=8mm,
+%     vnode/.style={circle, draw=imecBlue, fill=imecBlue!10,
+%                   text=imecBlue!140!black, font=\small, minimum size=8mm,
+%                   inner sep=1pt}]
+%   \node[vnode] (x) {X};
+%   \node[vnode, right=18mm of x] (y) {Y};
+%   \node[vnode, above=8mm of $(x)!0.5!(y)$] (z) {Z};
+%   \draw[flow] (x) -- node[below,font=\tiny]{?} (y);
+%   \draw[flow] (z) -- (x);
+%   \draw[flow] (z) -- (y);
+%   \node[font=\tiny, text=softgray, below=1mm of x] {exercise};
+%   \node[font=\tiny, text=softgray, below=1mm of y] {cholesterol};
+%   \node[font=\tiny, text=softgray, above=0.5mm of z] {age};
+% \end{tikzpicture}\\[1mm]
+% {\scriptsize\color{softgray}The graph says which variable to adjust for.}
+% \end{columns}
+
+% \vspace{2mm}
+% \centering{\footnotesize\color{softgray}A correlation can flip sign once a
+% \alert{confounder} is accounted for --- the data cannot warn you on its own.}
+
+% \end{frame}
+
+% ====================================================================
+% SLIDE 3 — the do-operator
+% ====================================================================
+
+\begin{frame}{Structural Causal Models: Seeing vs Doing}
+
+	A \alert{Structural Causal Model (SCM)} writes each variable as a function of its
+	direct causes plus some independent noise.
+
+	\vspace{0.5cm}
+
+	% \visible<2->{Intervening with $do(X=x)$ \alert{replaces} the equation for $X$,
+	% cutting the arrow from $Z$.}
+	
+	% \vspace{1em}
+
+	\begin{minipage}[c]{0.52\textwidth}
+		\centering
+		\only<1-2>{$\begin{aligned}
+			Z &:= f_Z(\xi_Z) \\[4pt]
+			X &:= f_X(Z,\, \xi_X) \\[4pt]
+			Y &:= f_Y(Z,\, X,\, \xi_Y)
+		\end{aligned}$}%
+		\only<3->{$\begin{aligned}
+			Z &:= f_Z(\xi_Z) \\[4pt]
+			X &:= {\color{coral}x} \\[4pt]
+			Y &:= f_Y(Z,\, X,\, \xi_Y)
+		\end{aligned}$}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[c]{0.42\textwidth}
+		\centering
+		\only<1-2>{%
+		\begin{tikzpicture}[node distance=10mm,
+			vnode/.style={circle, draw=imecBlue, fill=imecBlue!10,
+				text=imecBlue!140!black, font=\small, minimum size=8mm,
+				inner sep=1pt}]
+			\node[vnode] (z) {Z};
+			\node[vnode, below left=8mm and 5mm of z] (x) {X};
+			\node[vnode, below right=8mm and 5mm of z] (y) {Y};
+			\draw[flow] (z) -- (x);
+			\draw[flow] (z) -- (y);
+			\draw[flow] (x) -- (y);
+            \only<2>{\node at (1, 0) (ast) {*};}
+		\end{tikzpicture}%
+
+        {\scriptsize \color{softgray} \alert{Seeing}: $P(Y\mid X=x)$.}
+        }
+		\only<3->{%
+		\begin{tikzpicture}[node distance=10mm,
+			vnode/.style={circle, draw=imecBlue, fill=imecBlue!10,
+				text=imecBlue!140!black, font=\small, minimum size=8mm,
+				inner sep=1pt}]
+			\node[vnode] (z) {Z};
+			\node[vnode, below left=8mm and 5mm of z] (x) {X};
+			\node[vnode, below right=8mm and 5mm of z] (y) {Y};
+			\draw[flow] (z) -- (y);
+			\draw[flow] (x) -- (y);
+			\draw[densely dashed, softgray] (z) -- (x);
+			\node[coral, font=\small\bfseries]
+				at ($(z)!0.5!(x)+(-2.5mm,1mm)$) {$\times$};
+		\end{tikzpicture}
+
+        {\scriptsize \color{softgray} \alert{Doing}: $P(Y\mid do(X=x))$.}
+        }
+	\end{minipage}
+
+    \visible<4->{
+    \vspace{0.5cm}
+    \centering
+    Can we express $P(Y\mid do(x))$ using $P$ over observed data? \visible<5>{\\\alert{Yes, if we know confounders}
+    $$ P(Y\mid do(x)) = \sum_z P(Y\mid X, Z=z) P(Z = z) $$
+    }
+    }
+    \only<2>{
+        \vfill 
+        {\footnotesize \alert{Assumption}: The graph is a Directed Acyclic Graph (DAG)}
+    }
+
+
+\end{frame}
+
+% \begin{frame}{Seeing vs.\ Doing}
+
+% \begin{columns}[T]
+% \column{0.5\textwidth}
+% \centering\textbf{\footnotesize Observe} $P(Y\mid X=x)$\\[3mm]
+% \begin{tikzpicture}[node distance=10mm,
+%     vnode/.style={circle, draw=imecBlue, fill=imecBlue!10,
+%                   text=imecBlue!140!black, font=\small, minimum size=8mm,
+%                   inner sep=1pt}]
+%   \node[vnode] (z) {Z};
+%   \node[vnode, below left=8mm and 5mm of z] (x) {X};
+%   \node[vnode, below right=8mm and 5mm of z] (y) {Y};
+%   \draw[flow] (z) -- (x);
+%   \draw[flow] (z) -- (y);
+%   \draw[flow] (x) -- (y);
+% \end{tikzpicture}\\[2mm]
+% {\scriptsize\color{softgray}$X$ still influenced by its causes $Z$.}
+
+% \column{0.5\textwidth}
+% \visible<2->{
+% \centering\textbf{\footnotesize Intervene} $P(Y\mid do(X=x))$\\[3mm]
+% \begin{tikzpicture}[node distance=10mm,
+%     vnode/.style={circle, draw=imecBlue, fill=imecBlue!10,
+%                   text=imecBlue!140!black, font=\small, minimum size=8mm,
+%                   inner sep=1pt}]
+%   \node[vnode] (z) {Z};
+%   \node[vnode, below left=8mm and 5mm of z] (x) {X};
+%   \node[vnode, below right=8mm and 5mm of z] (y) {Y};
+%   \draw[flow, draw=coral] (z) -- (y);
+%   \draw[flow, draw=coral] (x) -- (y);
+%   \draw[densely dashed, softgray] (z) -- (x);
+%   \node[coral, font=\small\bfseries] at ($(z)!0.5!(x)+(-2.5mm,1mm)$) {$\times$};
+% \end{tikzpicture}\\[2mm]
+% {\scriptsize\color{softgray}$do(x)$ \alert{cuts} all arrows into $X$:
+% we set it, nothing else explains it.}
+% }
+% \end{columns}
+
+% \visible<3->{
+% \vspace{3mm}
+% The whole problem of causal inference: express $P(Y\mid do(x))$ using $P$ over observed data:
+% $$ P(Y\mid do(x)) = \sum_z P(Y\mid X, Z=z) P(Z = z) $$
+% }
+
+% \end{frame}
+
+% ====================================================================
+% SLIDE 4 — causal discovery
+% ====================================================================
+\begin{frame}{Causal Discovery}
+
+The graph can be drawn by experts, but often it is not possible: \\ 
+\textbf{Causal discovery} tries to \emph{recover} it from data $+$ assumptions.
+
+
+
+\vspace{3mm}
+\begin{columns}[c]
+\column{0.46\textwidth}
+\centering
+% \begin{tikzpicture}[node distance=7mm]
+%   \node[font=\footnotesize, text=softgray] (data) {data $+$ independence tests};
+%   \node[draw=imecBlue, fill=imecBlue!8, rounded corners, font=\footnotesize,
+%         text=imecBlue!140!black, below=5mm of data, text width=34mm,
+%         align=center, inner sep=4pt] (skel)
+%         {skeleton\\{\scriptsize which pairs are linked}};
+%   \node[draw=coral, fill=coral!8, rounded corners, font=\footnotesize,
+%         text=coral!140!black, below=5mm of skel, text width=34mm,
+%         align=center, inner sep=4pt] (orient)
+%         {orient edges\\{\scriptsize where possible}};
+%   \draw[flow] (data) -- (skel);
+%   \draw[flow] (skel) -- (orient);
+% \end{tikzpicture}
+\visible<3->{
+\begin{tikzpicture}[node distance=10mm,
+    vnode/.style={circle, draw=imecBlue, fill=imecBlue!10,
+                  text=imecBlue!140!black, font=\small, minimum size=8mm,
+                  inner sep=1pt}]
+  % Top: unshielded collider at C (A -> C <- B, A and B not adjacent)
+  \node[vnode] (a) {A};
+  \node[vnode, right=20mm of a] (b) {B};
+  \node[vnode, below=14mm of $(a)!0.5!(b)$] (c) {C};
+  
+
+  % Bottom: shielded collider at E (C -> E <- D, C and D adjacent)
+  \node[vnode, below=28mm of a] (e) {E};
+  \node[vnode, below=28mm of b] (d) {D};
+  
+  \only<3>{
+  \draw[flow] (a) -- (c);
+  \draw[flow] (b) -- (c);
+  \draw[flow] (c) -- (d);   % shielding edge
+  \draw[flow] (c) -- (e);
+  \draw[flow] (d) -- (e);
+  }
+  \only<4->{
+  \draw[flow, draw opacity=0.3, fill opacity=0.3] (a) -- (c);
+  \draw[-, thick] (a) -- (c);
+  \draw[flow, draw opacity=0.3, fill opacity=0.3] (b) -- (c);
+  \draw[-, thick] (b) -- (c);
+  \draw[flow, draw opacity=0.3, fill opacity=0.3] (c) -- (d);
+  \draw[-, thick] (c) -- (d);
+  \draw[flow, draw opacity=0.3, fill opacity=0.3] (c) -- (e);
+  \draw[-, thick] (c) -- (e);
+  \draw[flow, draw opacity=0.3, fill opacity=0.3] (d) -- (e);
+  \draw[-, thick] (d) -- (e);
+  }
+  \only<5->{
+  \draw[flow] (a) -- (c);
+  \draw[flow] (b) -- (c);
+  }
+\end{tikzpicture}
+}
+\column{0.54\textwidth}
+% \small\textbf{Families of methods}
+% \smallskip
+\visible<2->{
+\textbf{Constraint-based}: run conditional-independence tests, keep graphs consistent with them:
+$$ \text{Skeleton} + \text{v-structures}$$
+}
+% {\footnotesize
+% $\bullet$ \\
+% $\bullet$ \textbf{Score-based}: search graphs, score how well each fits\\
+% $\bullet$ \textbf{Noise-based}: exploit asymmetries in the noise structure}
+
+\end{columns}
+
+\visible<6>{
+\smallskip
+{\color{softgray}Often only an \alert{equivalence class} is
+recoverable: several graphs fit the same data equally well.}
+}
+\end{frame}
+
+
+\begin{frame}{My Contributions}
+
+\begin{columns}[c]
+
+% ===================== LEFT COLUMN: federated hospitals =====================
+\column{0.46\textwidth}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    varnode/.style={circle, draw, thick, minimum size=0.7cm, font=\small, inner sep=2pt},
+    hospital_box/.style={draw, rounded corners=8pt, thick, inner sep=14pt, fill=blue!5},
+    server_box/.style={draw, rounded corners=8pt, thick, inner sep=14pt, fill=orange!5, dashed},
+    causal_arrow/.style={->, >=Stealth, thick},
+    federated_arrow/.style={<->, >=Stealth, thick, dashed, gray},
+    label_style/.style={font=\bfseries\small}
+    ]
+    % fixed bounding box so the figure never jumps between overlays
+    \useasboundingbox (-1.0,2.2) rectangle (7.8,-6.9);
+
+    % ----- HOSPITAL 1 (left) -----
+    \node[varnode, fill=blue!15] (h1_X1) at (0, 0)     {$X_1$};
+    \node[varnode, fill=blue!15] (h1_X2) at (1.6, 0)   {$X_2$};
+    \node[varnode, fill=blue!15] (h1_X3) at (0.8,-1.5) {$X_3$};
+    \draw[causal_arrow] (h1_X1) -- (h1_X2);
+    \draw[causal_arrow] (h1_X2) -- (h1_X3);
+    \draw[causal_arrow] (h1_X1) -- (h1_X3);
+    \begin{pgfonlayer}{background}
+      \node[hospital_box, fit=(h1_X1)(h1_X2)(h1_X3)] (hop1_box) {};
+    \end{pgfonlayer}
+    \node[above=0.1cm of hop1_box.north, anchor=south]
+      {\includegraphics[width=1.2cm, keepaspectratio]{img/hop_1.png}};
+
+    % ----- HOSPITAL 2 (right) -----
+    \node[varnode, fill=green!20] (h2_X1) at (5.2, 0)   {$X_1$};
+    \node[varnode, fill=green!20] (h2_X2) at (6.8, 0)   {$X_2$};
+    \node[varnode, fill=green!20] (h2_X3) at (6.0,-1.5) {$X_3$};
+    \draw[causal_arrow] (h2_X1) -- (h2_X2);
+    \draw[causal_arrow] (h2_X2) -- (h2_X3);
+    \draw[causal_arrow] (h2_X1) -- (h2_X3);
+    \begin{pgfonlayer}{background}
+      \node[hospital_box, fill=green!5, fit=(h2_X1)(h2_X2)(h2_X3)] (hop2_box) {};
+    \end{pgfonlayer}
+    \node[above=0.1cm of hop2_box.north, anchor=south]
+      {\includegraphics[width=1.2cm, keepaspectratio]{img/hop_2.png}};
+
+    % ----- CENTRAL SERVER (box + question mark only) -----
+    \node[server_box, minimum width=3.2cm, minimum height=1.6cm,
+          label={[label_style, orange!80!black]above:Central Server}]
+          (server_box) at (3.4,-5.0) {};
+    \node[font=\fontsize{48}{48}\selectfont\bfseries, red!70!black, opacity=0.75]
+          at (server_box.center) {?};
+
+    % ----- federated links + privacy locks -----
+    \draw[federated_arrow, line width=1pt, blue!60]
+      (hop1_box.south) -- ++(0,-0.3) -- (server_box.north west);
+    \draw[federated_arrow, line width=1pt, green!60!black]
+      (hop2_box.south) -- ++(0,-0.3) -- (server_box.north east);
+    \visible<2->{
+      \node at ($(hop1_box.south)!0.5!(server_box.north west)+(0,0.15)$)
+        {\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}};
+      \node at ($(hop2_box.south)!0.5!(server_box.north east)+(0,0.15)$)
+        {\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}};
+    }
+\end{tikzpicture}%
+}
+
+% ===================== RIGHT COLUMN: LLM -> causal graph =====================
+\column{0.54\textwidth}
+\centering
+
+% --- Step 1: the question ---
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+  \node[minimum height=0.5cm, minimum width=1.5cm, draw] (A) at (0,0) {LLM};
+  \node[minimum height=0.5cm, minimum width=2cm, draw] (gra) at (3,0) {Causal graph};
+  \draw[->, >=latex, dashed] (A) -- (gra);
+\end{tikzpicture}%
+}
+
+\vspace{1.2em}
+
+% --- Step 2: the inferred graph (revealed on slide 2) ---
+\visible<2->{%
+\resizebox{0.85\columnwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+  \node[draw, rounded corners=2pt, minimum width=4.2cm, minimum height=2.2cm] (box) {};
+  \node[inner sep=1.2pt] (x1) at ($(box.center)+(-1.3cm,-0.5cm)$) {Exercise};
+  \node[inner sep=1.2pt] (x2) at ($(box.center)+(1.2cm,-0.5cm)$) {Heart attack};
+  \node[inner sep=1.2pt] (x3) at ($(box.center)+(0,0.6cm)$) {Obesity};
+  \draw[->, thick] (x1) -- (x3);
+  \draw[->, thick] (x3) -- (x2);
+\end{tikzpicture}%
+}}
+
+\vspace{1em}
+
+% --- Step 3: the ground-truth narrative (revealed on slide 3) ---
+\visible<3->{%
+{\tiny\itshape Bob's uncle had a heart attack. The doctor said the cause was
+lack of exercise, which led to obesity, which caused the heart attack ---
+with no direct effect of inactivity once obesity is accounted for.\par}}
+
+\end{columns}
+
+\end{frame}
+
+% % ====================================================================
+% % SLIDE 5 — why it matters
+% % ====================================================================
+% \begin{frame}{Why this matters here}
+
+% \begin{columns}[c]
+% \column{0.46\textwidth}
+% \centering
+% \begin{tikzpicture}[
+%     box/.style={rounded corners=2pt, font=\footnotesize, align=center,
+%                 text width=40mm, minimum height=10mm, inner sep=4pt}]
+%   \node[box, draw=teal, fill=teal!10, text=teal!140!black] (b1)
+%         {\textbf{Bayesian networks}\\{\scriptsize prediction}};
+%   \node[box, draw=amber, fill=amber!12, text=amber!140!black,
+%         above=4mm of b1] (b2)
+%         {\textbf{Causal graphs}\\{\scriptsize reasoning $+$ discovery}};
+%   \node[box, draw=coral, fill=coral!10, text=coral!140!black,
+%         above=4mm of b2] (b3)
+%         {\textbf{SCMs}\\{\scriptsize counterfactuals, mediation}};
+%   \draw[flow] (b1) -- (b2);
+%   \draw[flow] (b2) -- (b3);
+% \end{tikzpicture}
+
+% \column{0.54\textwidth}
+% \small Three tiers of tools, matching the three rungs of the ladder.
+
+% \smallskip
+% {\footnotesize
+% $\bullet$ Prediction needs only associations\\
+% $\bullet$ \textbf{Policy questions} --- ``what if we intervene?'' --- need at
+% least a causal graph\\
+% $\bullet$ Counterfactuals (``what would have happened?'') need a full
+% structural model}
+
+% \smallskip
+% {\footnotesize\color{softgray}For decision support in health, the question is
+% almost always on rung 2 or 3 --- which is why forecasting alone is not
+% enough.}
+% \end{columns}
+
+% \end{frame}

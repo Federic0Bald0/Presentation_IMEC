@@ -1,0 +1,608 @@
+\begin{frame}{Transfer Learning for Epidemic Forecasting}
+
+% % ---------------- Renewal equation in a nutshell ----------------
+% {\footnotesize\textbf{Renewal equation in a nutshell.} New infections from
+% past ones, re-transmitting at rate $R_t$ over a generation time $\omega$.}
+
+% \vspace{0.5mm}
+
+% % ---------------- The equation with labelled brackets (2-step) ----------------
+% \begin{center}
+% \begin{minipage}[t][23mm][t]{\textwidth}
+% \centering
+% \begin{tikzpicture}[node distance=4mm,
+%     brace/.style={decorate, decoration={brace, amplitude=4pt, mirror},
+%                   thin, softgray},
+%     blab/.style={font=\tiny, text=softgray, align=center}]
+%   \node (lhs) {$I(t)=$};
+%   \node[right=0.5mm of lhs] (R) {$R_t$};
+%   \node[right=0.5mm of R] (sum) {$\displaystyle\sum_{s=l}^{t-1}$};
+%   \node[right=2mm of sum] (mid) {$I(t-s)$};
+%   \node[right=2mm of mid] (w) {$\omega(X_s)$};
+
+%   \draw[brace] ($(lhs.south west)+(0,-1mm)$) -- ($(lhs.south east)+(0,-1mm)$);
+%   \node[blab, below=3mm of lhs] {new\\infections};
+%   \draw[brace] ($(R.south west)+(0,-1mm)$) -- ($(R.south east)+(0,-1mm)$);
+%   \node[blab, below=3mm of R] {reproduction\\$R_t$};
+%   \draw[brace] ($(mid.south west)+(0,-1mm)$) -- ($(mid.south east)+(0,-1mm)$);
+%   \node[blab, below=3mm of mid] {past\\infections};
+%   \draw[brace] ($(w.south west)+(0,-1mm)$) -- ($(w.south east)+(0,-1mm)$);
+%   \node[blab, below=3mm of w] {generation\\time $\omega$};
+
+%   \only<2>{
+%     \begin{scope}[on background layer]
+%       \node[rbox, fit=(R), inner sep=2.5pt] (Rb) {};
+%       \node[rbox, fit=(w), inner sep=2.5pt] (wb) {};
+%     \end{scope}
+%     \node[netbox, below=10mm of R, font=\tiny, minimum width=16mm] (nnR)
+%           {NN $R_\theta$};
+%     \node[netbox, below=10mm of w, font=\tiny, minimum width=16mm] (nnW)
+%           {NN $\omega_\psi$};
+%     \draw[flow] (nnR) to[bend left=10] (Rb);
+%     \draw[flow] (nnW) to[bend right=10] (wb);
+%   }
+% \end{tikzpicture}
+% \end{minipage}
+% \end{center}
+
+% % \vspace{0.5mm}
+% % \hrule
+% % \vspace{1mm}
+% \visible<3>{
+% ---------------- Transfer learning visualization ----------------
+{\bf Transfer (MAML).} Meta-learn across regions, adapt to a
+new outbreak from little data.
+
+\vspace{2mm}
+
+\begin{center}
+
+\begin{tikzpicture}[
+    reg/.style={rounded corners=2pt, draw=teal, fill=teal!10,
+                text=teal!140!black, font=\tiny, minimum width=11mm,
+                minimum height=5mm, align=center, inner sep=2pt},
+    meta/.style={rounded corners=2pt, draw=imecBlue, fill=imecBlue!12,
+                 text=imecBlue!140!black, font=\footnotesize,
+                 minimum width=20mm, minimum height=8mm, align=center},
+    tgt/.style={rounded corners=2pt, draw=coral, fill=coral!10,
+                text=coral!140!black, font=\tiny, minimum width=13mm,
+                minimum height=7mm, align=center},
+    flow/.style={-{Stealth[length=2mm]}, thick, softgray}]
+
+  \node[reg] (r1) {Region 1};
+  \node[reg, below=1.5mm of r1] (r2) {Region 2};
+  \node[reg, below=1.5mm of r2] (r3) {Region $k$};
+
+  \node[meta, right=14mm of r2] (meta) {Meta-learned\\initialisation};
+  \node[tgt, right=16mm of meta] (tgt) {New region};
+  \node[reg, right=10mm of tgt, fill=coral!5, draw=coral,
+        text=coral!140!black] (fc) {forecast};
+
+  \draw[flow] (r1) -- (meta);
+  \draw[flow] (r2) -- (meta);
+  \draw[flow] (r3) -- (meta);
+  \draw[flow] (meta) -- node[above, font=\tiny, text=softgray]
+        {fine-tune} (tgt);
+  \draw[flow] (tgt) -- (fc);
+
+\end{tikzpicture}
+\end{center}
+
+
+\smallskip
+
+\textbf{Influcast Project}: Hub aggregating multi-team epidemiological forecasts for acute respiratory infections at national and regional levels
+
+\end{frame}
+
+\begin{frame}{Collaborative Forecasting of Influenza in Italy}
+    \only<1>{
+    \small
+    Forecast for Italy with a 4 weeks horizon: predicting the peak.
+    \includegraphics[width=\textwidth]{img/italy_up.png}
+    }
+    \only<2>{
+    \small
+    Forecast for Italy with a 4 weeks horizon: predicting the descent.
+    \includegraphics[width=\textwidth]{img/italy_desc.png}
+    }
+    \only<3>{
+    \small
+    Forecast for Marche region with a 4 weeks horizon: predicting the peak.
+    \includegraphics[width=\textwidth]{img/marche_up.png}
+    }
+    \only<4>{
+    \small
+    Forecast for Marche region with a 4 weeks horizon: predicting the descent.
+    \includegraphics[width=\textwidth]{img/marche_desc.png}
+    }
+
+
+\vspace{2mm}
+\vfill
+{\tiny\raggedright
+\noindent Fiandrino, S., Bizzotto, A., Guzzetta, G., Merler, S., \textbf{Baldo, F.}, Valdano, E., ... Gozzi, N. Collaborative forecasting of influenza-like illness in Italy: The Influcast experience. Epidemics 2025.
+\par}
+
+\end{frame}
+
+\begin{frame}{A Change in Perspective}
+
+\centering
+\begin{tikzpicture}[node distance=8mm,
+    tbox/.style={rounded corners=2pt, draw=teal, fill=teal!10,
+                 text=teal!140!black, font=\footnotesize, align=center,
+                 minimum width=36mm, minimum height=10mm, inner sep=3pt},
+    cbox/.style={rounded corners=2pt, draw=coral, fill=coral!10,
+                 text=coral!140!black, font=\footnotesize, align=center,
+                 minimum width=36mm, minimum height=10mm, inner sep=3pt}]
+
+  % --- left column: forecasting ---
+  \node[tbox] (t0) {Forecasting};
+  \node[tbox, below=of t0] (t1) {Constrained deep learning\\
+        {\scriptsize\itshape renewal eq.\ / SIR $+$ neural net}};
+  \node[tbox, below=of t1] (t2) {``How many infected\\next week?''\\[1pt]
+        {\scriptsize\itshape observational --- answerable}};
+  \draw[flow] (t0) -- (t1);
+  \draw[flow] (t1) -- (t2);
+
+  % --- right column: decision making ---
+  \node[cbox] (c0) at ($(t0)+(70mm,0)$) {Decision-making};
+  \node[cbox] (c1) at (t1 -| c0) {\only<1>{Interventional model\\of the world}
+                                  \only<2>{\bf Causal Inference}};
+  \node[cbox] (c2) at (t2 -| c0) {``What if we\\lock down?''\\[1pt]
+        {\scriptsize\itshape interventional --- a causal query}};
+  \draw[flow] (c0) -- (c1);
+  \draw[flow] (c1) -- (c2);
+
+  % --- the wall: thin bar centered between columns ---
+  \coordinate (wallx) at ($(t0)!0.5!(c0)$);
+  \node[draw=softgray, fill=softgray!18, minimum width=4mm,
+        minimum height=44mm, inner sep=0pt] (wall) at (wallx |- t1) {};
+  \node[font=\scriptsize, text=softgray, below=1mm of wall] {the wall};
+
+\end{tikzpicture}
+
+
+\vspace{2mm}
+Decision making requires to estimate the effect of interventions\visible<2>{: \alert{which is foundamentally a causal question}.}
+
+\end{frame}
+
+% ======================================================================
+%  ARC: Informed DL  →  ODE / Renewal  →  Transfer learning  →  FM
+%  Requires: \usepackage{amsmath}  (Metropolis theme recommended)
+%  Accent commands assume \alert{} works; swap \alert for \textbf if not.
+% ======================================================================
+
+% ----------------------------------------------------------------------
+% \begin{frame}{The original bet: structure as a prior}
+
+% \textbf{Thesis.} Inject domain knowledge into deep learning to get
+% \emph{accurate forecasting} \alert{and} support \emph{decision making}.
+
+% \medskip
+% \begin{columns}[T]
+% \column{0.5\textwidth}
+% \textbf{How}
+% \begin{itemize}
+%   \item Constraints / physics encoded directly in the model
+%   \item Lagrangian duality to enforce hard constraints
+%         \hfill{\scriptsize[ECML 2020]}
+%   \item First domains: HPC energy optimisation, then epidemics
+% \end{itemize}
+
+% \column{0.5\textwidth}
+% \textbf{Why it matters}
+% \begin{itemize}
+%   \item Reliable predictions from \emph{little} data
+%   \item Physical consistency, not just curve-fitting
+%   \item \alert{Informed Deep Learning for Epidemics Forecasting}
+%         \hfill{\scriptsize[PAIS 2022]}
+% \end{itemize}
+% \end{columns}
+
+% \vfill
+% \begin{block}{The move}
+% Structure is not a regulariser bolted on at the end — it is the prior that
+% makes data-scarce forecasting work.
+% \end{block}
+
+% \end{frame}
+
+% % ----------------------------------------------------------------------
+% \begin{frame}{Hybrid models: neural networks inside the equations}
+
+% Two complementary ways to put a network \emph{inside} a mechanistic model
+% of disease spread.
+
+% \medskip
+% \begin{columns}[T]
+
+% \column{0.5\textwidth}
+% \textbf{Renewal Equation + NN}
+% \[
+%   I(t)=\sum_{s=l}^{t-1} R_\theta(X_s)\,I(t-s)\,\omega_\psi(X_s)
+% \]
+% \begin{itemize}\small
+%   \item Networks learn the reproduction term $R_\theta$ and the
+%         generation-time distribution $\omega_\psi$
+%   \item $\omega_\psi$ constrained to a valid distribution
+%         ($\omega_\psi\!\ge\!0$, normalised)
+% \end{itemize}
+
+% \column{0.5\textwidth}
+% \textbf{Universal Differential Equations (SIR)}
+% \[
+%   \mathbf{u}' = f\!\big(\mathbf{u}_t,\,t,\,U_\theta(\mathbf{u}_t,t,X_t)\big)
+% \]
+% \begin{itemize}\small
+%   \item Network replaces the unknown transmission rate $\beta(t)$
+%   \item Trained end-to-end through a differentiable ODE solver
+%   \item $X_t$ = non-pharmaceutical interventions
+%         \hfill{\scriptsize[arXiv 2306.10335]}
+% \end{itemize}
+
+% \end{columns}
+
+% \vfill
+% \begin{block}{Takeaway}
+% The network carries the data-driven part; the equation carries the
+% epidemiology. Forecasting \alert{works} — and we recover interpretable
+% quantities ($R_t$, $\beta$).
+% \end{block}
+
+% \end{frame}
+
+% % ----------------------------------------------------------------------
+% \begin{frame}{The data-scarcity wall — and transfer learning}
+
+% \textbf{Problem.} New outbreaks have almost no data exactly when forecasts
+% matter most.
+
+% \medskip
+% \begin{columns}[T]
+% \column{0.5\textwidth}
+% \textbf{Meta-learning across regions (MAML)}
+% \begin{itemize}
+%   \item Each region = one learning task
+%   \item Meta-train a shared initialisation, then \emph{fine-tune} on a
+%         few weeks of the target outbreak
+%   \item $k$-shot adaptation to unseen regions
+% \end{itemize}
+
+% \column{0.5\textwidth}
+% \textbf{Result}
+% \begin{itemize}
+%   \item COVID-19, French regions
+%   \item RE-NN alone: MAE $\approx 379$ (3-week horizon)
+%   \item Transfer RE-NN: MAE $\approx 140$
+%         \;\alert{($\downarrow$ 63\%)}
+%   \item Adapts from \emph{4 weeks} of new data
+% \end{itemize}
+% \end{columns}
+
+% \vfill
+% \begin{block}{The shift}
+% Transfer learning buys generalisation across outbreaks — but each new model
+% is still trained, task by task. \alert{Can we skip the training entirely?}
+% \end{block}
+
+% \end{frame}
+
+% % ----------------------------------------------------------------------
+% \begin{frame}{Foundation models: forecasting \emph{and} policy, zero-shot}
+
+% \textbf{\alert{Foundation time series models for forecasting and policy
+% evaluation in infectious disease epidemics}} \\
+% {\footnotesize Kalahasti, Faucher, Wang, Ascione, \dots, \textbf{Baldo},
+% Valdano — \emph{Epidemics}, 2026}
+
+% \medskip
+% \begin{columns}[T]
+% \column{0.52\textwidth}
+% \textbf{What we tested}
+% \begin{itemize}\small
+%   \item 5 transformer foundation models
+%         {\scriptsize(TabPFN-TS, TimesFM, Chronos, Lag-Llama, TimeGPT)}
+%   \item Influenza, RSV, chickenpox, dengue, COVID-19
+%   \item Pure time series — \emph{no} retraining, no mechanistic prior
+% \end{itemize}
+
+% \column{0.48\textwidth}
+% \textbf{What we found}
+% \begin{itemize}\small
+%   \item Strong short-term forecasts; capture multiple waves
+%   \item \alert{Outperform} standard models on limited \& irregular data
+%   \item Generate \emph{counterfactual policy scenarios}:
+%         \begin{itemize}\scriptsize
+%           \item tighter COVID restrictions, Italy, Alpha wave 2021
+%           \item RSV immunisation campaign, Paris 2023
+%         \end{itemize}
+% \end{itemize}
+% \end{columns}
+
+% \vfill
+% \begin{block}{The opening — and the catch}
+% Foundation models already attempt policy evaluation. But they do it as a
+% \alert{black box}: no account of \emph{how}, or \emph{when}, to trust the
+% answer. \;$\rightarrow$\; the reliability question.
+% \end{block}
+
+% \end{frame}
+
+% \begin{frame}{Deep Learning for Epidemic Forecasting}
+
+% \begin{columns}[T]
+
+% %% --- LEFT COLUMN: motivation + approaches ---
+% \column{0.48\textwidth}
+
+% \textbf{\color{blue}Why Deep Learning?}
+% \smallskip
+
+% Classical compartmental models (SIR, SEIR) rely on hand-crafted parameters
+% and struggle with data scarcity and novel pathogens. Deep learning offers
+% flexible, data-driven alternatives—yet pure black-box models ignore known
+% epidemiological structure.
+
+% \medskip
+% \textbf{\color{blue}Hybrid Approaches}
+% \begin{itemize}
+%   \item \textbf{RE-NN} \cite{renn}: two feed-forward networks learn $R(s)$
+%         and the generation-time distribution $\omega(s)$ inside the
+%         \emph{Renewal Equation}
+%         $I(t)=\sum_{s=l}^{t-1}R_\theta(X_s)\,I(t-s)\,\omega_\psi(X_s)$
+%   \item \textbf{UDE} \cite{ude}: a neural network replaces the unknown
+%         parameter $\beta(t)$ inside the SIR ODE system, trained end-to-end
+%         with a numerical solver
+% \end{itemize}
+
+% %% --- RIGHT COLUMN: transfer learning + results ---
+% \column{0.48\textwidth}
+
+% \textbf{\color{blue}Tackling Data Scarcity}
+% \smallskip
+
+% Both approaches address the chronic shortage of early-outbreak data:
+% \begin{itemize}
+%   \item \textbf{MAML (k-shot)} \cite{renn}: meta-learns across regions;
+%         fine-tunes on as few as 4~weeks of new data
+%   \item \textbf{Mini-batch UDE} \cite{ude}: splits trajectories into
+%         one-step problems, converging $8\times$ faster than full-batch
+%         without accuracy loss
+% \end{itemize}
+
+% \medskip
+% \textbf{\color{blue}Key Results (COVID-19, France)}
+% \begin{itemize}
+%   \item RE-NN alone: MAE $\approx 379$ over a 3-week horizon
+%   \item Transfer RE-NN (MAML): MAE $\approx 140$
+%         \;\textbf{($\downarrow$\,63\%)}
+%   \item UDE recovers $\beta$ with RMSE $0.003\pm0.002$ on simulated
+%         SIR curves; mini-batch trains in $\sim$1.3~s vs.\ 10~s
+% \end{itemize}
+
+% \medskip
+% \textbf{\color{blue}Open Challenges}
+% \smallskip
+
+% Partition-function approximation, baseline comparisons, prospective
+% validation on live data, and extraction of interpretable epidemiological
+% quantities ($R_t$, generation interval).
+
+% \end{columns}
+
+% \vfill
+% {\footnotesize
+% \bibliographystyle{plain}
+% \begin{thebibliography}{9}
+% \bibitem{renn} Blinded. \emph{Transfer Renewal Equation Neural Network for
+%   Virus-spreading Forecasting}, 2023.
+% \bibitem{ude} Silvestri et al. \emph{An Analysis of Universal Differential
+%   Equations for Data-driven Discovery of ODEs}. arXiv:2306.10335, 2023.
+% \end{thebibliography}
+% }
+
+% \end{frame}
+
+% % ====================================================================
+% \begin{frame}{The original bet: structure as a prior}
+ 
+% \begin{columns}[c]
+% \column{0.62\textwidth}
+% \centering
+% \begin{tikzpicture}[node distance=7mm and 9mm, every node/.style={font=\scriptsize}]
+%   \node[databox, minimum width=22mm] (data) {Scarce data};
+%   \node[draw=coral, fill=coral!12, text=coral!140!black, rounded corners=2pt,
+%         minimum width=22mm, minimum height=7mm,
+%         below=10mm of data] (know) {Domain knowledge};
+%   \node[netbox, minimum width=24mm, right=10mm of $(data)!0.5!(know)$] (dl)
+%         {Deep network};
+%   \node[databox, minimum width=24mm, right=9mm of dl] (out)
+%         {Reliable forecast};
+%   \draw[flow] (data) -- (dl);
+%   \draw[flow] (know) -- (dl);
+%   \draw[flow] (dl) -- (out);
+%   \begin{scope}[on background layer]
+%     \node[draw=imecBlue!40, dashed, rounded corners=4pt,
+%           fit=(dl), inner sep=5pt, label={[font=\tiny,
+%           text=imecBlue]above:constrained model}] {};
+%   \end{scope}
+% \end{tikzpicture}
+ 
+% \column{0.38\textwidth}
+% \small
+% Inject domain knowledge into DL: accurate forecasting \alert{and} support
+% for decision making.
+ 
+% \medskip
+% {\footnotesize
+% $\bullet$ Lagrangian duality for hard constraints \hfill[ECML\,'20]\\
+% $\bullet$ HPC energy, then epidemics \hfill[PAIS\,'22]}
+% \end{columns}
+ 
+% \vspace{2mm}
+% {\footnotesize\color{softgray}Structure is the prior that makes
+% data-scarce forecasting work --- not a regulariser bolted on at the end.}
+ 
+% \end{frame}
+ 
+% % ====================================================================
+% \begin{frame}{Hybrid models: a network \emph{inside} the equation}
+ 
+% \centering
+% \begin{tikzpicture}[node distance=5mm]
+%   % the equation, with slots
+%   \node (I) {$I(t)\;=\;\displaystyle\sum_{s=l}^{t-1}$};
+%   \node[netbox, right=3mm of I] (R) {$R_\theta(X_s)$};
+%   \node[right=2mm of R] (mid) {$I(t-s)$};
+%   \node[netbox, right=2mm of mid] (w) {$\omega_\psi(X_s)$};
+ 
+%   % nets feeding the slots
+%   \node[draw=imecBlue, fill=imecBlue!6, rounded corners=3pt,
+%         font=\tiny, text=imecBlue, below=12mm of R,
+%         minimum width=20mm, minimum height=9mm] (nnR)
+%         {NN $\to$ reproduction};
+%   \node[draw=imecBlue, fill=imecBlue!6, rounded corners=3pt,
+%         font=\tiny, text=imecBlue, below=12mm of w,
+%         minimum width=20mm, minimum height=9mm] (nnW)
+%         {NN $\to$ generation dist.};
+%   \draw[flow] (nnR) -- (R);
+%   \draw[flow] (nnW) -- (w);
+% \end{tikzpicture}
+ 
+% \vspace{4mm}
+% \begin{columns}[T]
+% \column{0.5\textwidth}
+% \centering\footnotesize\textbf{Renewal Equation + NN}\\[1mm]
+% {\color{softgray}Networks learn $R_\theta$ and a valid generation-time
+% distribution $\omega_\psi$.}
+% \column{0.5\textwidth}
+% \centering\footnotesize\textbf{Universal Diff.\ Equations (SIR)}\\[1mm]
+% $\mathbf{u}' = f\!\big(\mathbf{u}_t, t, U_\theta(\mathbf{u}_t,t,X_t)\big)$\\[1mm]
+% {\color{softgray}Network replaces $\beta(t)$; solved end-to-end.
+% \hfill[arXiv 2306.10335]}
+% \end{columns}
+ 
+% \vspace{2mm}
+% \centering{\footnotesize\color{teal}Forecasting works --- and we recover
+% interpretable quantities ($R_t$, $\beta$).}
+ 
+% \end{frame}
+ 
+% % ====================================================================
+% \begin{frame}{The data-scarcity wall --- and transfer learning}
+ 
+% \begin{columns}[c]
+% \column{0.54\textwidth}
+% \centering
+% % redrawn forecast schematic: two panels, error shrinks
+% \begin{tikzpicture}
+% \begin{axis}[
+%   width=3.3cm, height=2.7cm, scale only axis,
+%   xlabel={\tiny days}, ylabel={\tiny infected},
+%   xtick=\empty, ytick=\empty, axis lines=left,
+%   title={\scriptsize\color{coral}RE-NN: MAE 379},
+%   every axis title/.style={below right,at={(0,1)},yshift=-1mm},
+%   clip=false]
+%   \addplot[teal, thick, smooth] coordinates
+%     {(0,1.0)(1,1.2)(2,1.5)(3,2.0)(4,2.6)(5,3.1)(6,3.5)};
+%   \addplot[coral, thick, dashed, smooth] coordinates
+%     {(0,1.3)(1,1.6)(2,2.1)(3,2.7)(4,3.4)(5,4.0)(6,4.5)};
+% \end{axis}
+% \end{tikzpicture}
+% \hspace{2mm}
+% \begin{tikzpicture}
+% \begin{axis}[
+%   width=3.3cm, height=2.7cm, scale only axis,
+%   xlabel={\tiny days},
+%   xtick=\empty, ytick=\empty, axis lines=left,
+%   title={\scriptsize\color{teal}Transfer: MAE 140},
+%   every axis title/.style={below right,at={(0,1)},yshift=-1mm},
+%   clip=false]
+%   \addplot[teal, thick, smooth] coordinates
+%     {(0,1.0)(1,1.2)(2,1.5)(3,2.0)(4,2.6)(5,3.1)(6,3.5)};
+%   \addplot[coral, thick, dashed, smooth] coordinates
+%     {(0,1.05)(1,1.28)(2,1.55)(3,2.08)(4,2.65)(5,3.18)(6,3.6)};
+% \end{axis}
+% \end{tikzpicture}\\[1mm]
+% {\tiny\color{softgray}ground truth (solid) vs prediction (dashed),
+% COVID-19 French regions}
+ 
+% \column{0.46\textwidth}
+% \small\textbf{Meta-learning across regions (MAML)}
+% \smallskip
+ 
+% {\footnotesize
+% $\bullet$ Each region $=$ one task\\
+% $\bullet$ Meta-train an initialisation, fine-tune on the target\\
+% $\bullet$ Adapts from \alert{4 weeks} of new data}
+ 
+% \smallskip
+% {\footnotesize\color{teal}Error drops \alert{63\%} (379 $\to$ 140)
+% on a 3-week horizon.}
+% \end{columns}
+ 
+% \vspace{1mm}
+% \centering{\footnotesize\color{softgray}Still one trained model per task.
+% \alert{Can we skip training entirely?}}
+ 
+% \end{frame}
+ 
+% % ====================================================================
+% \begin{frame}{Foundation models: forecasting \emph{and} policy, zero-shot}
+ 
+% {\footnotesize\color{coral}\textbf{Foundation time series models for
+% forecasting and policy evaluation in infectious disease epidemics}}\\
+% {\tiny Kalahasti, Faucher, Wang, Ascione, \dots, \textbf{Baldo}, Valdano
+% --- \emph{Epidemics}, 2026}
+ 
+% \medskip
+% \begin{columns}[c]
+% \column{0.5\textwidth}
+% \centering
+% % wave-forecast schematic
+% \begin{tikzpicture}
+% \begin{axis}[
+%   width=5.6cm, height=3.4cm, scale only axis,
+%   xtick=\empty, ytick=\empty, axis lines=left,
+%   xlabel={\tiny time}, ylabel={\tiny cases}, clip=false]
+%   \addplot[softgray, thick, smooth] coordinates
+%     {(0,1)(1,2.4)(2,1.3)(3,3.2)(4,1.5)(5,2.8)(6,1.2)};
+%   \addplot[coral, thick, dashed, smooth] coordinates
+%     {(0,1.1)(1,2.2)(2,1.4)(3,3.0)(4,1.6)(5,2.7)(6,1.3)};
+% \end{axis}
+% \end{tikzpicture}\\[1mm]
+% {\tiny\color{softgray}multiple waves captured zero-shot
+% (observed vs foundation model)}
+ 
+% \column{0.5\textwidth}
+% \small\textbf{What we found}
+% \smallskip
+ 
+% {\footnotesize
+% $\bullet$ 5 transformer FMs, 5 diseases\\
+% \hspace{3mm}{\tiny\color{softgray}TabPFN-TS, TimesFM, Chronos,
+% Lag-Llama, TimeGPT}\\
+% $\bullet$ \alert{Beat} standard models on limited/irregular data\\
+% $\bullet$ Counterfactual policy scenarios:}
+ 
+% \smallskip
+% \centering
+% \begin{tikzpicture}[node distance=3mm]
+%   \node[draw=coral, fill=coral!10, text=coral!140!black, rounded corners=2pt,
+%         font=\tiny, inner sep=3pt, align=center] (it)
+%         {\textbf{Italy '21}\\ COVID restrictions};
+%   \node[draw=imecBlue, fill=imecBlue!10, text=imecBlue!140!black,
+%         rounded corners=2pt, font=\tiny, inner sep=3pt,
+%         align=center, right=4mm of it] (pa)
+%         {\textbf{Paris '23}\\ RSV immunisation};
+% \end{tikzpicture}
+% \end{columns}
+ 
+% \vspace{1mm}
+% \centering{\footnotesize\color{softgray}Policy evaluation already works ---
+% but as a \alert{black box}. \emph{When do we trust it?}}
+ 
+% \end{frame}

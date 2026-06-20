@@ -1,0 +1,2020 @@
+% ====================================================================
+% i-peri SLIDE 1 — animated figure on the left, narration on the right
+% ====================================================================
+\begin{frame}{Federated Causal Discovery}
+\begin{columns}[c]
+
+% ---------------- LEFT: the evolving figure ----------------
+\column{0.5\textwidth}
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    varnode/.style={circle, draw, thick, minimum size=0.7cm, font=\small, inner sep=2pt},
+    server_varnode/.style={circle, draw, thick, minimum size=0.8cm, font=\small,
+                           inner sep=2pt, fill=orange!15},
+    hospital_box/.style={draw, rounded corners=8pt, thick, inner sep=14pt, fill=blue!5},
+    server_box/.style={draw, rounded corners=8pt, thick, inner sep=14pt, fill=orange!5, dashed},
+    causal_arrow/.style={->, >=Stealth, thick},
+    federated_arrow/.style={<->, >=Stealth, thick, dashed, gray},
+    label_style/.style={font=\bfseries\small}
+    ]
+    % keep the bounding box fixed so the figure never jumps between overlays
+    \useasboundingbox (-1.0,2.2) rectangle (7.8,-6.9);
+
+    % ===== HOSPITAL 1 (left) =====
+    \node[varnode, fill=blue!15] (h1_X1) at (0, 0)    {$X_1$};
+    \node[varnode, fill=blue!15] (h1_X2) at (1.6, 0)  {$X_2$};
+    \node[varnode, fill=blue!15] (h1_X3) at (0.8,-1.5){$X_3$};
+    \only<1>{
+      \draw[causal_arrow] (h1_X1) -- (h1_X2);
+      \draw[causal_arrow] (h1_X2) -- (h1_X3);
+      \draw[causal_arrow] (h1_X1) -- (h1_X3);
+    }
+    \visible<2->{
+      \draw[-, >=Stealth, thick] (h1_X1) -- (h1_X2);
+      \draw[-, >=Stealth, thick] (h1_X2) -- (h1_X3);
+      \draw[-, >=Stealth, thick] (h1_X1) -- (h1_X3);
+    }
+    \begin{pgfonlayer}{background}
+      \node[hospital_box, fit=(h1_X1)(h1_X2)(h1_X3)] (hop1_box) {};
+    \end{pgfonlayer}
+    \node[above=0.1cm of hop1_box.north, anchor=south]
+      {\includegraphics[width=1.2cm, keepaspectratio]{img/hop_1.png}};
+
+    % ===== HOSPITAL 2 (right) =====
+    \node[varnode, fill=green!20] (h2_X1) at (5.2, 0)   {$X_1$};
+    \node[varnode, fill=green!20] (h2_X2) at (6.8, 0)   {$X_2$};
+    \node[varnode, fill=green!20] (h2_X3) at (6.0,-1.5) {$X_3$};
+    \only<1>{
+      \draw[causal_arrow] (h2_X1) -- (h2_X2);
+      \draw[causal_arrow] (h2_X2) -- (h2_X3);
+      \draw[causal_arrow] (h2_X1) -- (h2_X3);
+    }
+    \only<2-3>{
+      \draw[-, >=Stealth, thick] (h2_X1) -- (h2_X2);
+      \draw[-, >=Stealth, thick] (h2_X2) -- (h2_X3);
+      \draw[-, >=Stealth, thick] (h2_X1) -- (h2_X3);
+    }
+    \only<4>{
+      \draw[causal_arrow] (h2_X2) -- (h2_X3);
+      \draw[causal_arrow] (h2_X1) -- (h2_X3);
+      \node[above=0.05cm of h2_X2.north west, anchor=south]
+        {\includegraphics[width=0.6cm, keepaspectratio]{img/hammer.png}};
+    }
+    \begin{pgfonlayer}{background}
+      \node[hospital_box, fill=green!5, fit=(h2_X1)(h2_X2)(h2_X3)] (hop2_box) {};
+    \end{pgfonlayer}
+    \node[above=0.1cm of hop2_box.north, anchor=south]
+      {\includegraphics[width=1.2cm, keepaspectratio]{img/hop_2.png}};
+
+    % ===== CENTRAL SERVER =====
+    \visible<3->{
+      \node[server_varnode] (s_X1) at (2.6,-4.5)  {$X_1$};
+      \node[server_varnode] (s_X2) at (4.2,-4.5)  {$X_2$};
+      \node[server_varnode] (s_X3) at (3.4,-6.0)  {$X_3$};
+    }
+    \only<3>{
+      \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+      \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+      \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+    }
+    \only<4>{
+      \node[font=\fontsize{60}{60}\selectfont\bfseries, red!70!black, opacity=0.75]
+        at (3.4,-5.3) {?};
+    }
+    \begin{pgfonlayer}{background}
+      \node[server_box, fit=(s_X1)(s_X2)(s_X3),
+            label={[label_style, orange!80!black]above:Central Server}] (server_box) {};
+    \end{pgfonlayer}
+
+    % ===== federated links + privacy locks =====
+    \draw[federated_arrow, line width=1pt, blue!60]
+      (hop1_box.south) -- ++(0,-0.3) -- (server_box.north west);
+    \draw[federated_arrow, line width=1pt, green!60!black]
+      (hop2_box.south) -- ++(0,-0.3) -- (server_box.north east);
+    \visible<2->{
+      \node at ($(hop1_box.south)!0.5!(server_box.north west)+(0,0.15)$)
+        {\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}};
+      \node at ($(hop2_box.south)!0.5!(server_box.north east)+(0,0.15)$)
+        {\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}};
+    }
+\end{tikzpicture}}
+
+% ---------------- RIGHT: narration that tracks the figure ----------------
+\column{0.5\textwidth}
+\small
+\only<1>{%
+  \textbf{Local causal models.}\\[2pt]
+  Each hospital learns its own \alert{causal graph} from private records ---
+  a DAG over the shared variables $X_1,X_2,X_3$.}
+\only<2>{%
+  \textbf{Privacy is the constraint.}\\[2pt]
+  Raw data \alert{cannot leave} a site. Locally we can only identify each DAG up
+  to its \alert{CPDAG} (undirected $=$ ambiguous), and only graph-level
+  messages are shared.}
+\only<3>{%
+  \textbf{Aggregate by regret.}\\[2pt]
+  The server holds a graph $H$; each client returns a \alert{regret}
+  \[
+    R_k(H)=\mathcal{L}(H,\mathbb{D}^k)-\mathcal{L}(G^k,\mathbb{D}^k)\ge 0 .
+  \]
+  Edges are edited until \alert{every} $R_k(H)\to 0$ --- data never moves.}
+\only<4>{%
+  \textbf{Then a site intervenes.}\\[2pt]
+  An \alert{unknown intervention} deletes incoming edges, so the local graphs
+  \alert{genuinely disagree} --- the regret can no longer reach zero and the
+  server graph is undefined.\\[4pt]
+  {\footnotesize\color{softgray}i-peri fixes this by \alert{masking} $H$ through
+  each $G^k$ before scoring.}}
+\end{columns}
+\end{frame}
+
+% ====================================================================
+% i-peri SLIDE 2 — the two phases, server rebuilt on the side
+% ====================================================================
+\begin{frame}{i-peri: rebuild the server by masking}
+\begin{columns}[c]
+
+% ---------------- LEFT: figure, server evolves ----------------
+\column{0.5\textwidth}
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    varnode/.style={circle, draw, thick, minimum size=0.7cm, font=\small, inner sep=2pt},
+    server_varnode/.style={circle, draw, thick, minimum size=0.8cm, font=\small,
+                           inner sep=2pt, fill=orange!15},
+    hospital_box/.style={draw, rounded corners=8pt, thick, inner sep=14pt, fill=blue!5},
+    server_box/.style={draw, rounded corners=8pt, thick, inner sep=14pt, fill=orange!5, dashed},
+    federated_arrow/.style={<->, >=Stealth, thick, dashed, gray},
+    label_style/.style={font=\bfseries\small}
+    ]
+    \useasboundingbox (-1.0,2.2) rectangle (7.8,-6.9);
+
+    % ===== HOSPITAL 1 — observational CPDAG (frozen) =====
+    \node[varnode, fill=blue!15] (h1_X1) at (0, 0)    {$X_1$};
+    \node[varnode, fill=blue!15] (h1_X2) at (1.6, 0)  {$X_2$};
+    \node[varnode, fill=blue!15] (h1_X3) at (0.8,-1.5){$X_3$};
+    \draw[-, thick] (h1_X1) -- (h1_X2);
+    \draw[-, thick] (h1_X2) -- (h1_X3);
+    \draw[-, thick] (h1_X1) -- (h1_X3);
+    \begin{pgfonlayer}{background}
+      \node[hospital_box, fit=(h1_X1)(h1_X2)(h1_X3)] (hop1_box) {};
+    \end{pgfonlayer}
+    \node[above=0.1cm of hop1_box.north, anchor=south]
+      {\includegraphics[width=1.2cm, keepaspectratio]{img/hop_1.png}};
+
+    % ===== HOSPITAL 2 — intervened (frozen) =====
+    \node[varnode, fill=green!20] (h2_X1) at (5.2, 0)   {$X_1$};
+    \node[varnode, fill=green!20] (h2_X2) at (6.8, 0)   {$X_2$};
+    \node[varnode, fill=green!20] (h2_X3) at (6.0,-1.5) {$X_3$};
+    \draw[->, >=Stealth, thick] (h2_X2) -- (h2_X3);
+    \draw[->, >=Stealth, thick] (h2_X1) -- (h2_X3);
+    \node[above=0.05cm of h2_X2.north west, anchor=south]
+      {\includegraphics[width=0.6cm, keepaspectratio]{img/hammer.png}};
+    \begin{pgfonlayer}{background}
+      \node[hospital_box, fill=green!5, fit=(h2_X1)(h2_X2)(h2_X3)] (hop2_box) {};
+    \end{pgfonlayer}
+    \node[above=0.1cm of hop2_box.north, anchor=south]
+      {\includegraphics[width=1.2cm, keepaspectratio]{img/hop_2.png}};
+
+    % ===== CENTRAL SERVER — rebuilt phase by phase =====
+    \node[server_varnode] (s_X1) at (2.6,-4.5)  {$X_1$};
+    \node[server_varnode] (s_X2) at (4.2,-4.5)  {$X_2$};
+    \node[server_varnode] (s_X3) at (3.4,-6.0)  {$X_3$};
+    % overlay 1: still unknown
+    \only<1>{
+      \node[font=\fontsize{60}{60}\selectfont\bfseries, red!70!black, opacity=0.75]
+        at (3.4,-5.3) {?};
+    }
+    % overlay 2: phase 1 -> union CPDAG (all undirected)
+    \only<2>{
+      \draw[-, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+      \draw[-, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+      \draw[-, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+    }
+
+    \begin{pgfonlayer}{background}
+      \node[server_box, fit=(s_X1)(s_X2)(s_X3),
+            label={[label_style, orange!80!black]above:Central Server}] (server_box) {};
+    \end{pgfonlayer}
+
+    % federated links + locks (always)
+    \draw[federated_arrow, line width=1pt, blue!60]
+      (hop1_box.south) -- ++(0,-0.3) -- (server_box.north west);
+    \draw[federated_arrow, line width=1pt, green!60!black]
+      (hop2_box.south) -- ++(0,-0.3) -- (server_box.north east);
+    \node at ($(hop1_box.south)!0.5!(server_box.north west)+(0,0.15)$)
+      {\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}};
+    \node at ($(hop2_box.south)!0.5!(server_box.north east)+(0,0.15)$)
+      {\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}};
+\end{tikzpicture}}
+
+% ---------------- RIGHT: narration ----------------
+\column{0.5\textwidth}
+\small
+\only<1>{%
+  \textbf{The idea.}\\[2pt]
+  Don't compare $H$ to each $G^k$ directly --- a difference an intervention
+  \emph{explains} should not be punished. i-peri \alert{masks} $H$ through $G^k$
+  first, in \alert{two phases}.}
+\only<2>{%
+  \textbf{Phase 1 --- union CPDAG.}\\[2pt]
+  Penalise edges \alert{present in the client but absent from the server}: the
+  mask $\mu(H,G^k)$ keeps the shared skeleton.
+  \[
+    R_k(H)=\mathcal{L}\!\big(\mu(H,G^k),\mathbb{D}^k\big)-\mathcal{L}(G^k,\mathbb{D}^k)
+  \]
+  {\footnotesize Drives $H$ to the \alert{CPDAG common to all clients}.}}
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{i-peri, phase 1 --- recover the union CPDAG}
+
+\small Penalise edges \alert{present in the client but absent from the server}.
+The mask $\mu(H,G^k)$ projects $H$ onto $G^k$, prioritising oriented edges over
+undirected ones.
+
+\vspace{2mm}
+\begin{figure}\centering
+\resizebox{0.92\textwidth}{!}{
+\begin{tikzpicture}[
+    gn/.style={circle,draw,thick,minimum size=7mm,font=\small},
+    every node/.style={font=\small},
+    hl/.style={line width=1.2pt,red},                     % consider-highlight
+    drop/.style={densely dashed,gray!45},                 % dropped slot
+    xmark/.style={red,font=\large\bfseries}]
+  % --- H = {A-B} only (black, current edge highlighted) ---
+  \begin{scope}[xshift=0cm]
+    \node[gn] (A) at (0,0){$A$}; \node[gn] (B) at (3,0){$B$};
+    \node[gn] (C) at (1.5,-1.5){$C$};
+    \draw[-,thick] (A)--(B);
+    \only<2>{\draw[hl,-] (A)--(B);}
+    \only<3>{\draw[drop] (A)--(C); \node[xmark] at ($(A)!0.5!(C)$){$\times$};}
+    \only<4>{\draw[drop] (B)--(C); \node[xmark] at ($(B)!0.5!(C)$){$\times$};}
+    \node[font=\bfseries] at (1.5,0.9){Server graph, $H$};
+  \end{scope}
+  % --- G^k = {A->C, B->C} (black, current edge highlighted) ---
+  \begin{scope}[xshift=5.5cm]
+    \node[gn] (X) at (0,0){$A$}; \node[gn] (Y) at (3,0){$B$};
+    \node[gn] (Z) at (1.5,-1.5){$C$};
+    \draw[->,>=Stealth,thick] (X)--(Z);
+    \draw[->,>=Stealth,thick] (Y)--(Z);
+    \only<2>{\draw[drop] (X)--(Y); \node[xmark] at ($(X)!0.5!(Y)$){$\times$};}
+    \only<3>{\draw[->,>=Stealth,hl] (X)--(Z);}
+    \only<4>{\draw[->,>=Stealth,hl] (Y)--(Z);}
+    \node[font=\bfseries] at (1.5,0.9){Client graph, $G^k$};
+  \end{scope}
+  % --- mu(H,G^k): every edge dropped -> empty graph ---
+  \begin{scope}[xshift=11cm]
+    \node[gn] (P) at (0,0){$A$}; \node[gn] (Q) at (3,0){$B$};
+    \node[gn] (R) at (1.5,-1.5){$C$};
+    \visible<2->{\draw[drop] (P)--(Q); \node[xmark] at ($(P)!0.5!(Q)$){$\times$};}
+    \visible<3->{\draw[drop] (P)--(R); \node[xmark] at ($(P)!0.5!(R)$){$\times$};}
+    \visible<4->{\draw[drop] (Q)--(R); \node[xmark] at ($(Q)!0.5!(R)$){$\times$};}
+    \node[font=\bfseries] at (1.5,0.9){Masked graph, $\mu(H,G^k)$};
+  \end{scope}
+\end{tikzpicture}}
+\end{figure}
+
+\vspace{-1mm}
+\centering{\footnotesize
+$R_k(H)=\mathcal{L}\!\big(\mu(H,G^k),\mathbb{D}^k\big)-\mathcal{L}(G^k,\mathbb{D}^k)$
+\;$\Rightarrow$\; the CPDAG common to all clients (the \alert{union graph}).}
+
+\end{frame}
+
+
+\begin{frame}{i-peri, phase 1 --- recover the union CPDAG}
+
+\small Penalise edges \alert{present in the client but absent from the server}.
+The mask $\mu(H,G^k)$ projects $H$ onto $G^k$, prioritising oriented edges over
+undirected ones.
+
+\vspace{2mm}
+\begin{figure}\centering
+\resizebox{0.92\textwidth}{!}{
+\begin{tikzpicture}[
+    gn/.style={circle,draw,thick,minimum size=7mm,font=\small},
+    every node/.style={font=\small},
+    hl/.style={line width=1.2pt,red},                     % consider-highlight
+    parrow/.style={->,>=Stealth,line width=1.1pt,red},    % kept (present)
+    drop/.style={densely dashed,gray!45},                 % dropped slot
+    xmark/.style={red,font=\large\bfseries}]
+  % --- H (black, current edge highlighted red) ---
+  \begin{scope}[xshift=0cm]
+    \node[gn] (A) at (0,0){$A$}; \node[gn] (B) at (3,0){$B$};
+    \node[gn] (C) at (1.5,-1.5){$C$};
+    \draw[-,thick] (A)--(B);
+    \draw[-,thick] (A)--(C);
+    \draw[-,thick] (B)--(C);
+    \only<2>{\draw[hl,-] (A)--(B);}
+    \only<3>{\draw[hl,-] (A)--(C);}
+    \only<4>{\draw[hl,-] (B)--(C);}
+    \node[font=\bfseries] at (1.5,0.9){Server graph, $H$};
+  \end{scope}
+  % --- G^k (black, current edge highlighted red / x if absent) ---
+  \begin{scope}[xshift=5.5cm]
+    \node[gn] (X) at (0,0){$A$}; \node[gn] (Y) at (3,0){$B$};
+    \node[gn] (Z) at (1.5,-1.5){$C$};
+    \draw[->,>=Stealth,thick] (X)--(Z);
+    \draw[->,>=Stealth,thick] (Y)--(Z);
+    \only<2>{\draw[drop] (X)--(Y); \node[xmark] at ($(X)!0.5!(Y)$){$\times$};}
+    \only<3>{\draw[->,>=Stealth,hl] (X)--(Z);}
+    \only<4>{\draw[->,>=Stealth,hl] (Y)--(Z);}
+    \node[font=\bfseries] at (1.5,0.9){Client graph, $G^k$};
+  \end{scope}
+  % --- mu(H,G^k): final edge added directly per consideration ---
+  \begin{scope}[xshift=11cm]
+    \node[gn] (P) at (0,0){$A$}; \node[gn] (Q) at (3,0){$B$};
+    \node[gn] (R) at (1.5,-1.5){$C$};
+    \visible<2->{\draw[drop] (P)--(Q); \node[xmark] at ($(P)!0.5!(Q)$){$\times$};}
+    \visible<3->{\draw[parrow] (P)--(R);}
+    \visible<4->{\draw[parrow] (Q)--(R);}
+    \node[font=\bfseries] at (1.5,0.9){Masked graph, $\mu(H,G^k)$};
+  \end{scope}
+\end{tikzpicture}}
+\end{figure}
+
+\vspace{-1mm}
+\centering{\footnotesize
+$R_k(H)=\mathcal{L}\!\big(\mu(H,G^k),\mathbb{D}^k\big)-\mathcal{L}(G^k,\mathbb{D}^k)$
+\;$\Rightarrow$\; the CPDAG common to all clients (the \alert{union graph}).}
+
+\end{frame}
+
+
+\begin{frame}{i-peri: rebuild the server by masking}
+\begin{columns}[c]
+
+% ---------------- LEFT: figure, server evolves ----------------
+\column{0.5\textwidth}
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    varnode/.style={circle, draw, thick, minimum size=0.7cm, font=\small, inner sep=2pt},
+    server_varnode/.style={circle, draw, thick, minimum size=0.8cm, font=\small,
+                           inner sep=2pt, fill=orange!15},
+    hospital_box/.style={draw, rounded corners=8pt, thick, inner sep=14pt, fill=blue!5},
+    server_box/.style={draw, rounded corners=8pt, thick, inner sep=14pt, fill=orange!5, dashed},
+    federated_arrow/.style={<->, >=Stealth, thick, dashed, gray},
+    label_style/.style={font=\bfseries\small}
+    ]
+    \useasboundingbox (-1.0,2.2) rectangle (7.8,-6.9);
+
+    % ===== HOSPITAL 1 — observational CPDAG (frozen) =====
+    \node[varnode, fill=blue!15] (h1_X1) at (0, 0)    {$X_1$};
+    \node[varnode, fill=blue!15] (h1_X2) at (1.6, 0)  {$X_2$};
+    \node[varnode, fill=blue!15] (h1_X3) at (0.8,-1.5){$X_3$};
+    \draw[-, thick] (h1_X1) -- (h1_X2);
+    \draw[-, thick] (h1_X2) -- (h1_X3);
+    \draw[-, thick] (h1_X1) -- (h1_X3);
+    \begin{pgfonlayer}{background}
+      \node[hospital_box, fit=(h1_X1)(h1_X2)(h1_X3)] (hop1_box) {};
+    \end{pgfonlayer}
+    \node[above=0.1cm of hop1_box.north, anchor=south]
+      {\includegraphics[width=1.2cm, keepaspectratio]{img/hop_1.png}};
+
+    % ===== HOSPITAL 2 — intervened (frozen) =====
+    \node[varnode, fill=green!20] (h2_X1) at (5.2, 0)   {$X_1$};
+    \node[varnode, fill=green!20] (h2_X2) at (6.8, 0)   {$X_2$};
+    \node[varnode, fill=green!20] (h2_X3) at (6.0,-1.5) {$X_3$};
+    \draw[->, >=Stealth, thick] (h2_X2) -- (h2_X3);
+    \draw[->, >=Stealth, thick] (h2_X1) -- (h2_X3);
+    \node[above=0.05cm of h2_X2.north west, anchor=south]
+      {\includegraphics[width=0.6cm, keepaspectratio]{img/hammer.png}};
+    \begin{pgfonlayer}{background}
+      \node[hospital_box, fill=green!5, fit=(h2_X1)(h2_X2)(h2_X3)] (hop2_box) {};
+    \end{pgfonlayer}
+    \node[above=0.1cm of hop2_box.north, anchor=south]
+      {\includegraphics[width=1.2cm, keepaspectratio]{img/hop_2.png}};
+
+    % ===== CENTRAL SERVER — rebuilt phase by phase =====
+    \node[server_varnode] (s_X1) at (2.6,-4.5)  {$X_1$};
+    \node[server_varnode] (s_X2) at (4.2,-4.5)  {$X_2$};
+    \node[server_varnode] (s_X3) at (3.4,-6.0)  {$X_3$};
+
+    \draw[-,  thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+    \draw[->, >=Stealth, thick, coral, line width=1.2pt] (s_X1) -- (s_X3);
+    \draw[->, >=Stealth, thick, coral, line width=1.2pt] (s_X2) -- (s_X3);
+    
+    \begin{pgfonlayer}{background}
+      \node[server_box, fit=(s_X1)(s_X2)(s_X3),
+            label={[label_style, orange!80!black]above:Central Server}] (server_box) {};
+    \end{pgfonlayer}
+
+    % federated links + locks (always)
+    \draw[federated_arrow, line width=1pt, blue!60]
+      (hop1_box.south) -- ++(0,-0.3) -- (server_box.north west);
+    \draw[federated_arrow, line width=1pt, green!60!black]
+      (hop2_box.south) -- ++(0,-0.3) -- (server_box.north east);
+    \node at ($(hop1_box.south)!0.5!(server_box.north west)+(0,0.15)$)
+      {\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}};
+    \node at ($(hop2_box.south)!0.5!(server_box.north east)+(0,0.15)$)
+      {\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}};
+\end{tikzpicture}}
+
+% ---------------- RIGHT: narration ----------------
+\column{0.5\textwidth}
+\small
+
+  \textbf{Phase 2 --- orient with interventions.}\\[2pt]
+  Penalise \alert{orientations present in the client but absent from the
+  server}: the mask $\nu(H,G^k)$ exploits the cross-client differences.
+  \[
+    R_k(H)=\mathcal{L}\!\big(\nu(H,G^k),\mathbb{D}^k\big)-\mathcal{L}(G^k,\mathbb{D}^k)
+  \]
+  {\footnotesize $do(X_2)$ reveals $X_1\!\to\!X_3,\ X_2\!\to\!X_3$ --- the
+  \alert{$\Phi$-CPDAG}.}
+\end{columns}
+\end{frame}
+
+% ====================================================================
+% i-peri SLIDE 5 — Phase 2: masking for orientation (nu)
+% ====================================================================
+% \begin{frame}{i-peri, phase 2 --- orient with the interventions}
+
+% \small Starting from that CPDAG, penalise \alert{orientations present in the
+% client but absent from the server}. The mask $\nu(H,G^k)$ now prioritises
+% undirected edges over oriented ones.
+
+% \vspace{2mm}
+% \begin{figure}\centering
+% \resizebox{0.92\textwidth}{!}{
+% \begin{tikzpicture}[gn/.style={circle,draw,thick,minimum size=7mm,font=\small},
+%     every node/.style={font=\small}]
+%   % --- H ---
+%   \begin{scope}[xshift=0cm]
+%     \node[gn] (A) at (0,0){$A$}; \node[gn] (B) at (3,0){$B$};
+%     \node[gn] (C) at (1.5,-1.5){$C$};
+%     \draw[-,thick] (A)--(B);
+%     \visible<1>{\draw[-,thick] (A)--(C);}
+%     \visible<2>{\draw[flow] (A)--(C);}
+%     \draw[flow] (B)--(C);
+%     \node[font=\bfseries] at (1.5,0.9){Server graph, $H$};
+%   \end{scope}
+%   % --- G^k ---
+%   \begin{scope}[xshift=5.5cm]
+%     \node[gn] (X) at (0,0){$A$}; \node[gn] (Y) at (3,0){$B$};
+%     \node[gn] (Z) at (1.5,-1.5){$C$};
+%     \draw[flow] (X)--(Z); \draw[flow] (Y)--(Z);
+%     \node[font=\bfseries] at (1.5,0.9){Client graph, $G^k$};
+%   \end{scope}
+%   % --- nu(H,G^k) ---
+%   \begin{scope}[xshift=11cm]
+%     \node[gn] (P) at (0,0){$A$}; \node[gn] (Q) at (3,0){$B$};
+%     \node[gn] (R) at (1.5,-1.5){$C$};
+%     \visible<1>{\draw[-,thick] (P)--(R);}
+%     \visible<2>{\draw[flow] (P)--(R);}
+%     \draw[flow] (Q)--(R);
+%     \node[font=\bfseries] at (1.5,0.9){Masked graph, $\nu(H,G^k)$};
+%   \end{scope}
+% \end{tikzpicture}}
+% \end{figure}
+
+% \vspace{-1mm}
+% \centering{\footnotesize
+% $R_k(H)=\mathcal{L}\!\big(\nu(H,G^k),\mathbb{D}^k\big)-\mathcal{L}(G^k,\mathbb{D}^k)$
+% \;$\Rightarrow$\; extra edges oriented from cross-client differences.}
+
+% \end{frame}
+
+
+% % ====================================================================
+% % i-peri SLIDE 5 — Phase 2: masking for orientation (nu)
+% % ====================================================================
+% \begin{frame}{i-peri, phase 2 --- orient with the interventions}
+
+% \small Starting from that CPDAG, penalise \alert{orientations present in the
+% client but absent from the server}. The mask $\nu(H,G^k)$ now prioritises
+% undirected edges over oriented ones.
+
+% \vspace{2mm}
+% \begin{figure}\centering
+% \resizebox{0.92\textwidth}{!}{
+% \begin{tikzpicture}[gn/.style={circle,draw,thick,minimum size=7mm,font=\small},
+%     every node/.style={font=\small}]
+%   % --- H ---
+%   \begin{scope}[xshift=0cm]
+%     \node[gn] (A) at (0,0){$A$}; \node[gn] (B) at (3,0){$B$};
+%     \node[gn] (C) at (1.5,-1.5){$C$};
+%     \draw[-,thick] (A)--(B);
+%     \visible<1>{\draw[-,thick] (A)--(C);}
+%     \visible<2>{\draw[flow] (A)--(C);}
+%     \draw[flow] (B)--(C);
+%     \node[font=\bfseries] at (1.5,0.9){Server graph, $H$};
+%   \end{scope}
+%   % --- G^k ---
+%   \begin{scope}[xshift=5.5cm]
+%     \node[gn] (X) at (0,0){$A$}; \node[gn] (Y) at (3,0){$B$};
+%     \node[gn] (Z) at (1.5,-1.5){$C$};
+%     \draw[flow] (X)--(Z); \draw[flow] (Y)--(Z);
+%     \node[font=\bfseries] at (1.5,0.9){Client graph, $G^k$};
+%   \end{scope}
+%   % --- nu(H,G^k) ---
+%   \begin{scope}[xshift=11cm]
+%     \node[gn] (P) at (0,0){$A$}; \node[gn] (Q) at (3,0){$B$};
+%     \node[gn] (R) at (1.5,-1.5){$C$};
+%     \visible<1>{\draw[-,thick] (P)--(R);}
+%     \visible<2>{\draw[flow] (P)--(R);}
+%     \draw[flow] (Q)--(R);
+%     \node[font=\bfseries] at (1.5,0.9){Masked graph, $\nu(H,G^k)$};
+%   \end{scope}
+% \end{tikzpicture}}
+% \end{figure}
+
+% \vspace{-1mm}
+% \centering{\footnotesize
+% $R_k(H)=\mathcal{L}\!\big(\nu(H,G^k),\mathbb{D}^k\big)-\mathcal{L}(G^k,\mathbb{D}^k)$
+% \;$\Rightarrow$\; extra edges oriented from cross-client differences.}
+
+% \end{frame}
+
+\begin{frame}{i-peri, phase 2 --- orient with the interventions}
+
+\small Starting from that CPDAG, penalise \alert{orientations present in the
+client but absent from the server}. The mask $\nu(H,G^k)$ now prioritises
+undirected edges over oriented ones.
+
+\vspace{2mm}
+\begin{figure}\centering
+\resizebox{0.92\textwidth}{!}{
+\begin{tikzpicture}[
+    gn/.style={circle,draw,thick,minimum size=7mm,font=\small},
+    every node/.style={font=\small},
+    hl/.style={line width=1.2pt,red},
+    rarrow/.style={->,>=Stealth,line width=1.1pt,red},
+    drop/.style={densely dashed,gray!45},
+    xmark/.style={red,font=\large\bfseries}]
+  % --- H : A-B undirected, A-C undirected, B->C oriented ---
+  \begin{scope}[xshift=0cm]
+    \node[gn] (A) at (0,0){$A$}; \node[gn] (B) at (3,0){$B$};
+    \node[gn] (C) at (1.5,-1.5){$C$};
+    \draw[-,thick] (A)--(B);
+    \draw[-,thick] (A)--(C);
+    \draw[->,>=Stealth,thick] (B)--(C);
+    \only<2>{\draw[hl,-] (A)--(B);}
+    \only<3>{\draw[->,>=Stealth,hl] (B)--(C);}
+    \only<4>{\draw[hl,-] (A)--(C);}
+    \node[font=\bfseries] at (1.5,0.9){Server graph, $H$};
+  \end{scope}
+  % --- G^k : A->C, B->C  (no A-B) ---
+  \begin{scope}[xshift=5.5cm]
+    \node[gn] (X) at (0,0){$A$}; \node[gn] (Y) at (3,0){$B$};
+    \node[gn] (Z) at (1.5,-1.5){$C$};
+    \draw[->,>=Stealth,thick] (X)--(Z);
+    \draw[->,>=Stealth,thick] (Y)--(Z);
+    \only<2>{\draw[drop] (X)--(Y); \node[xmark] at ($(X)!0.5!(Y)$){$\times$};}
+    \only<3>{\draw[->,>=Stealth,hl] (Y)--(Z);}
+    \only<4>{\draw[->,>=Stealth,hl] (X)--(Z);}
+    \node[font=\bfseries] at (1.5,0.9){Client graph, $G^k$};
+  \end{scope}
+  % --- nu(H,G^k) : A-B dropped, B->C matched, A->C transferred ---
+  \begin{scope}[xshift=11cm]
+    \node[gn] (P) at (0,0){$A$}; \node[gn] (Q) at (3,0){$B$};
+    \node[gn] (R) at (1.5,-1.5){$C$};
+    \visible<2->{\draw[drop] (P)--(Q); \node[xmark] at ($(P)!0.5!(Q)$){$\times$};}
+    \visible<3->{\draw[rarrow] (Q)--(R);}
+    \visible<4->{\draw[hl, -] (P)--(R);}
+    \node[font=\bfseries] at (1.5,0.9){Masked graph, $\nu(H,G^k)$};
+  \end{scope}
+\end{tikzpicture}}
+\end{figure}
+
+\vspace{-1mm}
+\centering{\footnotesize
+$R_k(H)=\mathcal{L}\!\big(\nu(H,G^k),\mathbb{D}^k\big)-\mathcal{L}(G^k,\mathbb{D}^k)$
+\;$\Rightarrow$\; extra edges oriented from cross-client differences.}
+
+\end{frame}
+
+\begin{frame}{i-peri, phase 2 --- orient with the interventions \quad{\small(ex.\ 1: collider at $C$)}}
+
+\small Starting from that CPDAG, penalise \alert{orientations present in the
+client but absent from the server}. The mask $\nu(H,G^k)$ now prioritises
+undirected edges over oriented ones.
+
+\vspace{2mm}
+\begin{figure}\centering
+\resizebox{0.92\textwidth}{!}{
+\begin{tikzpicture}[
+    gn/.style={circle,draw,thick,minimum size=7mm,font=\small},
+    every node/.style={font=\small},
+    hl/.style={line width=1.2pt,red},
+    rarrow/.style={->,>=Stealth,line width=1.1pt,red}]
+  % --- H : A-C undirected; B->C oriented ---
+  \begin{scope}[xshift=0cm]
+    \node[gn] (A) at (0,0){$A$}; \node[gn] (B) at (3,0){$B$};
+    \node[gn] (C) at (1.5,-1.5){$C$};
+    \draw[-,thick] (A)--(C);
+    \draw[->,>=Stealth,thick] (B)--(C);
+    \only<2>{\draw[->,>=Stealth,hl] (B)--(C);}
+    \only<3>{\draw[hl,-] (A)--(C);}
+    \node[font=\bfseries] at (1.5,0.9){Server graph, $H$};
+  \end{scope}
+  % --- G^k : A->C, B->C ---
+  \begin{scope}[xshift=5.5cm]
+    \node[gn] (X) at (0,0){$A$}; \node[gn] (Y) at (3,0){$B$};
+    \node[gn] (Z) at (1.5,-1.5){$C$};
+    \draw[->,>=Stealth,thick] (X)--(Z);
+    \draw[->,>=Stealth,thick] (Y)--(Z);
+    \only<2>{\draw[->,>=Stealth,hl] (Y)--(Z);}
+    \only<3>{\draw[->,>=Stealth,hl] (X)--(Z);}
+    \node[font=\bfseries] at (1.5,0.9){Client graph, $G^k$};
+  \end{scope}
+  % --- nu(H,G^k) : B->C matched, A->C transferred ---
+  \begin{scope}[xshift=11cm]
+    \node[gn] (P) at (0,0){$A$}; \node[gn] (Q) at (3,0){$B$};
+    \node[gn] (R) at (1.5,-1.5){$C$};
+    \visible<2->{\draw[rarrow] (Q)--(R);}
+    \visible<3->{\draw[rarrow] (P)--(R);}
+    \node[font=\bfseries] at (1.5,0.9){Masked graph, $\nu(H,G^k)$};
+  \end{scope}
+\end{tikzpicture}}
+\end{figure}
+
+\vspace{-1mm}
+\centering{\footnotesize
+$R_k(H)=\mathcal{L}\!\big(\nu(H,G^k),\mathbb{D}^k\big)-\mathcal{L}(G^k,\mathbb{D}^k)$
+\;$\Rightarrow$\; extra edges oriented from cross-client differences.}
+
+\end{frame}
+
+
+% \begin{frame}{i-peri, phase 2 --- orient with the interventions \quad{\small(ex.\ 2: chain $A\to B\to C$)}}
+
+% \small Starting from that CPDAG, penalise \alert{orientations present in the
+% client but absent from the server}. The mask $\nu(H,G^k)$ now prioritises
+% undirected edges over oriented ones.
+
+% \vspace{2mm}
+% \begin{figure}\centering
+% \resizebox{0.92\textwidth}{!}{
+% \begin{tikzpicture}[
+%     gn/.style={circle,draw,thick,minimum size=7mm,font=\small},
+%     every node/.style={font=\small},
+%     hl/.style={line width=1.2pt,red},
+%     rarrow/.style={->,>=Stealth,line width=1.1pt,red}]
+%   % --- H : skeleton {A-B, B-C}, both undirected ---
+%   \begin{scope}[xshift=0cm]
+%     \node[gn] (A) at (0,0){$A$}; \node[gn] (B) at (3,0){$B$};
+%     \node[gn] (C) at (1.5,-1.5){$C$};
+%     \draw[-,thick] (A)--(B);
+%     \draw[-,thick] (B)--(C);
+%     \only<2>{\draw[hl,-] (A)--(B);}
+%     \only<3>{\draw[hl,-] (B)--(C);}
+%     \node[font=\bfseries] at (1.5,0.9){Server graph, $H$};
+%   \end{scope}
+%   % --- G^k : A->B, B->C ---
+%   \begin{scope}[xshift=5.5cm]
+%     \node[gn] (X) at (0,0){$A$}; \node[gn] (Y) at (3,0){$B$};
+%     \node[gn] (Z) at (1.5,-1.5){$C$};
+%     \draw[->,>=Stealth,thick] (X)--(Y);
+%     \draw[->,>=Stealth,thick] (Y)--(Z);
+%     \only<2>{\draw[->,>=Stealth,hl] (X)--(Y);}
+%     \only<3>{\draw[->,>=Stealth,hl] (Y)--(Z);}
+%     \node[font=\bfseries] at (1.5,0.9){Client graph, $G^k$};
+%   \end{scope}
+%   % --- nu(H,G^k) : A->B, B->C transferred ---
+%   \begin{scope}[xshift=11cm]
+%     \node[gn] (P) at (0,0){$A$}; \node[gn] (Q) at (3,0){$B$};
+%     \node[gn] (R) at (1.5,-1.5){$C$};
+%     \visible<2->{\draw[rarrow] (P)--(Q);}
+%     \visible<3->{\draw[rarrow] (Q)--(R);}
+%     \node[font=\bfseries] at (1.5,0.9){Masked graph, $\nu(H,G^k)$};
+%   \end{scope}
+% \end{tikzpicture}}
+% \end{figure}
+
+% \vspace{-1mm}
+% \centering{\footnotesize
+% $R_k(H)=\mathcal{L}\!\big(\nu(H,G^k),\mathbb{D}^k\big)-\mathcal{L}(G^k,\mathbb{D}^k)$
+% \;$\Rightarrow$\; extra edges oriented from cross-client differences.}
+
+% \end{frame}
+
+
+% ====================================================================
+% i-peri SLIDE 3 — what the Phi-CPDAG is, formally
+% ====================================================================
+\begin{frame}{What i-peri recovers: the $\Phi$-CPDAG}
+
+\small The server graph from Phase 2 is the \alert{$\Phi$-CPDAG}: strictly more
+oriented than the observational CPDAG, short of the fully directed I-CPDAG.
+
+\vspace{2mm}
+\begin{figure}\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[gn/.style={circle,draw,thick,minimum size=8mm,font=\small},
+    node distance=1.5cm, every node/.style={font=\small}]
+  % True DAG (intervention on B)
+  \begin{scope}[xshift=0cm]
+    \node[gn] (A1){$A$}; \node[gn,right of=A1] (B1){$B$};
+    \node[gn,below of=A1,xshift=0.75cm] (C1){$C$};
+    \node[above=0.05cm of B1]{\includegraphics[width=0.4cm]{img/hammer.png}};
+    \draw[->,>=Stealth,thick] (A1)--(B1);
+    \draw[->,>=Stealth,thick] (A1)--(C1);
+    \draw[->,>=Stealth,thick] (B1)--(C1);
+    \node[below=0.3cm of C1,font=\footnotesize,text=softgray]{True DAG};
+  \end{scope}
+  % CPDAG
+  \begin{scope}[xshift=3.5cm]
+    \node[gn] (A2){$A$}; \node[gn,right of=A2] (B2){$B$};
+    \node[gn,below of=A2,xshift=0.75cm] (C2){$C$};
+    \draw[-,thick] (A2)--(B2); \draw[-,thick] (A2)--(C2); \draw[-,thick] (B2)--(C2);
+    \node[below=0.3cm of C2,font=\footnotesize,text=softgray]{CPDAG};
+  \end{scope}
+  % Phi-CPDAG (what i-peri returns)
+  \begin{scope}[xshift=7cm]
+    \node[gn] (A3){$A$}; \node[gn,right of=A3] (B3){$B$};
+    \node[gn,below of=A3,xshift=0.75cm] (C3){$C$};
+    \draw[-,thick] (A3)--(B3);
+    \draw[->,>=Stealth,thick] (A3)--(C3);
+    \draw[->,>=Stealth,thick] (B3)--(C3);
+    \node[below=0.3cm of C3,font=\footnotesize,text=coral!140!black]{$\Phi$-CPDAG};
+  \end{scope}
+  % I-CPDAG
+  \begin{scope}[xshift=10.5cm]
+    \node[gn] (A4){$A$}; \node[gn,right of=A4] (B4){$B$};
+    \node[gn,below of=A4,xshift=0.75cm] (C4){$C$};
+    \draw[->,>=Stealth,thick] (A4)--(B4);
+    \draw[->,>=Stealth,thick] (A4)--(C4);
+    \draw[->,>=Stealth,thick] (B4)--(C4);
+    \node[below=0.3cm of C4,font=\footnotesize,text=softgray]{I-CPDAG};
+  \end{scope}
+  \node at (2.7,-0.7){\large$\to$}; \node at (6.2,-0.7){\large$\to$};
+  \node at (9.7,-0.7){\large$\dashrightarrow$};
+\end{tikzpicture}}
+\end{figure}
+
+\vspace{-1mm}
+\centering{\footnotesize Two $\Phi$-CPDAGs are \alert{$\Phi$-Markov equivalent}
+when they share skeleton and v-structures \emph{and} agree on which v-structures
+each family of interventions can create --- everything the unknown interventions
+identify, nothing more.}
+
+\end{frame}
+
+% \begin{frame} {Federated Causal Discovery}
+% 		\begin{figure}
+% 		\centering
+% 		\resizebox{0.63\textwidth}{!}{
+% 		\begin{tikzpicture}[
+% 			varnode/.style={
+% 				circle, draw, thick,
+% 				minimum size=0.7cm,
+% 				font=\small,
+% 				inner sep=2pt
+% 			},
+% 			server_varnode/.style={
+% 				circle, draw, thick,
+% 				minimum size=0.8cm,
+% 				font=\small,
+% 				inner sep=2pt,
+% 				fill=orange!15
+% 			},
+% 			hospital_box/.style={
+% 				draw, rounded corners=8pt, thick,
+% 				inner sep=14pt,
+% 				fill=blue!5
+% 			},
+% 			server_box/.style={
+% 				draw, rounded corners=8pt, thick,
+% 				inner sep=14pt,
+% 				fill=orange!5,
+% 				dashed
+% 			},
+% 			causal_arrow/.style={
+% 				->, >=Stealth, thick
+% 			},
+% 			federated_arrow/.style={
+% 				<->, >=Stealth, thick, dashed, gray
+% 			},
+% 			label_style/.style={
+% 				font=\bfseries\small
+% 			}
+% 			]
+
+% 			% ============================================================
+% 			% HOSPITAL 1 (left)
+% 			% ============================================================
+% 			\node[varnode, fill=blue!15] (h1_X1) at (0, 0)    {$X_1$};
+% 			\node[varnode, fill=blue!15] (h1_X2) at (1.6, 0)  {$X_2$};
+% 			\node[varnode, fill=blue!15] (h1_X3) at (0.8,-1.5){$X_3$};
+% 			\only<1>{
+% 			\draw[causal_arrow] (h1_X1) -- (h1_X2);
+% 			\draw[causal_arrow] (h1_X2) -- (h1_X3);
+% 			\draw[causal_arrow] (h1_X1) -- (h1_X3);
+% 			}
+% 			\visible<2->{
+% 			\draw[-, >=Stealth, thick] (h1_X1) -- (h1_X2);
+% 			\draw[-, >=Stealth, thick] (h1_X2) -- (h1_X3);
+% 			\draw[-, >=Stealth, thick] (h1_X1) -- (h1_X3);
+% 			}
+% 			\begin{pgfonlayer}{background}
+% 			\node[hospital_box, fit=(h1_X1)(h1_X2)(h1_X3)] (hop1_box) {};
+% 			\end{pgfonlayer}
+
+% 			% Hospital 1 image
+% 			\node[above=0.1cm of hop1_box.north, anchor=south] {
+% 			\includegraphics[width=1.2cm, keepaspectratio]{img/hop_1.png}
+% 			};
+% 			\node[font=\bfseries\small, above=1.55cm of hop1_box.north, anchor=south] {};
+
+% 			% ============================================================
+% 			% HOSPITAL 2 (right)
+% 			% ============================================================
+% 			\node[varnode, fill=green!20] (h2_X1) at (5.2, 0)   {$X_1$};
+% 			\node[varnode, fill=green!20] (h2_X2) at (6.8, 0)   {$X_2$};
+% 			\node[varnode, fill=green!20] (h2_X3) at (6.0,-1.5) {$X_3$};
+% 			\only<1>{
+% 			\draw[causal_arrow] (h2_X1) -- (h2_X2);
+% 			\draw[causal_arrow] (h2_X2) -- (h2_X3);
+% 			\draw[causal_arrow] (h2_X1) -- (h2_X3);
+% 			}
+% 			\only<2-3>{
+% 			\draw[-, >=Stealth, thick] (h2_X1) -- (h2_X2);
+% 			\draw[-, >=Stealth, thick] (h2_X2) -- (h2_X3);
+% 			\draw[-, >=Stealth, thick] (h2_X1) -- (h2_X3);
+% 			}
+% 			\only<4>{
+% 			% \draw[causal_arrow] (h2_X1) -- (h2_X2);
+% 			\draw[causal_arrow] (h2_X2) -- (h2_X3);
+% 			\draw[causal_arrow] (h2_X1) -- (h2_X3);
+% 			\node[above=0.05cm of h2_X2.north west, anchor=south] {
+% 				\includegraphics[width=0.6cm, keepaspectratio]{img/hammer.png}
+% 			};
+% 			}
+
+% 			\begin{pgfonlayer}{background}
+% 			\node[hospital_box, fill=green!5, fit=(h2_X1)(h2_X2)(h2_X3)] (hop2_box) {};
+% 			\end{pgfonlayer}
+
+% 			% Hospital 2 image
+% 			\node[above=0.1cm of hop2_box.north, anchor=south] {
+% 			\includegraphics[width=1.2cm, keepaspectratio]{img/hop_2.png}
+% 			};
+% 			\node[font=\bfseries\small, above=1.55cm of hop2_box.north, anchor=south] {};
+
+% 			% ============================================================
+% 			% CENTRAL SERVER (bottom center)
+% 			% ============================================================
+% 			\visible<3>{
+% 			\node[server_varnode] (s_X1) at (2.6,-4.5)  {$X_1$};
+% 			\node[server_varnode] (s_X2) at (4.2,-4.5)  {$X_2$};
+% 			\node[server_varnode] (s_X3) at (3.4,-6.0)  {$X_3$};
+% 			}
+% 			\only<3>{
+% 			\draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% 			\draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+% 			\draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+% 			}
+% 			\only<4>{
+% 			% \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% 			% \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+% 			% \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+% 			% Big question mark over the server graph
+% 			\node[font=\fontsize{60}{60}\selectfont\bfseries, red!70!black, opacity=0.75]
+% 				at (3.4,-5.3) {?};
+% 			}
+% 			\begin{pgfonlayer}{background}
+% 			\node[server_box, fit=(s_X1)(s_X2)(s_X3),
+% 					label={[label_style, orange!80!black]above:Central Server}] (server_box) {};
+% 			\end{pgfonlayer}
+
+% 			% ============================================================
+% 			% Federated arrows: hospitals -> server
+% 			% ============================================================
+% 			\draw[federated_arrow, line width=1pt, blue!60]
+% 			(hop1_box.south) -- ++(0,-0.3) -- (server_box.north west);
+
+% 			\draw[federated_arrow, line width=1pt, green!60!black]
+% 			(hop2_box.south) -- ++(0,-0.3) -- (server_box.north east);
+
+% 			% Lock icons on communication arrows
+% 			\visible<2->{
+% 			\node at ($(hop1_box.south)!0.5!(server_box.north west)+(0,0.15)$) {
+% 				\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}
+% 			};
+% 			\node at ($(hop2_box.south)!0.5!(server_box.north east)+(0,0.15)$) {
+% 				\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}
+% 			};
+% 			}
+% 			% ============================================================
+% 			% Private data labelscom
+% 			% ============================================================
+% 			\node[font=\scriptsize\itshape, gray, below=0.08cm of hop1_box.south] {};
+% 			\node[font=\scriptsize\itshape, gray, below=0.08cm of hop2_box.south] {};
+
+% 			\end{tikzpicture}
+% 		}
+% 	\end{figure}
+% \end{frame}
+
+% % ====================================================================
+% % i-peri SLIDE 2 — Regret: the mechanism behind the diagram
+% % ====================================================================
+% \begin{frame}{Regret-based federated causal discovery}
+
+% \small The server never sees the data --- only a \alert{regret} per client\,%
+% \footnote{\scriptsize Mian et al.\ \emph{Nothing but Regrets}, AISTATS 2023}.
+
+% \vspace{2mm}
+% \begin{columns}[c]
+% \column{0.42\textwidth}
+% \centering
+% \begin{tikzpicture}[vnode/.style={circle,draw=imecBlue,fill=imecBlue!10,
+%       text=imecBlue!140!black,font=\small,minimum size=7mm,inner sep=1pt}]
+%   % client graph G^k
+%   \node[vnode] (g1) at (0,0){$X_1$};
+%   \node[vnode] (g2) at (1.5,0){$X_2$};
+%   \node[vnode] (g3) at (0.75,-1.3){$X_3$};
+%   \draw[flow] (g1)--(g2); \draw[flow] (g2)--(g3); \draw[flow] (g1)--(g3);
+%   \node[font=\scriptsize,text=softgray] at (0.75,-2.0){client $G^k$};
+% \end{tikzpicture}
+% \\[1mm]
+% {\scriptsize\color{softgray}$\xrightarrow{\;R_k(H)\;}$ server graph $H$}
+
+% \column{0.58\textwidth}
+% \small For server graph $H$, client $k$ returns
+% \[
+%   R_k(H)=\mathcal{L}(H,\mathbb{D}^k)-\mathcal{L}(G^k,\mathbb{D}^k)\;\ge\;0 .
+% \]
+% {\footnotesize
+% $\bullet$ $R_k(H)=0$ $\iff$ $H$ fits client $k$ as well as its own graph $G^k$\\
+% $\bullet$ Server adds/removes edges (GES-style) to drive \alert{every}
+% $R_k(H)\to 0$\\
+% $\bullet$ Only regrets cross the wire --- \alert{data stays local}}
+
+% \smallskip
+% {\footnotesize\color{softgray}Convergence holds under one assumption:
+% \alert{all clients share the same graph}.}
+% \end{columns}
+
+% \end{frame}
+
+% % ====================================================================
+% % i-peri SLIDE 3 — Why it breaks, and the masking idea
+% % ====================================================================
+% \begin{frame}{When clients differ: unknown interventions}
+
+% \small A site's protocol is an \alert{unknown intervention}: it \alert{deletes
+% incoming edges} to the targeted node (and can unshield colliders). So the local
+% $G^k$ genuinely \alert{disagree} --- and the regret never reaches zero.
+
+% \vspace{2mm}
+% \begin{center}
+% \begin{tikzpicture}[vnode/.style={circle,draw=teal,fill=teal!10,
+%       text=teal!140!black,font=\small,minimum size=7mm,inner sep=1pt}]
+%   \node[vnode] (b1) at (0,0){$X_1$};
+%   \node[vnode] (b2) at (1.6,0){$X_2$};
+%   \node[vnode] (b3) at (0.8,-1.3){$X_3$};
+%   \node at (1.6,0.75){\includegraphics[width=0.5cm]{img/hammer.png}};
+%   \draw[flow] (b2)--(b3); \draw[flow] (b1)--(b3);
+%   \node[coral,font=\small\bfseries] at ($(b1)!0.5!(b2)+(0,1.5mm)$){$\times$};
+%   \node[font=\scriptsize,text=softgray] at (0.8,-2.0){$do(X_2)$ removes $X_1\!\to\!X_2$};
+% \end{tikzpicture}
+% \end{center}
+
+% \vspace{1mm}
+% {\footnotesize\textbf{Fix.} Don't compare $H$ to $G^k$ directly. \alert{Mask} $H$
+% through the client's graph first --- so a difference that an intervention
+% \emph{explains} is no longer penalised. i-peri does this in two phases.}
+
+% \end{frame}
+
+
+
+% % ====================================================================
+% % i-peri SLIDE 6 — The Phi-CPDAG that i-peri returns
+% % ====================================================================
+% \begin{frame}{What i-peri returns: the $\Phi$-CPDAG}
+
+% \small Two masking phases recover a representative strictly tighter than the
+% observational CPDAG: more edges oriented, without ever leaving rung-1 privacy.
+
+% \vspace{2mm}
+% \begin{figure}\centering
+% \resizebox{0.96\textwidth}{!}{
+% \begin{tikzpicture}[gn/.style={circle,draw,thick,minimum size=8mm,font=\small},
+%     node distance=1.5cm, every node/.style={font=\small}]
+%   % True DAG
+%   \begin{scope}[xshift=0cm]
+%     \node[gn] (A1){$A$}; \node[gn,right of=A1] (B1){$B$};
+%     \node[gn,below of=A1,xshift=0.75cm] (C1){$C$};
+%     \node[above=0.05cm of B1]{\includegraphics[width=0.4cm]{img/hammer.png}};
+%     \draw[flow] (A1)--(B1); \draw[flow] (A1)--(C1); \draw[flow] (B1)--(C1);
+%     \node[below=0.3cm of C1,font=\footnotesize,text=softgray]{True DAG};
+%   \end{scope}
+%   % CPDAG
+%   \begin{scope}[xshift=3.5cm]
+%     \node[gn] (A2){$A$}; \node[gn,right of=A2] (B2){$B$};
+%     \node[gn,below of=A2,xshift=0.75cm] (C2){$C$};
+%     \draw[-,thick] (A2)--(B2); \draw[-,thick] (A2)--(C2); \draw[-,thick] (B2)--(C2);
+%     \node[below=0.3cm of C2,font=\footnotesize,text=softgray]{CPDAG};
+%   \end{scope}
+%   % Phi-CPDAG
+%   \begin{scope}[xshift=7cm]
+%     \node[gn] (A3){$A$}; \node[gn,right of=A3] (B3){$B$};
+%     \node[gn,below of=A3,xshift=0.75cm] (C3){$C$};
+%     \draw[-,thick] (A3)--(B3); \draw[flow] (A3)--(C3); \draw[flow] (B3)--(C3);
+%     \node[below=0.3cm of C3,font=\footnotesize,text=coral!140!black]
+%       {$\Phi$-CPDAG};
+%   \end{scope}
+%   % I-CPDAG
+%   \begin{scope}[xshift=10.5cm]
+%     \node[gn] (A4){$A$}; \node[gn,right of=A4] (B4){$B$};
+%     \node[gn,below of=A4,xshift=0.75cm] (C4){$C$};
+%     \draw[flow] (A4)--(B4); \draw[flow] (A4)--(C4); \draw[flow] (B4)--(C4);
+%     \node[below=0.3cm of C4,font=\footnotesize,text=softgray]{I-CPDAG};
+%   \end{scope}
+%   \node at (2.7,-0.7){\large$\to$}; \node at (6.2,-0.7){\large$\to$};
+%   \node at (9.7,-0.7){\large$\dashrightarrow$};
+% \end{tikzpicture}}
+% \end{figure}
+
+% \vspace{-1mm}
+% \centering{\footnotesize i-peri stops at the \alert{$\Phi$-CPDAG} --- everything
+% the unknown interventions can identify --- between the observational CPDAG and
+% the fully oriented I-CPDAG.}
+
+% \end{frame}
+
+% \begin{frame} {Federated Causal Discovery}
+%     Federated Causal Discovery (FCD) is the problem of estimating a causal graph from data distributed across multiple clients.
+% 	\vspace{0.3cm}
+	
+% 	\begin{itemize}
+% 		\item Clients hold data that cannot be shared due to privacy, legal, or ethical constraints.
+% 		\item The goal is to learn a global causal graph that captures the underlying causal relationships at the client-level on a central server.
+% 	\end{itemize}
+
+% \end{frame}
+
+% \begin{frame}{Regret-Based Federated Causal Discovery}
+%     Regret-based FCD aims\footnote{\scriptsize Mian et al. Nothing but Regrets: Privacy-Preserving Federated Causal Discovery. AISTATS 2023}, to discover causal structure while sharing only regrets, thereby preserving privacy at the client-level.
+%     \vspace{0.3cm}
+
+%     \begin{itemize}
+%         \item Regrets measure the discrepancy between the server and the client graph based on the client's data.
+%         \item When server graph $H$ and client graph $G^k$ are equal the regret is zero.
+%     \end{itemize}
+%     \vspace{0.3cm}
+
+%     \emph{Assumption:} All client share the same graph.
+
+%     % $$R_k(H) = L(H, \mathbb{D}^k) - L(G^k,\mathbb{D}^k).$$
+
+% \end{frame}
+
+% \begin{frame}{Regret-Based Federated Causal Discovery}
+%     \begin{minipage}{0.45\textwidth}
+%         \vspace{-1cm}
+%         \begin{figure}
+% 		\centering
+%         \resizebox{\textwidth}{!}{
+% 		\begin{tikzpicture}[
+% 			varnode/.style={
+% 				circle, draw, thick,
+% 				minimum size=0.7cm,
+% 				font=\small,
+% 				inner sep=2pt
+% 			},
+% 			server_varnode/.style={
+% 				circle, draw, thick,
+% 				minimum size=0.8cm,
+% 				font=\small,
+% 				inner sep=2pt,
+% 				fill=orange!15
+% 			},
+% 			hospital_box/.style={
+% 				draw, rounded corners=8pt, thick,
+% 				inner sep=14pt,
+% 				fill=blue!5
+% 			},
+% 			server_box/.style={
+% 				draw, rounded corners=8pt, thick,
+% 				inner sep=14pt,
+% 				fill=orange!5,
+% 				dashed
+% 			},
+% 			causal_arrow/.style={
+% 				->, >=Stealth, thick
+% 			},
+% 			federated_arrow/.style={
+% 				<->, >=Stealth, thick, dashed, gray
+% 			},
+% 			label_style/.style={
+% 				font=\bfseries\small
+% 			}
+% 			]
+
+% 			% ============================================================
+% 			% HOSPITAL 1 (left)
+% 			% ============================================================
+% 			\node[varnode, fill=blue!15] (h1_X1) at (0, 0)    {$X_1$};
+% 			\node[varnode, fill=blue!15] (h1_X2) at (1.6, 0)  {$X_2$};
+% 			\node[varnode, fill=blue!15] (h1_X3) at (0.8,-1.5){$X_3$};
+%             \visible<1>{
+% 			\draw[causal_arrow] (h1_X1) -- (h1_X2);
+% 			\draw[causal_arrow] (h1_X2) -- (h1_X3);
+% 			\draw[causal_arrow] (h1_X1) -- (h1_X3);
+%             }
+% 			\visible<2->{
+% 			\draw[-, >=Stealth, thick] (h1_X1) -- (h1_X2);
+% 			\draw[-, >=Stealth, thick] (h1_X2) -- (h1_X3);
+% 			\draw[-, >=Stealth, thick] (h1_X1) -- (h1_X3);
+% 			}
+% 			\begin{pgfonlayer}{background}
+% 			\node[hospital_box, fit=(h1_X1)(h1_X2)(h1_X3)] (hop1_box) {};
+% 			\end{pgfonlayer}
+
+% 			% Hospital 1 image
+% 			\node[above=0.1cm of hop1_box.north, anchor=south] {$G^1$};
+% 			\node[font=\bfseries\small, above=1.55cm of hop1_box.north, anchor=south] {};
+
+% 			% ============================================================
+% 			% HOSPITAL 2 (right)
+% 			% ============================================================
+% 			\node[varnode, fill=green!20] (h2_X1) at (5.2, 0)   {$X_1$};
+% 			\node[varnode, fill=green!20] (h2_X2) at (6.8, 0)   {$X_2$};
+% 			\node[varnode, fill=green!20] (h2_X3) at (6.0,-1.5) {$X_3$};
+% 			\visible<1>{
+% 			\draw[causal_arrow] (h2_X1) -- (h2_X2);
+% 			\draw[causal_arrow] (h2_X2) -- (h2_X3);
+% 			\draw[causal_arrow] (h2_X1) -- (h2_X3);
+%             }
+% 			\visible<2->{
+% 			\draw[-, >=Stealth, thick] (h2_X1) -- (h2_X2);
+% 			\draw[-, >=Stealth, thick] (h2_X2) -- (h2_X3);
+% 			\draw[-, >=Stealth, thick] (h2_X1) -- (h2_X3);
+% 			}
+% 			% \only<5>{
+% 			% % \draw[causal_arrow] (h2_X1) -- (h2_X2);
+% 			% \draw[causal_arrow] (h2_X2) -- (h2_X3);
+% 			% \draw[causal_arrow] (h2_X1) -- (h2_X3);
+% 			% \node[above=0.05cm of h2_X2.north west, anchor=south] {
+% 			% 	\includegraphics[width=0.6cm, keepaspectratio]{img/hammer.png}
+% 			% };
+% 			% }
+
+% 			\begin{pgfonlayer}{background}
+% 			\node[hospital_box, fill=green!5, fit=(h2_X1)(h2_X2)(h2_X3)] (hop2_box) {};
+% 			\end{pgfonlayer}
+
+% 			% Hospital 2 image
+% 			\node[above=0.1cm of hop2_box.north, anchor=south] {$G^2$};
+% 			\node[font=\bfseries\small, above=1.55cm of hop2_box.north, anchor=south] {};
+
+% 			% ============================================================
+% 			% CENTRAL SERVER (bottom center)
+% 			% ============================================================
+			
+% 			\node[server_varnode] (s_X1) at (2.6,-4.5)  {$X_1$};
+% 			\node[server_varnode] (s_X2) at (4.2,-4.5)  {$X_2$};
+% 			\node[server_varnode] (s_X3) at (3.4,-6.0)  {$X_3$};
+			
+% 			\visible<3>{
+% 			\draw[->, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% 			}
+%             \visible<4->{
+%             \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+%             }
+%             \visible<5->{
+%             \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+%             }
+%             \visible<6->{
+%             \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+%             }
+% 			% \only<5>{
+% 			% % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% 			% % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+% 			% % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+% 			% % Big question mark over the server graph
+% 			% \node[font=\fontsize{60}{60}\selectfont\bfseries, red!70!black, opacity=0.75]
+% 			% 	at (3.4,-5.3) {?};
+% 			% }
+% 			\begin{pgfonlayer}{background}
+% 			\node[server_box, fit=(s_X1)(s_X2)(s_X3),
+% 					label={[label_style, orange!80!black]above:$H$}] (server_box) {};
+% 			\end{pgfonlayer}
+
+% 			% ============================================================
+% 			% Federated arrows: hospitals -> server
+% 			% ============================================================
+% 			\draw[federated_arrow, line width=1pt, blue!60]
+% 			(hop1_box.south) -- ++(0,-0.3) -- (server_box.north west);
+
+% 			\draw[federated_arrow, line width=1pt, green!60!black]
+% 			(hop2_box.south) -- ++(0,-0.3) -- (server_box.north east);
+
+% 			% Lock icons on communication arrows
+% 			\visible<3->{
+% 			\node at ($(hop1_box.south)!0.5!(server_box.north west)+(0,0.15)$) {
+% 				\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}
+% 			};
+% 			\node at ($(hop2_box.south)!0.5!(server_box.north east)+(0,0.15)$) {
+% 				\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}
+% 			};
+% 			}
+% 			% ============================================================
+% 			% Private data labelscom
+% 			% ============================================================
+% 			\node[font=\scriptsize\itshape, gray, below=0.08cm of hop1_box.south] {};
+% 			\node[font=\scriptsize\itshape, gray, below=0.08cm of hop2_box.south] {};
+
+% 			\end{tikzpicture}
+%         }
+% 	\end{figure}
+%     \end{minipage}
+%     \hfill
+%     \begin{minipage}{0.45\textwidth}
+%         \begin{itemize}
+%             \visible<1->{
+%             \item We discover the local client graph, using PC for instance.
+%             }
+%             \visible<3->{
+%             \item We add and remove edges from $H$ based on the received regrets until it converges to zero for all clients.
+%             }
+%             % \visible<3->{
+%             % \item Clients compute the regret $R_k(H)$ and send it back to the server.
+%             % \item The server updates the global graph $H$ by adding or removing edges based on the received regrets, following the principles of the GES algorithm.
+%             % }
+
+%         \end{itemize}
+%     \end{minipage}
+% \end{frame}
+
+% % \begin{frame}{Regret-Based Federated Causal Discovery}
+% %     \begin{minipage}{0.45\textwidth}
+% %     \begin{figure}
+% % 		\centering
+% % 		\resizebox{\textwidth}{!}{
+% % 		\begin{tikzpicture}[
+% % 			varnode/.style={
+% % 				circle, draw, thick,
+% % 				minimum size=0.7cm,
+% % 				font=\small,
+% % 				inner sep=2pt
+% % 			},
+% % 			server_varnode/.style={
+% % 				circle, draw, thick,
+% % 				minimum size=0.8cm,
+% % 				font=\small,
+% % 				inner sep=2pt,
+% % 				fill=orange!15
+% % 			},
+% % 			hospital_box/.style={
+% % 				draw, rounded corners=8pt, thick,
+% % 				inner sep=14pt,
+% % 				fill=blue!5
+% % 			},
+% % 			server_box/.style={
+% % 				draw, rounded corners=8pt, thick,
+% % 				inner sep=14pt,
+% % 				fill=orange!5,
+% % 				dashed
+% % 			},
+% % 			causal_arrow/.style={
+% % 				->, >=Stealth, thick
+% % 			},
+% % 			federated_arrow/.style={
+% % 				<->, >=Stealth, thick, dashed, gray
+% % 			},
+% % 			label_style/.style={
+% % 				font=\bfseries\small
+% % 			}
+% % 			]
+
+% % 			% ============================================================
+% % 			% HOSPITAL 1 (left)
+% % 			% ============================================================
+% % 			\node[varnode, fill=blue!15] (h1_X1) at (0, 0)    {$X_1$};
+% % 			\node[varnode, fill=blue!15] (h1_X2) at (1.6, 0)  {$X_2$};
+% % 			\node[varnode, fill=blue!15] (h1_X3) at (0.8,-1.5){$X_3$};
+% % 			\visible<1>{
+% % 			\draw[causal_arrow] (h1_X1) -- (h1_X2);
+% % 			\draw[causal_arrow] (h1_X2) -- (h1_X3);
+% % 			\draw[causal_arrow] (h1_X1) -- (h1_X3);
+% % 			}
+% % 			\visible<2->{
+% % 			\draw[-, >=Stealth, thick] (h1_X1) -- (h1_X2);
+% % 			\draw[-, >=Stealth, thick] (h1_X2) -- (h1_X3);
+% % 			\draw[-, >=Stealth, thick] (h1_X1) -- (h1_X3);
+% % 			}
+% % 			\begin{pgfonlayer}{background}
+% % 			\node[hospital_box, fit=(h1_X1)(h1_X2)(h1_X3)] (hop1_box) {};
+% % 			\end{pgfonlayer}
+
+% % 			% Hospital 1 image
+% % 			\node[above=0.1cm of hop1_box.north, anchor=south] {
+% % 			\includegraphics[width=1.2cm, keepaspectratio]{img/hop_1.png}
+% % 			};
+% % 			\node[font=\bfseries\small, above=1.55cm of hop1_box.north, anchor=south] {};
+
+% % 			% ============================================================
+% % 			% HOSPITAL 2 (right)
+% % 			% ============================================================
+% % 			\node[varnode, fill=green!20] (h2_X1) at (5.2, 0)   {$X_1$};
+% % 			\node[varnode, fill=green!20] (h2_X2) at (6.8, 0)   {$X_2$};
+% % 			\node[varnode, fill=green!20] (h2_X3) at (6.0,-1.5) {$X_3$};
+% % 			\only<1>{
+% % 			\draw[causal_arrow] (h2_X1) -- (h2_X2);
+% % 			\draw[causal_arrow] (h2_X2) -- (h2_X3);
+% % 			\draw[causal_arrow] (h2_X1) -- (h2_X3);
+% % 			}
+% % 			\only<2-3>{
+% % 			\draw[-, >=Stealth, thick] (h2_X1) -- (h2_X2);
+% % 			\draw[-, >=Stealth, thick] (h2_X2) -- (h2_X3);
+% % 			\draw[-, >=Stealth, thick] (h2_X1) -- (h2_X3);
+% % 			}
+% % 			\only<4>{
+% % 			% \draw[causal_arrow] (h2_X1) -- (h2_X2);
+% % 			\draw[causal_arrow] (h2_X2) -- (h2_X3);
+% % 			\draw[causal_arrow] (h2_X1) -- (h2_X3);
+% % 			\node[above=0.05cm of h2_X2.north west, anchor=south] {
+% % 				\includegraphics[width=0.6cm, keepaspectratio]{img/hammer.png}
+% % 			};
+% % 			}
+
+% % 			\begin{pgfonlayer}{background}
+% % 			\node[hospital_box, fill=green!5, fit=(h2_X1)(h2_X2)(h2_X3)] (hop2_box) {};
+% % 			\end{pgfonlayer}
+
+% % 			% Hospital 2 image
+% % 			\node[above=0.1cm of hop2_box.north, anchor=south] {
+% % 			\includegraphics[width=1.2cm, keepaspectratio]{img/hop_2.png}
+% % 			};
+% % 			\node[font=\bfseries\small, above=1.55cm of hop2_box.north, anchor=south] {};
+
+% % 			% ============================================================
+% % 			% CENTRAL SERVER (bottom center)
+% % 			% ============================================================
+% % 			\visible<3>{
+% % 			\node[server_varnode] (s_X1) at (2.6,-4.5)  {$X_1$};
+% % 			\node[server_varnode] (s_X2) at (4.2,-4.5)  {$X_2$};
+% % 			\node[server_varnode] (s_X3) at (3.4,-6.0)  {$X_3$};
+% % 			}
+% % 			\only<3>{
+% % 			\draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% % 			\draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+% % 			\draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+% % 			}
+% % 			\only<4>{
+% % 			% \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% % 			% \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+% % 			% \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+% % 			% Big question mark over the server graph
+% % 			\node[font=\fontsize{60}{60}\selectfont\bfseries, red!70!black, opacity=0.75]
+% % 				at (3.4,-5.3) {?};
+% % 			}
+% % 			\begin{pgfonlayer}{background}
+% % 			\node[server_box, fit=(s_X1)(s_X2)(s_X3),
+% % 					label={[label_style, orange!80!black]above:Central Server}] (server_box) {};
+% % 			\end{pgfonlayer}
+
+% % 			% ============================================================
+% % 			% Federated arrows: hospitals -> server
+% % 			% ============================================================
+% % 			\draw[federated_arrow, line width=1pt, blue!60]
+% % 			(hop1_box.south) -- ++(0,-0.3) -- (server_box.north west);
+
+% % 			\draw[federated_arrow, line width=1pt, green!60!black]
+% % 			(hop2_box.south) -- ++(0,-0.3) -- (server_box.north east);
+
+% % 			% Lock icons on communication arrows
+% % 			\visible<3->{
+% % 			\node at ($(hop1_box.south)!0.5!(server_box.north west)+(0,0.15)$) {
+% % 				\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}
+% % 			};
+% % 			\node at ($(hop2_box.south)!0.5!(server_box.north east)+(0,0.15)$) {
+% % 				\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}
+% % 			};
+% % 			}
+% % 			% ============================================================
+% % 			% Private data labelscom
+% % 			% ============================================================
+% % 			\node[font=\scriptsize\itshape, gray, below=0.08cm of hop1_box.south] {};
+% % 			\node[font=\scriptsize\itshape, gray, below=0.08cm of hop2_box.south] {};
+
+% % 			\end{tikzpicture}
+% % 		}
+% % 	\end{figure}
+% %     \end{minipage}
+% %     \hfill
+% %     \begin{minipage}{0.45\textwidth}
+% %         \begin{itemize}
+% %             \visible<1->{
+% %             \item We discover the local client graph, using PC for instance.
+% %             }
+% %             \visible<2->{
+% %             \item We can add an edge to the empty graph $H$ at the server-level and send it to the clients.
+% %             }
+% %             \visible<4->{
+% %             \item We keep adding or removing edges from $H$ based on the received regrets until it converges to zero for all clients.
+% %             }
+% %             % \visible<3->{
+% %             % \item Clients compute the regret $R_k(H)$ and send it back to the server.
+% %             % \item The server updates the global graph $H$ by adding or removing edges based on the received regrets, following the principles of the GES algorithm.
+% %             % }
+
+% %         \end{itemize}
+% %     \end{minipage}
+
+% % \end{frame}
+
+% % \begin{frame}{Regret-Based Federated Causal Discovery}
+% %     The server updates iteratively the global graph $H$ based on the regrets received from the clients, aiming to minimize the worst regret across all clients.
+% %     \vspace{0.3cm}
+
+% %     \begin{itemize}
+% %         \item We start from an empty graph $H$ at the server-level.
+% %         \item Edges are added or removed from $H$ following the principles of the GES algorithm.
+% %         \item This iterative process continues until convergence, which is guaranteed for $n \to \infty$.
+% %     \end{itemize}
+
+% % \end{frame}
+
+
+
+% % \begin{frame}{What about interventions?}
+% %     What if clients have interventional data? Can we still apply regret-based FCD? Can we do better?
+% %     \vspace{0.3cm}
+
+% %     Convergence is not guaranteed anymore since we might have missing edges at the client-level due to structural interventions. 
+% %     \vspace{-1.8cm}
+
+% %     \begin{figure}
+% % 		\centering
+% %         \resizebox{\textwidth}{!}{
+% % 		\begin{tikzpicture}[
+% % 			varnode/.style={
+% % 				circle, draw, thick,
+% % 				minimum size=0.7cm,
+% % 				font=\small,
+% % 				inner sep=2pt
+% % 			},
+% % 			server_varnode/.style={
+% % 				circle, draw, thick,
+% % 				minimum size=0.8cm,
+% % 				font=\small,
+% % 				inner sep=2pt,
+% % 				fill=orange!15
+% % 			},
+% % 			hospital_box/.style={
+% % 				draw, rounded corners=8pt, thick,
+% % 				inner sep=14pt,
+% % 				fill=blue!5
+% % 			},
+% % 			server_box/.style={
+% % 				draw, rounded corners=8pt, thick,
+% % 				inner sep=14pt,
+% % 				fill=orange!5,
+% % 				dashed
+% % 			},
+% % 			causal_arrow/.style={
+% % 				->, >=Stealth, thick
+% % 			},
+% % 			federated_arrow/.style={
+% % 				<->, >=Stealth, thick, dashed, gray
+% % 			},
+% % 			label_style/.style={
+% % 				font=\bfseries\small
+% % 			}
+% % 			]
+
+% % 			% ============================================================
+% % 			% HOSPITAL 1 (left)
+% % 			% ============================================================
+% % 			\node[varnode, fill=blue!15] (h1_X1) at (0, 0)    {$X_1$};
+% % 			\node[varnode, fill=blue!15] (h1_X2) at (1.6, 0)  {$X_2$};
+% % 			\node[varnode, fill=blue!15] (h1_X3) at (0.8,-1.5){$X_3$};
+% % 			\draw[causal_arrow] (h1_X1) -- (h1_X2);
+% % 			\draw[causal_arrow] (h1_X2) -- (h1_X3);
+% % 			\draw[causal_arrow] (h1_X1) -- (h1_X3);
+
+% % 			\begin{pgfonlayer}{background}
+% % 			\node[hospital_box, fit=(h1_X1)(h1_X2)(h1_X3)] (hop1_box) {};
+% % 			\end{pgfonlayer}
+
+% % 			% Hospital 1 image
+% % 			\node[above=0.1cm of hop1_box.north, anchor=south] {$G^1$};
+% % 			\node[font=\bfseries\small, above=1.55cm of hop1_box.north, anchor=south] {};
+
+% % 			% ============================================================
+% % 			% HOSPITAL 2 (right)
+% % 			% ============================================================
+% % 			\node[varnode, fill=green!20] (h2_X1) at (5.2, 0)   {$X_1$};
+% % 			\node[varnode, fill=green!20] (h2_X2) at (6.8, 0)   {$X_2$};
+% % 			\node[varnode, fill=green!20] (h2_X3) at (6.0,-1.5) {$X_3$};
+% % 			% \draw[causal_arrow] (h2_X1) -- (h2_X2);
+% % 			\draw[causal_arrow] (h2_X2) -- (h2_X3);
+% % 			\draw[causal_arrow] (h2_X1) -- (h2_X3);
+           
+% %             \node[above=0.05cm of h2_X2.north west, anchor=south] {
+% % 				\includegraphics[width=0.6cm, keepaspectratio]{img/hammer.png}
+% % 			};
+% % 			% \only<5>{
+% % 			% % \draw[causal_arrow] (h2_X1) -- (h2_X2);
+% % 			% \draw[causal_arrow] (h2_X2) -- (h2_X3);
+% % 			% \draw[causal_arrow] (h2_X1) -- (h2_X3);
+% % 			% \node[above=0.05cm of h2_X2.north west, anchor=south] {
+% % 			% 	\includegraphics[width=0.6cm, keepaspectratio]{img/hammer.png}
+% % 			% };
+% % 			% }
+
+% % 			\begin{pgfonlayer}{background}
+% % 			\node[hospital_box, fill=green!5, fit=(h2_X1)(h2_X2)(h2_X3)] (hop2_box) {};
+% % 			\end{pgfonlayer}
+
+% % 			% Hospital 2 image
+% % 			\node[above=0.1cm of hop2_box.north, anchor=south] {$G^2$};
+% % 			\node[font=\bfseries\small, above=1.55cm of hop2_box.north, anchor=south] {};
+
+% % 			% ============================================================
+% % 			% CENTRAL SERVER (bottom center)
+% % 			% ============================================================
+			
+% % 			% \node[server_varnode] (s_X1) at (2.6,-4.5)  {$X_1$};
+% % 			% \node[server_varnode] (s_X2) at (4.2,-4.5)  {$X_2$};
+% % 			% \node[server_varnode] (s_X3) at (3.4,-6.0)  {$X_3$};
+			
+% % 			% \visible<3>{
+% % 			% \draw[->, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% % 			% }
+% %             % \visible<4->{
+% %             % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% %             % }
+% %             % \visible<5->{
+% %             % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+% %             % }
+% %             % \visible<6->{
+% %             % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+% %             % }
+% % 			% % \only<5>{
+% % 			% % % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% % 			% % % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+% % 			% % % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+% % 			% % % Big question mark over the server graph
+% % 			% % \node[font=\fontsize{60}{60}\selectfont\bfseries, red!70!black, opacity=0.75]
+% % 			% % 	at (3.4,-5.3) {?};
+% % 			% % }
+% % 			% \begin{pgfonlayer}{background}
+% % 			% \node[server_box, fit=(s_X1)(s_X2)(s_X3),
+% % 			% 		label={[label_style, orange!80!black]above:$H$}] (server_box) {};
+% % 			% \end{pgfonlayer}
+
+% % 			% % ============================================================
+% % 			% % Federated arrows: hospitals -> server
+% % 			% % ============================================================
+% % 			% \draw[federated_arrow, line width=1pt, blue!60]
+% % 			% (hop1_box.south) -- ++(0,-0.3) -- (server_box.north west);
+
+% % 			% \draw[federated_arrow, line width=1pt, green!60!black]
+% % 			% (hop2_box.south) -- ++(0,-0.3) -- (server_box.north east);
+
+% % 			% % Lock icons on communication arrows
+% % 			% \visible<3->{
+% % 			% \node at ($(hop1_box.south)!0.5!(server_box.north west)+(0,0.15)$) {
+% % 			% 	\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}
+% % 			% };
+% % 			% \node at ($(hop2_box.south)!0.5!(server_box.north east)+(0,0.15)$) {
+% % 			% 	\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}
+% % 			% };
+% % 			% }
+% % 			% % ============================================================
+% % 			% % Private data labelscom
+% % 			% % ============================================================
+% % 			% \node[font=\scriptsize\itshape, gray, below=0.08cm of hop1_box.south] {};
+% % 			% \node[font=\scriptsize\itshape, gray, below=0.08cm of hop2_box.south] {};
+
+% % 			\end{tikzpicture}
+% %         }
+% % 	\end{figure}
+% % \end{frame}
+
+
+% % \subsection{Unknown Interventions}
+
+% \begin{frame}{Unknown Interventions}
+%     Let us assume one of the client holds unknown interventional data:
+    
+%     % \only<1-2>{
+%     \vspace{-0.5cm}
+%     \begin{figure}
+%     \centering
+%         \resizebox{0.7\textwidth}{!}{
+% 		\begin{tikzpicture}[
+% 			varnode/.style={
+% 				circle, draw, thick,
+% 				minimum size=0.7cm,
+% 				font=\small,
+% 				inner sep=2pt
+% 			},
+% 			server_varnode/.style={
+% 				circle, draw, thick,
+% 				minimum size=0.8cm,
+% 				font=\small,
+% 				inner sep=2pt,
+% 				fill=orange!15
+% 			},
+% 			hospital_box/.style={
+% 				draw, rounded corners=8pt, thick,
+% 				inner sep=14pt,
+% 				fill=blue!5
+% 			},
+% 			server_box/.style={
+% 				draw, rounded corners=8pt, thick,
+% 				inner sep=14pt,
+% 				fill=orange!5,
+% 				dashed
+% 			},
+% 			causal_arrow/.style={
+% 				->, >=Stealth, thick
+% 			},
+% 			federated_arrow/.style={
+% 				<->, >=Stealth, thick, dashed, gray
+% 			},
+% 			label_style/.style={
+% 				font=\bfseries\small
+% 			}
+% 			]
+
+% 			% ============================================================
+% 			% HOSPITAL 1 (left)
+% 			% ============================================================
+% 			\node[varnode, fill=blue!15] (h1_X1) at (0, 0)    {$X_1$};
+% 			\node[varnode, fill=blue!15] (h1_X2) at (1.6, 0)  {$X_2$};
+% 			\node[varnode, fill=blue!15] (h1_X3) at (0.8,-1.5){$X_3$};
+%             \visible<1>{
+% 			\draw[causal_arrow] (h1_X1) -- (h1_X2);
+% 			\draw[causal_arrow] (h1_X2) -- (h1_X3);
+% 			\draw[causal_arrow] (h1_X1) -- (h1_X3);
+%             }
+%             \visible<2->{
+%             \draw[-, >=Stealth, thick] (h1_X1) -- (h1_X2);
+%             \draw[-, >=Stealth, thick] (h1_X2) -- (h1_X3);
+%             \draw[-, >=Stealth, thick] (h1_X1) -- (h1_X3);
+%             }
+
+% 			\begin{pgfonlayer}{background}
+% 			\node[hospital_box, fit=(h1_X1)(h1_X2)(h1_X3)] (hop1_box) {};
+% 			\end{pgfonlayer}
+
+% 			% Hospital 1 image
+% 			\node[above=0.1cm of hop1_box.north, anchor=south] {$G^1$};
+% 			\node[font=\bfseries\small, above=1.55cm of hop1_box.north, anchor=south] {};
+
+% 			% ============================================================
+% 			% HOSPITAL 2 (right)
+% 			% ============================================================
+% 			\node[varnode, fill=green!20] (h2_X1) at (5.2, 0)   {$X_1$};
+% 			\node[varnode, fill=green!20] (h2_X2) at (6.8, 0)   {$X_2$};
+% 			\node[varnode, fill=green!20] (h2_X3) at (6.0,-1.5) {$X_3$};
+% 			% \draw[causal_arrow] (h2_X1) -- (h2_X2);
+%             \visible<1>{
+% 			\draw[causal_arrow] (h2_X2) -- (h2_X3);
+% 			\draw[causal_arrow] (h2_X1) -- (h2_X3);
+           
+%             \node[above=0.05cm of h2_X2.north west, anchor=south] {
+% 				\includegraphics[width=0.6cm, keepaspectratio]{img/hammer.png}
+% 			};
+%             }
+%             \visible<2->{
+%             \draw[causal_arrow] (h2_X2) -- (h2_X3);
+%             \draw[causal_arrow] (h2_X1) -- (h2_X3);
+%             }
+% 			% \only<5>{
+% 			% % \draw[causal_arrow] (h2_X1) -- (h2_X2);
+% 			% \draw[causal_arrow] (h2_X2) -- (h2_X3);
+% 			% \draw[causal_arrow] (h2_X1) -- (h2_X3);
+% 			% \node[above=0.05cm of h2_X2.north west, anchor=south] {
+% 			% 	\includegraphics[width=0.6cm, keepaspectratio]{img/hammer.png}
+% 			% };
+% 			% }
+
+% 			\begin{pgfonlayer}{background}
+% 			\node[hospital_box, fill=green!5, fit=(h2_X1)(h2_X2)(h2_X3)] (hop2_box) {};
+% 			\end{pgfonlayer}
+
+% 			% Hospital 2 image
+% 			\node[above=0.1cm of hop2_box.north, anchor=south] {$G^2$};
+% 			\node[font=\bfseries\small, above=1.55cm of hop2_box.north, anchor=south] {};
+
+% 			% ============================================================
+% 			% CENTRAL SERVER (bottom center)
+% 			% ============================================================
+			
+% 			% \node[server_varnode] (s_X1) at (2.6,-4.5)  {$X_1$};
+% 			% \node[server_varnode] (s_X2) at (4.2,-4.5)  {$X_2$};
+% 			% \node[server_varnode] (s_X3) at (3.4,-6.0)  {$X_3$};
+			
+% 			% \visible<3>{
+% 			% \draw[->, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% 			% }
+%             % \visible<4->{
+%             % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+%             % }
+%             % \visible<5->{
+%             % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+%             % }
+%             % \visible<6->{
+%             % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+%             % }
+% 			% % \only<5>{
+% 			% % % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X2);
+% 			% % % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X2) -- (s_X3);
+% 			% % % \draw[-, >=Stealth, thick, orange!70!black, line width=1.2pt] (s_X1) -- (s_X3);
+% 			% % % Big question mark over the server graph
+% 			% % \node[font=\fontsize{60}{60}\selectfont\bfseries, red!70!black, opacity=0.75]
+% 			% % 	at (3.4,-5.3) {?};
+% 			% % }
+% 			% \begin{pgfonlayer}{background}
+% 			% \node[server_box, fit=(s_X1)(s_X2)(s_X3),
+% 			% 		label={[label_style, orange!80!black]above:$H$}] (server_box) {};
+% 			% \end{pgfonlayer}
+
+% 			% % ============================================================
+% 			% % Federated arrows: hospitals -> server
+% 			% % ============================================================
+% 			% \draw[federated_arrow, line width=1pt, blue!60]
+% 			% (hop1_box.south) -- ++(0,-0.3) -- (server_box.north west);
+
+% 			% \draw[federated_arrow, line width=1pt, green!60!black]
+% 			% (hop2_box.south) -- ++(0,-0.3) -- (server_box.north east);
+
+% 			% % Lock icons on communication arrows
+% 			% \visible<3->{
+% 			% \node at ($(hop1_box.south)!0.5!(server_box.north west)+(0,0.15)$) {
+% 			% 	\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}
+% 			% };
+% 			% \node at ($(hop2_box.south)!0.5!(server_box.north east)+(0,0.15)$) {
+% 			% 	\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}
+% 			% };
+% 			% }
+% 			% % ============================================================
+% 			% % Private data labelscom
+% 			% % ============================================================
+% 			% \node[font=\scriptsize\itshape, gray, below=0.08cm of hop1_box.south] {};
+% 			% \node[font=\scriptsize\itshape, gray, below=0.08cm of hop2_box.south] {};
+
+% 			\end{tikzpicture}
+%         }
+% 	\end{figure}
+%     % }
+%     % \only<3->{
+%     % \vspace{0.5cm}
+%     % \begin{itemize}
+%     %    \item We can have missing edges in the client graph $G^k$ due to structural interventions.
+%     %    \item We can have additional orientation due to shielded colliders that become unshielded after the intervention.
+%     % \end{itemize}
+%     % }
+% \end{frame}
+
+% \begin{frame}{Regret-Based FCD with Unknown Interventions}
+%     Our method, called I-PERI, consists of two phases:
+%     \vspace{0.3cm}
+
+%     \begin{enumerate}
+%         \item We learn the CPDAG common to all clients, thus penalizing edges present in the client but absent from the server graph.
+%         \item We further orient edges starting from the CPDAG by penalizing orientations present in the client but absent from the server graph.
+%     \end{enumerate}
+%     \vspace{0.3cm}
+
+%     \emph{New assumption:} Each client holds either observational or interventional data, i.e., we can have different graphs at the client-level.
+% \end{frame}
+
+% % \begin{frame}{Federate CPDAG with Unknown Interventions}
+    
+% %     We learn the CPDAG common to all clients, thus penalizing edges present in the client but absent from the server graph.
+% %     \vspace{0.3cm}
+
+% %     We can achieve so masking the server graph and prioritizing oriented edge over unoriented ones:
+% %     \begin{figure}
+% %         \centering
+% %         \resizebox{\textwidth}{!}{
+% %         \begin{tikzpicture}
+% %         % -------------------------------------------------------
+% %         % Graph 1
+% %         % -------------------------------------------------------
+% %         \begin{scope}[xshift=0cm]
+% %             \node[node] (A) at (0,0) {$A$};
+% %             \node[node] (C) at (1.5,-1.5) {$C$};
+% %             \node[node] (B) at (3,0) {$B$};
+            
+% %             \draw[-, >=Stealth, thick] (A) -- (B);
+% %             \visible<2>{
+% %             \draw[-, >=Stealth, thick] (A) -- (C);
+% %             \draw[-, >=Stealth, thick] (B) -- (C);
+% %             }
+% %             \node[font=\bfseries] at (1.5,0.8) {$H$};
+% %             % \node[font=\small\itshape] at (1.5,-2.5) {$A \to C \leftarrow B$};
+% %         \end{scope}
+
+% %         % -------------------------------------------------------
+% %         % Graph 2
+% %         % -------------------------------------------------------
+% %         \begin{scope}[xshift=6cm]
+% %             \node[node] (X) at (0,0) {$A$};
+% %             \node[node] (Z) at (1.5,-1.5) {$C$};
+% %             \node[node] (Y) at (3,0) {$B$};
+
+% %             \draw[->, >=Stealth, thick] (X) -- (Z);
+% %             \draw[->, >=Stealth, thick] (Y) -- (Z);
+
+% %             \node[font=\bfseries] at (1.5,0.8) {$G^k$};
+% %             % \node[font=\small\itshape] at (1.5,-2.5) {$A \to C \leftarrow B$};
+% %         \end{scope}
+
+% %         % -------------------------------------------------------
+% %         % Graph 3
+% %         % -------------------------------------------------------
+% %         \begin{scope}[xshift=12cm]
+% %             \node[node] (P) at (0,0) {$A$};
+% %             \node[node] (R) at (1.5,-1.5) {$C$};
+% %             \node[node] (Q) at (3,0) {$B$};
+% %             \visible<2>{
+% %             \draw[->, >=Stealth, thick] (P) -- (R);
+% %             \draw[->, >=Stealth, thick] (Q) -- (R);
+% %             }
+% %             \node[font=\bfseries] at (1.5,0.8) {$\mu(H, G^k)$};
+% %             % \node[font=\small\itshape] at (1.5,-2.5) {$A \to C \leftarrow B$};
+% %         \end{scope}
+% %         \end{tikzpicture}
+% %         }
+% %     \end{figure}
+
+% %     % $$R_k(H) = L(\mu(H, G^k), \mathbb{D}^k) -  L(G^k, \mathbb{D}^k).$$
+% % \end{frame}
+
+% % \begin{frame}{Orienting Edges with Unknown Interventions}
+% %     We further orient edges by penalizing orientations present in the client but absent from the server graph.
+% %     \vspace{0.3cm}
+
+% %     Starting from the CPDAG obtained in the previous step, we can achieve so masking the server graph by prioritizing unoriented edge over oriented ones:
+% %         \begin{figure}
+% %         \centering
+% %         \resizebox{\textwidth}{!}{
+% %         \begin{tikzpicture}
+% %         % -------------------------------------------------------
+% %         % Graph 1
+% %         % -------------------------------------------------------
+% %         \begin{scope}[xshift=0cm]
+% %             \node[node] (A) at (0,0) {$A$};
+% %             \node[node] (C) at (1.5,-1.5) {$C$};
+% %             \node[node] (B) at (3,0) {$B$};
+            
+% %             \draw[-, >=Stealth, thick] (A) -- (B);
+% %             \visible<1>{
+% %             \draw[-, >=Stealth, thick] (A) -- (C);
+% %             }
+% %             \visible<2>{
+% %             \draw[->, >=Stealth, thick] (A) -- (C);
+% %             }
+% %             \draw[->, >=Stealth, thick] (B) -- (C);
+
+% %             \node[font=\bfseries] at (1.5,0.8) {$H$};
+% %             % \node[font=\small\itshape] at (1.5,-2.5) {$A \to C \leftarrow B$};
+% %         \end{scope}
+
+% %         % -------------------------------------------------------
+% %         % Graph 2
+% %         % -------------------------------------------------------
+% %         \begin{scope}[xshift=6cm]
+% %             \node[node] (X) at (0,0) {$A$};
+% %             \node[node] (Z) at (1.5,-1.5) {$C$};
+% %             \node[node] (Y) at (3,0) {$B$};
+
+% %             \draw[->, >=Stealth, thick] (X) -- (Z);
+% %             \draw[->, >=Stealth, thick] (Y) -- (Z);
+
+% %             \node[font=\bfseries] at (1.5,0.8) {$G^k$};
+% %             % \node[font=\small\itshape] at (1.5,-2.5) {$A \to C \leftarrow B$};
+% %         \end{scope}
+
+% %         % -------------------------------------------------------
+% %         % Graph 3
+% %         % -------------------------------------------------------
+% %         \begin{scope}[xshift=12cm]
+% %             \node[node] (P) at (0,0) {$A$};
+% %             \node[node] (R) at (1.5,-1.5) {$C$};
+% %             \node[node] (Q) at (3,0) {$B$};
+% %             \visible<1>{
+% %             \draw[-, >=Stealth, thick] (P) -- (R);
+% %             }
+% %             \visible<2>{
+% %             \draw[->, >=Stealth, thick] (P) -- (R);
+% %             }
+% %             \draw[->, >=Stealth, thick] (Q) -- (R);
+
+% %             \node[font=\bfseries] at (1.5,0.8) {$\nu(H, G^k)$};
+% %             % \node[font=\small\itshape] at (1.5,-2.5) {$A \to C \leftarrow B$};
+% %         \end{scope}
+% %         \end{tikzpicture}
+% %         }
+% %     \end{figure}
+
+% %     % $$R_k(H) = L(\nu(H, G^k), \mathbb{D}^k) -  L(G^k, \mathbb{D}^k).$$
+% % \end{frame}
+
+% \begin{frame}{$\Phi$-Markov Equivalence Class}
+%     Given two server graphs, $G^1$ and $G^2$, and relative unknown intervention targets families, $\mathbf{\Phi_1}$  and $\mathbf{\Phi_2}$,
+%     we say that $G^1$ and $G^2$ are $\mathbf{\Phi}$-Markov equivalent, given $\mathbf{\Phi_1}$ and $\mathbf{\Phi_2}$, if:
+%     \begin{itemize}
+%         \item $G^1$ and $G^2$ have the same skelton and v-structures 
+%         \item There exist $\Phi_1^k \in \mathbf{\Phi_1}$ such that a new v-structure appears in the mutilated graph $G^1_{\Phi_1^k}$ $\iff$ there exist $\Phi_2^l \in \mathbf{\Phi_2}$ such that the same v-structure appears in $G^2_{\Phi_2^l}$.
+%     \end{itemize} 
+%     \vspace{-0.3cm}
+
+%     \begin{figure}[h]
+%     \centering
+%     \resizebox{\textwidth}{!}{
+%     \begin{tikzpicture}[
+%         node/.style={
+%             circle, draw, minimum size=0.8cm, thick,
+%             font=\small
+%         },
+%         directed/.style={
+%             ->, >=Stealth, thick
+%         },
+%         undirected/.style={
+%             -, thick
+%         },
+%         node distance=1.5cm
+%     ]
+
+%         % --- True DAG ---
+%         \begin{scope}[xshift=0cm]
+%             \node[node] (A1) {$A$};
+%             \node[node, right of=A1] (B1) {$B$};
+%             \node[node, below of=A1, xshift=0.75cm] (C1) {$C$};
+%             % hammer image above intervened node B
+%             \node[above=0.05cm of B1] {
+%                 \includegraphics[width=0.4cm]{img/hammer.png}
+%             };
+%             \draw[directed] (A1) -- (B1);
+%             \draw[directed] (A1) -- (C1);
+%             \draw[directed] (B1) -- (C1);
+%             \node[below=0.3cm of C1, font=\footnotesize] {True DAG};
+%         \end{scope}
+
+%         % --- CPDAG ---
+%         \begin{scope}[xshift=3.5cm]
+%             \node[node] (A2) {$A$};
+%             \node[node, right of=A2] (B2) {$B$};
+%             \node[node, below of=A2, xshift=0.75cm] (C2) {$C$};
+%             \draw[undirected] (A2) -- (B2);
+%             \draw[undirected] (A2) -- (C2);
+%             \draw[undirected] (B2) -- (C2);
+%             \node[below=0.3cm of C2, font=\footnotesize] {CPDAG};
+%         \end{scope}
+
+%         % --- Phi-CPDAG ---
+%         \begin{scope}[xshift=7cm]
+%             \node[node] (A3) {$A$};
+%             \node[node, right of=A3] (B3) {$B$};
+%             \node[node, below of=A3, xshift=0.75cm] (C3) {$C$};
+%             \draw[undirected] (A3) -- (B3);
+%             \draw[directed] (A3) -- (C3);
+%             \draw[directed] (B3) -- (C3);
+%             \node[below=0.3cm of C3, font=\footnotesize] {$\Phi$-CPDAG};
+%         \end{scope}
+
+%         % --- I-CPDAG ---
+%         \begin{scope}[xshift=10.5cm]
+%             \node[node] (A4) {$A$};
+%             \node[node, right of=A4] (B4) {$B$};
+%             \node[node, below of=A4, xshift=0.75cm] (C4) {$C$};
+%             \draw[directed] (A4) -- (B4);
+%             \draw[directed] (A4) -- (C4);
+%             \draw[directed] (B4) -- (C4);
+%             \node[below=0.3cm of C4, font=\footnotesize] {I-CPDAG};
+%         \end{scope}
+
+%     \end{tikzpicture}
+%     }
+%     \end{figure}
+% \end{frame}
+
+% % \begin{frame}{$\epsilon$-Differential Privacy in I-PERI}
+% % \begin{itemize}
+% %     \item Clients share only \textbf{regrets}, not raw data or local graphs
+% %     \item Laplace noise with scale $\lambda = \frac{Q}{\epsilon}$ added to each local regret $\hat{R}_k$
+% %     \item Sensitivity of regret function bounded by:
+% %     \[
+% %         \max_k |\hat{R}_k(G) - \hat{R}'_k(G)| \leq (2M+1)\log r^2 + \mathcal{O}\left(\frac{\log n}{n}\right)
+% %     \]
+% %     \item Smaller $\epsilon$ $\rightarrow$ \textbf{stronger privacy}, larger noise
+% %     \item Privacy guarantee holds for \textbf{both phases} of I-PERI
+% % \end{itemize}
+
+% % \end{frame}
+
+\begin{frame}{Limitations of Causal Discovery}
+    \begin{itemize}
+        \item Requires strong assumptions: faithfullness, causal suffciency.
+        \item I-PERI requires the estimation of the client graph to be accurate, any error propagates to the server.
+        \item In real applications you are in the dark, you cannot assess the accuracy of the discovered grahp.
+    \end{itemize}
+
+\end{frame}

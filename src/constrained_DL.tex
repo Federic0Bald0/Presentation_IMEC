@@ -1,0 +1,204 @@
+\begin{frame}{Constrained Deep Learning}
+% \vspace{-0.25cm}
+\centering
+
+\hspace{-0.65cm}
+\begin{tikzpicture}[font=\sffamily]
+
+  %% ── Panel titles ──────────────────────────────────────────
+  \node[tlacc, align=center]
+    at (2, 5.6) {\scriptsize Lagrangian Duality for Constrained Deep Learning};
+  \node[tlacc, align=center]
+    at (8.1, 5.6) {\scriptsize Transprecision Computing};
+
+  %% ── Panel descriptions ────────────────────────────────────
+  \node[font=\tiny, text=black, align=center, text width=4.6cm,
+        inner sep=0pt]
+    at (2, 5.05)
+    {Jointly learning neural network parameters and Lagrange multipliers
+     so that constraints are enforced during training.};
+
+  \node[font=\tiny, text=black, align=center, text width=5cm,
+        inner sep=0pt]
+    at (8.1, 5.05)
+    {Transprecision computing dynamically adjusts numerical precision
+     to the minimum required, reducing energy consumption.};
+
+  %% ── Vertical divider ──────────────────────────────────────
+  \draw[gray!22, line width=0.5pt] (5.4, 0.0) -- (5.4, 5.75);
+
+%% ═══ LEFT: Lagrangian framework — centred at x=2 ══════════
+
+  \node[font=\scriptsize, text=black!60] at (2, 4.45)
+    {$\arg \max_\lambda \min_\theta\;\mathcal{L}(\theta)+\lambda\,g(\theta)$};
+
+  \fill[blue!10] (0.4, 1.0) rectangle (3.6, 1.8);
+
+  \foreach \a/\b in {0.40/0.25, 0.80/0.50, 1.18/0.75,
+                     1.55/1.00, 1.90/1.25} {
+    \draw[gray!38, line width=0.4pt]
+      (2, 2.6) ellipse ({\a} and \b);
+  }
+
+  \fill[gray!55] (2, 2.6) circle(3.5pt);
+  \node[font=\tiny, text=gray!60, above right=1pt] at (2, 2.6)
+    {unconstrained $\hat\theta$};
+
+  \draw[blue!55, line width=0.75pt, dashed] (-0.1, 1.8) -- (4.1, 1.8);
+  \node[font=\tiny, text=blue!55, right=1pt] at (4.15, 1.8)
+    {$g(\theta)=0$};
+  \node[font=\tiny, text=blue!45] at (0.35, 1.4) {feasible};
+
+  \fill[tlacc] (2, 1.4) circle(4pt);
+  \node[font=\tiny, text=tlacc, right=2pt] at (2, 1.4)
+    {$\theta^*$};
+
+  \draw[->, tlacc!80, line width=0.9pt,
+        shorten >=4pt, shorten <=4pt]
+    (2, 2.55) -- (2, 1.45);
+  \node[font=\tiny, text=tlacc, right=2pt] at (2, 2.05)
+    {$+\,\lambda\,g(\theta)$};
+
+
+%% ═══ RIGHT: Semantic-Based Regularization (monotonicity) ══
+  %% Penalise pairs where higher precision -> higher predicted error
+  %% centred at x=8.1
+
+%   \node[font=\scriptsize, text=black!60] at (8.1, 4.45)
+%     {$\lambda~\sum_{x_i \prec x_j \in P} \big[f_{\theta}(x_i)-f_{\theta}(x_j)\big]^+$};
+
+  %% axes
+  \draw[->, gray!60, line width=0.5pt] (6.6, 1.0) -- (9.9, 1.0)
+    node[font=\tiny, text=gray!70, below left=1pt and -6pt] {precision};
+  \draw[->, gray!60, line width=0.5pt] (6.6, 1.0) -- (6.6, 3.6)
+    node[font=\tiny, text=gray!70, above=1pt] {error};
+
+  %% ideal monotone (decreasing) trend
+  \draw[tlacc!70, line width=0.8pt, dashed]
+    (6.8, 3.2) .. controls (7.9, 1.9) and (8.9, 1.55) .. (9.7, 1.35);
+
+  %% feasible data points roughly following the trend
+  \fill[gray!55] (7.0, 3.05) circle(1.6pt);
+  \fill[gray!55] (7.5, 2.55) circle(1.6pt);
+  \fill[gray!55] (8.4, 1.85) circle(1.6pt);
+  \fill[gray!55] (9.5, 1.45) circle(1.6pt);
+
+  %% a non-monotone (violating) pair: x_i precedes x_j but f(x_i) < f(x_j)
+  \fill[red!70!black] (7.85, 1.95) circle(1.9pt);
+  \node[font=\tiny, text=red!70!black, left=1pt] at (7.8, 1.95) {$x_i$};
+  \fill[red!70!black] (9.1, 2.7) circle(1.9pt);
+  \node[font=\tiny, text=red!70!black, above=1pt] at (9.1, 2.78) {$x_j$};
+
+  %% penalty arrow pulling the violating point down toward monotone curve
+  \draw[->, red!65!black, line width=0.7pt, shorten >=2pt]
+    (9.1, 2.6) -- (9.1, 1.5);
+
+  %% domination relation
+  \node[font=\tiny, text=black!70] at (8.1, 1.35)
+    {$x_i \prec x_j$ : higher precision};
+
+\end{tikzpicture}
+
+\vfill
+{\tiny\raggedright
+\noindent Fioretto, F., Van Hentenryck, P., Mak, T. W., Tran, C., \textbf{Baldo, F.}, Lombardi, M. Lagrangian duality for constrained deep learning. ECML-PKDD 2020\\
+Borghesi, A., \textbf{Baldo, F.}, Lombardi, M., Milano, M. Injective domain knowledge in neural networks for transprecision computing. LOD 2020\par}
+\vspace{-1cm}
+
+\end{frame}
+
+\begin{frame}{Universal Differential Equations}
+
+\begin{columns}[c]
+
+% ---------------- LEFT: the diagram ----------------
+\column{0.55\textwidth}
+\centering
+
+% --- SIR chain (always visible) ---
+\begin{tikzpicture}[node distance=10mm]
+  \node[comp] (S) {S};
+  \node[comp, right=14mm of S] (I) {I};
+  \node[comp, right=14mm of I] (R) {R};
+  \draw[flow] (S) -- node[above, font=\scriptsize, text=softgray]
+        {$\beta(t)\,SI$} (I);
+  \draw[flow] (I) -- node[above, font=\scriptsize, text=softgray]
+        {$\gamma I$} (R);
+
+  \only<2>{
+    \node[npibox, below=16mm of S, xshift=7mm] (npi) {NPIs $X_t$};
+    \node[netbox, right=12mm of npi, align=center] (net)
+          {$U_\theta$\\[-1pt]{\tiny neural net}};
+    \draw[flow] (npi) -- (net);
+    \draw[flow] (net) -- node[right, font=\scriptsize, text=imecBlue!140!black]
+          {$\beta(t)$} ($(S)!0.5!(I)$);
+    \begin{scope}[on background layer]
+      \node[draw=imecBlue!40, dashed, rounded corners=4pt,
+            fit=(npi)(net), inner sep=5pt,
+            label={[font=\tiny, text=imecBlue]below:learns the unknown rate}] {};
+    \end{scope}
+  }
+\end{tikzpicture}
+
+% --- SIR trajectory plot (step 1 only) ---
+\only<1>{
+\vspace{3mm}
+\begin{tikzpicture}[scale=0.7]
+\begin{axis}[
+  width=6cm, height=3.6cm, scale only axis,
+  xlabel={\scriptsize time}, ylabel={\scriptsize population},
+  xtick=\empty, ytick=\empty, axis lines=left,
+  legend style={font=\tiny, draw=none, fill=none, at={(1.02,1)},
+                anchor=north west},
+  legend cell align=left, clip=false]
+  \addplot[teal, very thick, smooth] coordinates
+    {(0,9.5)(1,9.2)(2,8.5)(3,7.0)(4,4.8)(5,2.8)(6,1.6)(7,1.0)(8,0.7)(9,0.6)(10,0.55)};
+  \addlegendentry{S}
+  \addplot[coral, very thick, smooth] coordinates
+    {(0,0.5)(1,0.8)(2,1.5)(3,2.9)(4,4.3)(5,4.6)(6,3.7)(7,2.5)(8,1.5)(9,0.9)(10,0.5)};
+  \addlegendentry{I}
+  \addplot[imecBlue, very thick, smooth] coordinates
+    {(0,0)(1,0.3)(2,0.7)(3,1.4)(4,2.6)(5,4.1)(6,5.7)(7,7.0)(8,8.1)(9,8.8)(10,9.2)};
+  \addlegendentry{R}
+\end{axis}
+\end{tikzpicture}
+}
+
+% ---------------- RIGHT: the text ----------------
+\column{0.45\textwidth}
+\small
+
+Dynamical system describing the evolution of an epidemic:
+\[
+  \begin{aligned}
+      S &= -\,\only<1>{\beta(t)}\only<2>{U_\theta(X_t)}\,S\,I\\
+      I &= \phantom{-}\only<1>{\beta(t)}\only<2>{U_\theta(X_t)}\,S\,I - \gamma I\\
+      R &= \phantom{-}\gamma I
+  \end{aligned}
+\]
+
+% \only<1>{The contact rate $\beta(t)$ governs how fast susceptibles become
+% infected --- but its true shape is \alert{unknown}.}
+
+\visible<2>{The mechanistic skeleton stays; the \alert{unknown} part becomes a
+network.
+
+\smallskip
+{\footnotesize
+\begin{itemize}
+    \item $U_\theta$ replaces the transmission rate $\beta(t)$
+    \item Non-pharmaceutical interventions $X_t$ \emph{(lockdowns, masks)} as input
+    \item Trained end-to-end through a differentiable ODE solve
+\end{itemize}
+}}
+\end{columns}
+
+\vspace{2mm}
+\vfill
+\visible<2>{
+{\tiny\raggedright
+\noindent Silvestri, M.$^*$, \textbf{Baldo, F.}$^*$, Misino, E.$^*$, Lombardi, M.. An analysis of universal differential equations for data-driven discovery of ordinary differential equations. ICCS 2023.\par}
+\vspace{-1cm}
+}
+
+\end{frame}

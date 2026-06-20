@@ -8,11 +8,65 @@
 \usepgfplotslibrary{dateplot}
 \usepackage{tikz}
 \usepackage{xspace}
-
+\usepackage{svg}
+\usetikzlibrary{matrix, arrows.meta, positioning, backgrounds, fit, calc}
 \newcommand{\themename}{\textbf{\textsc{metropolis}}\xspace}
+\usetikzlibrary{shapes.misc}
+\usepackage{subcaption}
+
 
 % ── Timeline accent (swap to \colorlet{tlacc}{mLightBrown} to match theme) ──
 \definecolor{tlacc}{HTML}{D14726}
+\definecolor{imecBlue}{HTML}{185FA5}
+\definecolor{teal}{HTML}{0F6E56}
+\definecolor{coral}{HTML}{993C1D}
+\definecolor{amber}{HTML}{854F0B}
+\definecolor{softgray}{HTML}{5F5E5A}
+\setbeamercolor{alerted text}{fg=coral}
+\definecolor{imecBlue}{HTML}{185FA5}
+\definecolor{teal}{HTML}{0F6E56}
+\definecolor{coral}{HTML}{993C1D}
+\definecolor{softgray}{HTML}{5F5E5A}
+\setbeamercolor{alerted text}{fg=coral}
+\definecolor{sorbonnered}{RGB}{167, 17, 57}
+
+
+\tikzset{
+  comp/.style={circle, draw=teal, fill=teal!12, text=teal!140!black,
+               font=\small\bfseries, minimum size=9mm, inner sep=1pt},
+  netbox/.style={rounded corners=2pt, draw=imecBlue, fill=imecBlue!10,
+                 text=imecBlue!140!black, font=\footnotesize, inner sep=4pt,
+                 minimum height=8mm},
+  npibox/.style={rounded corners=2pt, draw=coral, fill=coral!10,
+                 text=coral!140!black, font=\footnotesize, inner sep=4pt,
+                 minimum height=8mm},
+  rbox/.style={rounded corners=2pt, draw=teal, fill=teal!12,
+               text=teal!140!black, font=\footnotesize, inner sep=3pt},
+  flow/.style={-{Stealth[length=2mm]}, thick, softgray},
+}
+ 
+\tikzset{
+  comp/.style={circle, draw=teal, fill=teal!12, text=teal!140!black,
+               font=\small\bfseries, minimum size=9mm, inner sep=1pt},
+  netbox/.style={rounded corners=2pt, draw=imecBlue, fill=imecBlue!10,
+                 text=imecBlue!140!black, font=\footnotesize, inner sep=4pt,
+                 minimum height=8mm},
+  npibox/.style={rounded corners=2pt, draw=coral, fill=coral!10,
+                 text=coral!140!black, font=\footnotesize, inner sep=4pt,
+                 minimum height=8mm},
+  flow/.style={-{Stealth[length=2mm]}, thick, softgray},
+}
+ 
+% reusable tikz styles
+\tikzset{
+  netbox/.style={rounded corners=2pt, draw=imecBlue, fill=imecBlue!12,
+                 text=imecBlue!140!black, font=\footnotesize, inner sep=4pt,
+                 minimum height=7mm},
+  databox/.style={rounded corners=2pt, draw=teal, fill=teal!12,
+                  text=teal!140!black, font=\footnotesize, inner sep=4pt,
+                  minimum height=7mm},
+  flow/.style={-{Stealth[length=2mm]}, thick, softgray},
+}
 
 % \mktimeline{<step>}  1..4
 % active = large filled dot   |   past = small faded dot   |   future = ghost
@@ -112,8 +166,8 @@
 \end{tikzpicture}%
 }
 
-\title{Metropolis}
-\subtitle{A modern beamer theme}
+\title{From Seeing to Doing}
+\subtitle{Decision-Making with Structured Reasoning}
 \date{June 2026}
 \author{Federico Baldo}
 \institute{imec AI Labs}
@@ -122,20 +176,20 @@
 
 \maketitle
 
-\begin{frame}[fragile]{Who am I?}
-\only<1-2>{
-  I am Federico, I come from Italy, but this is not my defining feature \dots
-  \vspace{0.3cm}
+% \begin{frame}[fragile]{Who am I?}
+% \only<1-2>{
+%   I am Federico, I come from Italy, but this is not my defining feature \dots
+%   \vspace{0.3cm}
 
-  \visible<2>{
-  \begin{center}
-    \includegraphics[width=0.6\columnwidth]{img/dj.jpeg}
+%   \visible<2>{
+%   \begin{center}
+%     \includegraphics[width=0.6\columnwidth]{img/dj.jpeg}
     
-    \dots my cat is
-  \end{center}
-  }
-}
-\end{frame}
+%     \dots my cat is
+%   \end{center}
+%   }
+% }
+% \end{frame}
 
 % ── Timeline 1 → Constrained Deep Learning ───────────────────
 \begin{frame}[fragile]{Timeline}
@@ -151,9 +205,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Constrained Deep Learning}
-  placeholder
-\end{frame}
+\input{src/constrained_DL.tex}
 
 % ── Timeline 2 → Epidemic Forecasting ────────────────────────
 \begin{frame}[fragile]{Timeline}
@@ -163,15 +215,13 @@
     \end{column}
     \begin{column}{0.58\textwidth}
     %   {\small\textcolor{tlacc}{\textsc{section 2}}}\\[0.5em]
-      {\large\textbf{Deep Learning for\\[0.2em]Epidemic Forecasting}}\\[0.7em]
+      {\large\textbf{Transfer Learning for\\[0.2em]Epidemic Forecasting}}\\[0.7em]
       {\small\itshape From physics-informed DL to policy evaluation.}
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Deep Learning for Epidemics Forecasting}
-  placeholder
-\end{frame}
+\input{src/DL_epidemics.tex}
 
 % ── Timeline 3 → Causal Inference & Discovery ────────────────
 \begin{frame}[fragile]{Timeline}
@@ -187,21 +237,11 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Causal Inference}
-  placeholder
-\end{frame}
+\input{src/causal_inference.tex}
 
-\begin{frame}[fragile]{Causal Discovery}
-  placeholder
-\end{frame}
+\input{src/iperi.tex}
 
-\begin{frame}[fragile]{Federated Causal Discovery}
-  placeholder
-\end{frame}
-
-\begin{frame}[fragile]{Identifying Causal Order with Textual Data}
-  placeholder
-\end{frame}
+\input{src/mats.tex}
 
 % ── Timeline 4 → Vision ───────────────────────────────────────
 \begin{frame}[fragile]{Timeline}
@@ -217,13 +257,13 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Where I am going?}
-  placeholder
-\end{frame}
+\input{src/next.tex}
 
 {\setbeamercolor{palette primary}{fg=black, bg=yellow}
 \begin{frame}[standout]
   Questions?
+
+  \includegraphics[width=0.6\columnwidth]{img/dj.jpeg}
 \end{frame}
 }
 

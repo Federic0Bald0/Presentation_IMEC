@@ -1,33 +1,105 @@
 \headcommand {\slideentry {0}{0}{1}{1/1}{}{0}}
 \headcommand {\beamer@framepages {1}{1}}
-\headcommand {\slideentry {0}{0}{2}{2/3}{}{0}}
-\headcommand {\beamer@framepages {2}{3}}
-\headcommand {\slideentry {0}{0}{3}{4/4}{}{0}}
-\headcommand {\beamer@framepages {4}{4}}
-\headcommand {\slideentry {0}{0}{4}{5/5}{}{0}}
-\headcommand {\beamer@framepages {5}{5}}
+\headcommand {\slideentry {0}{0}{2}{2/2}{}{0}}
+\headcommand {\beamer@framepages {2}{2}}
+\headcommand {\slideentry {0}{0}{3}{3/3}{}{0}}
+\headcommand {\beamer@framepages {3}{3}}
+\headcommand {\slideentry {0}{0}{4}{4/5}{}{0}}
+\headcommand {\beamer@framepages {4}{5}}
 \headcommand {\slideentry {0}{0}{5}{6/6}{}{0}}
 \headcommand {\beamer@framepages {6}{6}}
 \headcommand {\slideentry {0}{0}{6}{7/7}{}{0}}
 \headcommand {\beamer@framepages {7}{7}}
-\headcommand {\slideentry {0}{0}{7}{8/8}{}{0}}
-\headcommand {\beamer@framepages {8}{8}}
-\headcommand {\slideentry {0}{0}{8}{9/9}{}{0}}
-\headcommand {\beamer@framepages {9}{9}}
-\headcommand {\slideentry {0}{0}{9}{10/10}{}{0}}
-\headcommand {\beamer@framepages {10}{10}}
-\headcommand {\slideentry {0}{0}{10}{11/11}{}{0}}
-\headcommand {\beamer@framepages {11}{11}}
-\headcommand {\slideentry {0}{0}{11}{12/12}{}{0}}
-\headcommand {\beamer@framepages {12}{12}}
-\headcommand {\slideentry {0}{0}{12}{13/13}{}{0}}
-\headcommand {\beamer@framepages {13}{13}}
-\headcommand {\slideentry {0}{0}{13}{14/14}{}{0}}
+\headcommand {\slideentry {0}{0}{7}{8/11}{}{0}}
+\headcommand {\beamer@framepages {8}{11}}
+\headcommand {\slideentry {0}{0}{8}{12/13}{}{0}}
+\headcommand {\beamer@framepages {12}{13}}
+\headcommand {\slideentry {0}{0}{9}{14/14}{}{0}}
 \headcommand {\beamer@framepages {14}{14}}
-\headcommand {\slideentry {0}{0}{14}{15/15}{}{0}}
-\headcommand {\beamer@framepages {15}{15}}
-\headcommand {\beamer@partpages {1}{15}}
-\headcommand {\beamer@subsectionpages {1}{15}}
-\headcommand {\beamer@sectionpages {1}{15}}
-\headcommand {\beamer@documentpages {15}}
-\headcommand {\gdef \inserttotalframenumber {12}}
+\headcommand {\slideentry {0}{0}{10}{15/16}{}{0}}
+\headcommand {\beamer@framepages {15}{16}}
+\headcommand {\slideentry {0}{0}{11}{17/19}{}{0}}
+\headcommand {\beamer@framepages {17}{19}}
+\headcommand {\slideentry {0}{0}{12}{20/24}{}{0}}
+\headcommand {\beamer@framepages {20}{24}}
+\headcommand {\slideentry {0}{0}{13}{25/30}{}{0}}
+\headcommand {\beamer@framepages {25}{30}}
+\headcommand {\slideentry {0}{0}{14}{31/33}{}{0}}
+\headcommand {\beamer@framepages {31}{33}}
+\headcommand {\slideentry {0}{0}{15}{34/37}{}{0}}
+\headcommand {\beamer@framepages {34}{37}}
+\headcommand {\slideentry {0}{0}{16}{38/39}{}{0}}
+\headcommand {\beamer@framepages {38}{39}}
+\headcommand {\slideentry {0}{0}{17}{40/43}{}{0}}
+\headcommand {\beamer@framepages {40}{43}}
+\headcommand {\slideentry {0}{0}{18}{44/47}{}{0}}
+\headcommand {\beamer@framepages {44}{47}}
+\headcommand {\slideentry {0}{0}{19}{48/48}{}{0}}
+\headcommand {\beamer@framepages {48}{48}}
+\headcommand {\slideentry {0}{0}{20}{49/52}{}{0}}
+\headcommand {\beamer@framepages {49}{52}}
+\headcommand {\slideentry {0}{0}{21}{53/55}{}{0}}
+\headcommand {\beamer@framepages {53}{55}}
+\headcommand {\slideentry {0}{0}{22}{56/56}{}{0}}
+\headcommand {\beamer@framepages {56}{56}}
+\headcommand {\slideentry {0}{0}{23}{57/57}{}{0}}
+\headcommand {\beamer@framepages {57}{57}}
+\headcommand {\slideentry {0}{0}{24}{58/65}{}{0}}
+\headcommand {\beamer@framepages {58}{65}}
+\headcommand {\slideentry {0}{0}{25}{66/67}{}{0}}
+\headcommand {\beamer@framepages {66}{67}}
+\headcommand {\slideentry {0}{0}{26}{68/71}{}{0}}
+\headcommand {\beamer@framepages {68}{71}}
+\headcommand {\slideentry {0}{0}{27}{72/72}{}{0}}
+\headcommand {\beamer@framepages {72}{72}}
+\headcommand {\slideentry {0}{0}{28}{73/73}{}{0}}
+\headcommand {\beamer@framepages {73}{73}}
+\headcommand {\beamer@subsectionpages {1}{73}}
+\headcommand {\beamer@subsectionentry {0}{0}{1}{74}{Maximally Consistent Graph}}
+\headcommand {\slideentry {0}{1}{1}{74/75}{Maximally Consistent Graph}{0}}
+\headcommand {\beamer@framepages {74}{75}}
+\headcommand {\slideentry {0}{1}{2}{76/78}{Maximally Consistent Graph}{0}}
+\headcommand {\beamer@framepages {76}{78}}
+\headcommand {\beamer@subsectionpages {74}{78}}
+\headcommand {\beamer@subsectionentry {0}{0}{2}{79}{Maximally Consistent Causal Orders}}
+\headcommand {\slideentry {0}{2}{1}{79/82}{Maximally Consistent Causal Orders}{0}}
+\headcommand {\beamer@framepages {79}{82}}
+\headcommand {\slideentry {0}{2}{2}{83/83}{Maximally Consistent Causal Orders}{0}}
+\headcommand {\beamer@framepages {83}{83}}
+\headcommand {\slideentry {0}{2}{3}{84/84}{Maximally Consistent Causal Orders}{0}}
+\headcommand {\beamer@framepages {84}{84}}
+\headcommand {\slideentry {0}{2}{4}{85/86}{Maximally Consistent Causal Orders}{0}}
+\headcommand {\beamer@framepages {85}{86}}
+\headcommand {\slideentry {0}{2}{5}{87/89}{Maximally Consistent Causal Orders}{0}}
+\headcommand {\beamer@framepages {87}{89}}
+\headcommand {\slideentry {0}{2}{6}{90/91}{Maximally Consistent Causal Orders}{0}}
+\headcommand {\beamer@framepages {90}{91}}
+\headcommand {\slideentry {0}{2}{7}{92/94}{Maximally Consistent Causal Orders}{0}}
+\headcommand {\beamer@framepages {92}{94}}
+\headcommand {\beamer@subsectionpages {79}{94}}
+\headcommand {\beamer@subsectionentry {0}{0}{3}{95}{Reasoning with Classes of Acyclic Tournaments}}
+\headcommand {\slideentry {0}{3}{1}{95/98}{Reasoning with Classes of Acyclic Tournaments}{0}}
+\headcommand {\beamer@framepages {95}{98}}
+\headcommand {\slideentry {0}{3}{2}{99/100}{Reasoning with Classes of Acyclic Tournaments}{0}}
+\headcommand {\beamer@framepages {99}{100}}
+\headcommand {\slideentry {0}{3}{3}{101/101}{Reasoning with Classes of Acyclic Tournaments}{0}}
+\headcommand {\beamer@framepages {101}{101}}
+\headcommand {\slideentry {0}{3}{4}{102/102}{Reasoning with Classes of Acyclic Tournaments}{0}}
+\headcommand {\beamer@framepages {102}{102}}
+\headcommand {\slideentry {0}{3}{5}{103/103}{Reasoning with Classes of Acyclic Tournaments}{0}}
+\headcommand {\beamer@framepages {103}{103}}
+\headcommand {\slideentry {0}{3}{6}{104/104}{Reasoning with Classes of Acyclic Tournaments}{0}}
+\headcommand {\beamer@framepages {104}{104}}
+\headcommand {\slideentry {0}{3}{7}{105/105}{Reasoning with Classes of Acyclic Tournaments}{0}}
+\headcommand {\beamer@framepages {105}{105}}
+\headcommand {\slideentry {0}{3}{8}{106/106}{Reasoning with Classes of Acyclic Tournaments}{0}}
+\headcommand {\beamer@framepages {106}{106}}
+\headcommand {\slideentry {0}{3}{9}{107/107}{Reasoning with Classes of Acyclic Tournaments}{0}}
+\headcommand {\beamer@framepages {107}{107}}
+\headcommand {\slideentry {0}{3}{10}{108/108}{Reasoning with Classes of Acyclic Tournaments}{0}}
+\headcommand {\beamer@framepages {108}{108}}
+\headcommand {\beamer@partpages {1}{108}}
+\headcommand {\beamer@subsectionpages {95}{108}}
+\headcommand {\beamer@sectionpages {1}{108}}
+\headcommand {\beamer@documentpages {108}}
+\headcommand {\gdef \inserttotalframenumber {45}}
