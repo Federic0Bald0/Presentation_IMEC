@@ -1,0 +1,159 @@
+% \begin{frame}{Timeline}
+% \vspace{0.5em}
+% \centering
+% \begin{tikzpicture}[
+%     font=\small,
+%     yscale=1.0, xscale=1.0,
+%     year/.style={
+%         circle, draw=white, line width=1pt,
+%         fill=#1, text=white, font=\bfseries\footnotesize,
+%         minimum size=0.95cm, inner sep=0pt
+%     },
+%     card/.style={
+%         rounded corners=4pt, draw=#1, line width=0.9pt,
+%         fill=#1!8, text=black!80,
+%         align=center, inner sep=6pt,
+%         text width=2.4cm, font=\scriptsize
+%     },
+%     stem/.style={#1, line width=1pt},
+% ]
+
+% % palette
+% \definecolor{cA}{HTML}{2A6FB0}
+% \definecolor{cB}{HTML}{3C9D7E}
+% \definecolor{cC}{HTML}{E08A2B}
+% \definecolor{cD}{HTML}{B0473C}
+% \definecolor{cE}{HTML}{6A4C93}
+% \definecolor{cF}{HTML}{2A6FB0}
+
+% % central spine
+% \draw[line width=2.2pt, black!15] (0,0) -- (12.5,0);
+
+% % positions on the spine
+% \def\xA{0.6}  \def\xB{3}  \def\xC{5.4}
+% \def\xD{7.8}  \def\xE{10.2} \def\xF{12.1}
+
+% % ---- ABOVE the line ----
+% \foreach \x/\col/\yr in {\xA/cA/2014, \xC/cC/2019, \xE/cE/2024} {
+%     \draw[stem=black!30] (\x,0) -- (\x,1.1);
+% }
+% \node[card=cA] (cardA) at (\xA,2.2)
+%     {\textbf{BSc}\\Computer Eng.\\\textit{Univ. X}};
+% \node[card=cC] (cardC) at (\xC,2.2)
+%     {\textbf{PhD}\\Causal ML\\\textit{Univ. Z}};
+% \node[card=cE] (cardE) at (\xE,2.2)
+%     {\textbf{Postdoc}\\AI \& Health\\\textit{Lab W}};
+
+% % ---- BELOW the line ----
+% \foreach \x in {\xB, \xD, \xF} {
+%     \draw[stem=black!30] (\x,0) -- (\x,-1.1);
+% }
+% \node[card=cB] (cardB) at (\xB,-2.2)
+%     {\textbf{MSc}\\Data Science\\\textit{Univ. Y}};
+% \node[card=cD] (cardD) at (\xD,-2.2)
+%     {\textbf{Visiting}\\Researcher\\\textit{Inst. V}};
+
+% % ---- year badges (drawn last, on top of spine) ----
+% \node[year=cA] at (\xA,0) {'14};
+% \node[year=cB] at (\xB,0) {'17};
+% \node[year=cC] at (\xC,0) {'19};
+% \node[year=cD] at (\xD,0) {'21};
+% \node[year=cE] at (\xE,0) {'24};
+
+% \end{tikzpicture}
+% \end{frame}
+
+\begin{frame}{Timeline}
+  \begin{columns}[T]
+
+    %% LEFT column: timeline
+    \begin{column}{0.40\textwidth}
+      \vspace{0.6em}
+      \begin{tikzpicture}[font=\sffamily]
+        \draw[gray!25, line width=0.7pt] (0,0.3) -- (0,-5.4);
+        % \onslide<1->{
+        %   \fill[tlacc](0,0) circle(4pt);
+        %   \node[anchor=west,text=tlacc,font=\scriptsize\bfseries] at(.25,.22){1995};
+        %   \node[anchor=west,text=black,font=\scriptsize\bfseries] at(.25,0){Born in};
+        %   \node[anchor=west,text=black!60,font=\tiny] at(.25,-.22){Cividale del Friuli};
+        % }
+        \onslide<1->{
+          \fill[tlacc](0,-1.7) circle(4pt);
+          \node[anchor=west,text=tlacc,font=\scriptsize\bfseries] at(.25,-1.48){2014\,--\,2017};
+          \node[anchor=west,text=black,font=\scriptsize\bfseries] at(.25,-1.70){BSc Computer Science};
+          \node[anchor=west,text=black!60,font=\tiny] at(.25,-1.92){University of Udine};
+        }
+        \onslide<2->{
+          \fill[tlacc](0,-3.4) circle(4pt);
+          \node[anchor=west,text=tlacc,font=\scriptsize\bfseries] at(.25,-3.18){2017\,--\,2019};
+          \node[anchor=west,text=black,font=\scriptsize\bfseries] at(.25,-3.40){MSc Computer Science};
+          \node[anchor=west,text=black!60,font=\tiny] at(.25,-3.62){University of Padova};
+        }
+        \onslide<3->{
+          \fill[tlacc](0,-5.1) circle(4pt);
+          \node[anchor=west,text=tlacc,font=\scriptsize\bfseries] at(.25,-4.88){2019\,--\,2023};
+          \node[anchor=west,text=black,font=\scriptsize\bfseries] at(.25,-5.10){PhD Researcher};
+          \node[anchor=west,text=black!60,font=\tiny] at(.25,-5.32){University of Bologna};
+        }
+      \end{tikzpicture}
+    \end{column}
+
+
+    %% RIGHT column: map  ── UNCHANGED ──
+    \begin{column}{0.52\textwidth}
+      \vspace{0.3em}
+
+      \begin{tikzpicture}[
+        scale=0.6,
+        citylab/.style={font=\small\bfseries, text=black, fill=white,
+                        fill opacity=0.85, text opacity=1,
+                        inner sep=1.5pt, rounded corners=1.5pt},
+        route/.style={draw=routecolor, line width=1.2pt,
+                      -{Stealth[length=5pt]}, dashed},
+      ]
+        %% Sea background
+        \fill[seacolor] (-0.3,-0.3) rectangle (6.3,5.3);
+
+        %% Italy outline
+    \fill[mapfill] (0.59,5.656) -- (1.398,5.419) -- (1.553,5.736) -- (2.871,6.026) -- (3.169,5.446) -- (5.075,5.016) -- (4.931,4.195) -- (5.25,3.485) -- (4.189,3.728) -- (3.105,3.136) -- (3.178,2.309) -- (3.015,1.834) -- (3.452,0.986) -- (4.703,0.146) -- (5.373,-1.232) -- (6.857,-2.575) -- (7.902,-2.564) -- (8.227,-2.933) -- (7.852,-3.265) -- (9.047,-3.867) -- (10.026,-4.371) -- (11.169,-5.241) -- (11.307,-5.552) -- (11.058,-6.149) -- (10.318,-5.371) -- (9.159,-5.096) -- (8.598,-6.174) -- (9.562,-6.792) -- (9.404,-7.662) -- (8.847,-7.761) -- (8.135,-9.19) -- (7.579,-9.319) -- (7.584,-8.809) -- (7.856,-7.915) -- (8.146,-7.559) -- (7.625,-6.593) -- (7.218,-5.753) -- (6.665,-5.545) -- (6.271,-4.826) -- (5.414,-4.523) -- (4.837,-3.853) -- (3.851,-3.745) -- (2.809,-2.992) -- (1.589,-1.908) -- (0.683,-0.948) -- (0.267,0.7) -- (-0.397,0.894) -- (-1.481,1.444) -- (-2.095,1.219) -- (-2.866,0.445) -- (-3.42,0.323) -- (-3.267,1.047) -- (-3.99,1.258) -- (-4.333,2.548) -- (-3.871,3.055) -- (-4.264,3.681) -- (-4.209,4.152) -- (-3.635,3.795) -- (-2.992,3.874) -- (-2.244,4.439) -- (-2.013,4.175) -- (-1.378,4.228) -- (-1.089,4.9) -- (-0.103,4.691) -- (0.485,4.973) -- (0.59,5.656) -- cycle;
+    \draw[mapborder] (0.59,5.656) -- (1.398,5.419) -- (1.553,5.736) -- (2.871,6.026) -- (3.169,5.446) -- (5.075,5.016) -- (4.931,4.195) -- (5.25,3.485) -- (4.189,3.728) -- (3.105,3.136) -- (3.178,2.309) -- (3.015,1.834) -- (3.452,0.986) -- (4.703,0.146) -- (5.373,-1.232) -- (6.857,-2.575) -- (7.902,-2.564) -- (8.227,-2.933) -- (7.852,-3.265) -- (9.047,-3.867) -- (10.026,-4.371) -- (11.169,-5.241) -- (11.307,-5.552) -- (11.058,-6.149) -- (10.318,-5.371) -- (9.159,-5.096) -- (8.598,-6.174) -- (9.562,-6.792) -- (9.404,-7.662) -- (8.847,-7.761) -- (8.135,-9.19) -- (7.579,-9.319) -- (7.584,-8.809) -- (7.856,-7.915) -- (8.146,-7.559) -- (7.625,-6.593) -- (7.218,-5.753) -- (6.665,-5.545) -- (6.271,-4.826) -- (5.414,-4.523) -- (4.837,-3.853) -- (3.851,-3.745) -- (2.809,-2.992) -- (1.589,-1.908) -- (0.683,-0.948) -- (0.267,0.7) -- (-0.397,0.894) -- (-1.481,1.444) -- (-2.095,1.219) -- (-2.866,0.445) -- (-3.42,0.323) -- (-3.267,1.047) -- (-3.99,1.258) -- (-4.333,2.548) -- (-3.871,3.055) -- (-4.264,3.681) -- (-4.209,4.152) -- (-3.635,3.795) -- (-2.992,3.874) -- (-2.244,4.439) -- (-2.013,4.175) -- (-1.378,4.228) -- (-1.089,4.9) -- (-0.103,4.691) -- (0.485,4.973) -- (0.59,5.656) -- cycle;
+    \fill[mapfill] (6.348,-8.927) -- (7.361,-8.781) -- (6.88,-10.093) -- (7.08,-10.61) -- (6.8,-11.467) -- (5.78,-10.839) -- (5.102,-10.659) -- (3.241,-9.812) -- (3.428,-8.956) -- (4.988,-9.108) -- (6.348,-8.927) -- cycle;
+    \draw[mapborder] (6.348,-8.927) -- (7.361,-8.781) -- (6.88,-10.093) -- (7.08,-10.61) -- (6.8,-11.467) -- (5.78,-10.839) -- (5.102,-10.659) -- (3.241,-9.812) -- (3.428,-8.956) -- (4.988,-9.108) -- (6.348,-8.927) -- cycle;
+
+        %% Frame border
+        \draw[black!50, thin] (-0.3,-0.3) rectangle (6.3,5.3);
+
+    % \onslide<1->{\draw[route] (4.577,4.322) -- (4.314,4.285);}
+    \onslide<2->{\draw[route] (4.314,4.285) -- (2.502,3.177);}
+    \onslide<3->{\draw[route] (2.502,3.177) -- (1.79,1.658);}
+    % Cividale del Friuli (step 1)
+    % \onslide<1->{
+    %   \filldraw[pincolor] (4.577,4.322) circle (2.5pt);
+    %   \node[citylab, above right=2pt of {4.577,4.322}] ({CividaledelFriuli}) {{Cividale del Friuli}};
+    % }
+    % Udine (step 2)
+    \onslide<1->{
+      \filldraw[pincolor] (4.314,4.285) circle (2.5pt);
+      \node[citylab, left=2pt of {4.314,4.285}] ({Udine}) {{Udine}};
+    }
+    % Padova (step 3)
+    \onslide<2->{
+      \filldraw[pincolor] (2.502,3.177) circle (2.5pt);
+      \node[citylab, left=2pt of {2.502,3.177}] ({Padova}) {{Padova}};
+    }
+    % Bologna (step 4)
+    \onslide<3->{
+      \filldraw[pincolor] (1.79,1.658) circle (2.5pt);
+      \node[citylab, left=2pt of {1.79,1.658}] ({Bologna}) {{Bologna}};
+    }
+
+        %% Step numbers
+    % \onslide<1>{\node[circle, fill=numberbg, text=white, font=\tiny\bfseries, inner sep=1.5pt] at (4.614,4.585) {2};}
+    % \onslide<2>{\node[circle, fill=numberbg, text=white, font=\tiny\bfseries, inner sep=1.5pt] at (2.802,3.477) {3};}
+    % \onslide<3>{\node[circle, fill=numberbg, text=white, font=\tiny\bfseries, inner sep=1.5pt] at (2.09,1.958) {4};}
+
+    \end{tikzpicture}
+    \end{column}
+
+  \end{columns}
+\end{frame}

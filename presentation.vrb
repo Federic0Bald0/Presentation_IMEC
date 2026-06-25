@@ -1,80 +1,30 @@
-\frametitle{Maximally Consistent Graph}
-\begin{minipage}{0.45\textwidth}
-            \begin{figure}
-            \centering
-            \begin{tikzpicture}
-                %%%% MATRIX
-                \begin{onlyenv}<1-1>
-                    \matrix[matrix of nodes, nodes in empty cells, nodes={minimum size=0.5cm, font=\scriptsize, anchor=center}, column sep=0mm, row sep=0] (m) at (0, 0) {
-                        & $Y$ & $W$ & $V$ & $X$ & $Z$    \\
-                        $Y$   & -   & 0.5  & 0.7 & 0.3 & 0.9 \\
-                        $W$   & 0.6 & -    & 0.5 & 0.4 & 0.4 \\
-                        $V$   & 0.6 & 0.7  & -   & 0.5 & 0.6 \\
-                        $X$ & 0.4 & 0.9  & 0.9 & -   & 0.7 \\
-                        $Z$ & 0.9 & 0.4  & 0.6 & 0.8 & -   \\
-                };
-                \end{onlyenv}
-            \begin{onlyenv}<2-2>
-                \matrix[matrix of nodes, nodes in empty cells, nodes={minimum size=0.5cm, font=\scriptsize, anchor=center}, column sep=0mm, row sep=0] (m) at (0, 0) {
-                & $Y$ & $W$ & $V$ & $X$ & $Z$    \\
-                $Y$   & -   & 0.5  & \textcolor{red}{0.7} & 0.3 & 0.9 \\
-                $W$   &  \textcolor{red}{0.6} & - & 0.5 & 0.4 & 0.4 \\
-                $V$   & 0.6 & \textcolor{red}{0.7} & - &  0.5 & 0.6 \\
-                $X$ & \textcolor{red}{0.4} & \textcolor{red}{0.9}  & \textcolor{red}{0.9} & -   & 0.7 \\
-                $Z$ & 0.9 & 0.4  & 0.6 & \textcolor{red}{0.8} & -   \\
-            };
-            \end{onlyenv}
-            \begin{onlyenv}<3-3>
-                \matrix[matrix of nodes, nodes in empty cells, nodes={minimum size=0.5cm, font=\scriptsize, anchor=center}, column sep=0mm, row sep=0] (m) at (0, 0) {
-                & $Y$ & $W$ & $V$ & $X$ & $Z$    \\
-                $Y$   & -   & 0.5  & 0.7 & 0.3 & \textcolor{red}{0.9} \\
-                $W$   & 0.6 & -    & 0.5 & 0.4 & \textcolor{red}{0.4} \\
-                $V$   & 0.6 & 0.7  & -   & 0.5 & \textcolor{red}{0.6} \\
-                $X$ & 0.4 & 0.9  & 0.9 & -   & 0.7 \\
-                $Z$ & \textcolor{red}{0.9} & \textcolor{red}{0.4}  & \textcolor{red}{0.6} & 0.8 & -   \\
-            };
-            \end{onlyenv}
-        \end{tikzpicture}
-        \caption{Consistency Matrix}
-        \end{figure}
+\frametitle{A More Practical Perspective}
 
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.45\textwidth}
-        \begin{figure}
-            \centering
-            \begin{tikzpicture}
-                \node[draw, rounded corners] (Y) at (-1, 0) {$Y$};
-                \node[draw, rounded corners] (X) at (-2, -4) {$X$};
-                \node[draw, rounded corners] (Z) at (0, -4) {$Z$};
-                \node[draw, rounded corners] (W) at (0, -2) {$W$};
-                \node[draw, rounded corners] (V) at (-2, -2) {$V$};
+    \textbf{Applications:}
+    \begin{itemize}
+    \item Real-world problems as a forcing function for methodology:
+    health, epidemics, policy evaluation, and scientific decision-making
+    \end{itemize}
 
-                \visible<2>{
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]},red] (V) -- (W);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]},red] (Y) -- (V);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]},red] (W) -- (Y);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]},red] (X) -- (V);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]},red] (Z) -- (X);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]},red] (X) -- (W);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]},red] (X) -- (Y);
+    \visible<2->{
+    \textbf{Decision-Making}:
+    \begin{itemize}
+    \item Estimating the effect of possible interventions under incomplete knowledge
+    % \item Building systems that are explicit about uncertainty and failure modes
+    \item Reliability-aware methods that quantify when conclusions are stable enough to support downstream decisions
+    \end{itemize}
+    }
 
-                }
-                \visible<3->{
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (W);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Y) -- (V);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (W) -- (Y);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (V);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (X);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (W);
-                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (Y);
-                }
+    \visible<3->{
+    \textbf{Understanding}:
+    \begin{itemize}
+    \item Extract either implicitly or explicitly knowledge from the black box
+    \end{itemize}
+    }
 
-                \visible<3>{
-                    \draw[-, thick,red] (Z) -- (Y);
-                    \draw[-, thick,red] (Z) -- (V);
-                    \draw[-, thick,red] (W) -- (Z);
-                }
-            \end{tikzpicture}
-        \end{figure}
-    \end{minipage}
+% \vspace{0.9em}
+% \begin{block}{}
+% Develop learning systems that use \textbf{just enough structure}
+% to be more \textbf{robust, adaptable, and decision-relevant}
+% in real-world settings.
+% \end{block}

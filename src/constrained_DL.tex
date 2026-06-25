@@ -99,15 +99,12 @@
 
 \end{tikzpicture}
 
-\vfill
-{\tiny\raggedright
-\noindent Fioretto, F., Van Hentenryck, P., Mak, T. W., Tran, C., \textbf{Baldo, F.}, Lombardi, M. Lagrangian duality for constrained deep learning. ECML-PKDD 2020\\
-Borghesi, A., \textbf{Baldo, F.}, Lombardi, M., Milano, M. Injective domain knowledge in neural networks for transprecision computing. LOD 2020\par}
-\vspace{-1cm}
+\source{Fioretto, F., Van Hentenryck, P., Mak, T. W., Tran, C., \textbf{Baldo}, F., Lombardi, M. Lagrangian duality for constrained deep learning. ECML-PKDD 2020\\
+Borghesi, A., \textbf{Baldo}, F., Lombardi, M., Milano, M. Injective domain knowledge in neural networks for transprecision computing. LOD 2020}
 
 \end{frame}
 
-\begin{frame}{Universal Differential Equations}
+\begin{frame}{Physics Informed Deep Learning}
 
 \begin{columns}[c]
 
@@ -125,7 +122,7 @@ Borghesi, A., \textbf{Baldo, F.}, Lombardi, M., Milano, M. Injective domain know
   \draw[flow] (I) -- node[above, font=\scriptsize, text=softgray]
         {$\gamma I$} (R);
 
-  \only<2>{
+
     \node[npibox, below=16mm of S, xshift=7mm] (npi) {NPIs $X_t$};
     \node[netbox, right=12mm of npi, align=center] (net)
           {$U_\theta$\\[-1pt]{\tiny neural net}};
@@ -137,68 +134,62 @@ Borghesi, A., \textbf{Baldo, F.}, Lombardi, M., Milano, M. Injective domain know
             fit=(npi)(net), inner sep=5pt,
             label={[font=\tiny, text=imecBlue]below:learns the unknown rate}] {};
     \end{scope}
-  }
+  
 \end{tikzpicture}
 
 % --- SIR trajectory plot (step 1 only) ---
-\only<1>{
-\vspace{3mm}
-\begin{tikzpicture}[scale=0.7]
-\begin{axis}[
-  width=6cm, height=3.6cm, scale only axis,
-  xlabel={\scriptsize time}, ylabel={\scriptsize population},
-  xtick=\empty, ytick=\empty, axis lines=left,
-  legend style={font=\tiny, draw=none, fill=none, at={(1.02,1)},
-                anchor=north west},
-  legend cell align=left, clip=false]
-  \addplot[teal, very thick, smooth] coordinates
-    {(0,9.5)(1,9.2)(2,8.5)(3,7.0)(4,4.8)(5,2.8)(6,1.6)(7,1.0)(8,0.7)(9,0.6)(10,0.55)};
-  \addlegendentry{S}
-  \addplot[coral, very thick, smooth] coordinates
-    {(0,0.5)(1,0.8)(2,1.5)(3,2.9)(4,4.3)(5,4.6)(6,3.7)(7,2.5)(8,1.5)(9,0.9)(10,0.5)};
-  \addlegendentry{I}
-  \addplot[imecBlue, very thick, smooth] coordinates
-    {(0,0)(1,0.3)(2,0.7)(3,1.4)(4,2.6)(5,4.1)(6,5.7)(7,7.0)(8,8.1)(9,8.8)(10,9.2)};
-  \addlegendentry{R}
-\end{axis}
-\end{tikzpicture}
-}
+% \only<1>{
+% \vspace{3mm}
+% \begin{tikzpicture}[scale=0.7]
+% \begin{axis}[
+%   width=6cm, height=3.6cm, scale only axis,
+%   xlabel={\scriptsize time}, ylabel={\scriptsize population},
+%   xtick=\empty, ytick=\empty, axis lines=left,
+%   legend style={font=\tiny, draw=none, fill=none, at={(1.02,1)},
+%                 anchor=north west},
+%   legend cell align=left, clip=false]
+%   \addplot[teal, very thick, smooth] coordinates
+%     {(0,9.5)(1,9.2)(2,8.5)(3,7.0)(4,4.8)(5,2.8)(6,1.6)(7,1.0)(8,0.7)(9,0.6)(10,0.55)};
+%   \addlegendentry{S}
+%   \addplot[coral, very thick, smooth] coordinates
+%     {(0,0.5)(1,0.8)(2,1.5)(3,2.9)(4,4.3)(5,4.6)(6,3.7)(7,2.5)(8,1.5)(9,0.9)(10,0.5)};
+%   \addlegendentry{I}
+%   \addplot[imecBlue, very thick, smooth] coordinates
+%     {(0,0)(1,0.3)(2,0.7)(3,1.4)(4,2.6)(5,4.1)(6,5.7)(7,7.0)(8,8.1)(9,8.8)(10,9.2)};
+%   \addlegendentry{R}
+% \end{axis}
+% \end{tikzpicture}
+% }
+\vspace{1cm}
+
 
 % ---------------- RIGHT: the text ----------------
 \column{0.45\textwidth}
 \small
 
-Dynamical system describing the evolution of an epidemic:
-\[
-  \begin{aligned}
-      S &= -\,\only<1>{\beta(t)}\only<2>{U_\theta(X_t)}\,S\,I\\
-      I &= \phantom{-}\only<1>{\beta(t)}\only<2>{U_\theta(X_t)}\,S\,I - \gamma I\\
-      R &= \phantom{-}\gamma I
-  \end{aligned}
-\]
+\textbf{Comportmental Model}: Dynamical system describing the evolution of an epidemic
+
 
 % \only<1>{The contact rate $\beta(t)$ governs how fast susceptibles become
 % infected --- but its true shape is \alert{unknown}.}
 
-\visible<2>{The mechanistic skeleton stays; the \alert{unknown} part becomes a
-network.
+The mechanistic skeleton stays; the \alert{unknown} part becomes a
+network
 
 \smallskip
 {\footnotesize
 \begin{itemize}
-    \item $U_\theta$ replaces the transmission rate $\beta(t)$
-    \item Non-pharmaceutical interventions $X_t$ \emph{(lockdowns, masks)} as input
-    \item Trained end-to-end through a differentiable ODE solve
+    \item Part of the system is approximated with a neural network
+    \item Non-pharmaceutical interventions \emph{(lockdowns, masks)} as input
 \end{itemize}
-}}
+}
 \end{columns}
 
-\vspace{2mm}
-\vfill
-\visible<2>{
-{\tiny\raggedright
-\noindent Silvestri, M.$^*$, \textbf{Baldo, F.}$^*$, Misino, E.$^*$, Lombardi, M.. An analysis of universal differential equations for data-driven discovery of ordinary differential equations. ICCS 2023.\par}
-\vspace{-1cm}
-}
+\vfill 
+
+\alert{\small The objective is to identify optimal policies to contain the spreading of a virus}
+
+\source{Silvestri, M.$^*$, \textbf{Baldo, F.}$^*$, Misino, E.$^*$, Lombardi, M.. An analysis of universal differential equations for data-driven discovery of ordinary differential equations. ICCS 2023}
+
 
 \end{frame}

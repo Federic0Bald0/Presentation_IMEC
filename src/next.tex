@@ -1,170 +1,336 @@
-% ============================================================
-%  VISION / FUTURE DIRECTIONS — 5 Beamer Frames
-%  Federico Baldo — imec AI Seminar
-%  Drop these frames into your main .tex file after the
-%  CLeaR section (Act 4).
-%  Assumes: \usetheme{metropolis} (or similar clean theme)
-% ============================================================
+\begin{frame}[fragile]{A More Practical Perspective}
+    Causal Inference provides a fundamental framework to model interventions\dots
+    \smallskip
+    \visible<2->{\dots however, it does require a lot of assumptions that make it impractical.}
+    \smallskip
+
+    % Real-world problems as a forcing function for methodology:
+    % health, epidemics, policy evaluation, and scientific decision-making
+    \visible<3>{
+        \centering
+        \begin{tikzpicture}[scale=0.7]
+            
+        % Filled circles
+        \filldraw[fill=blue!20, draw=blue!60!black, opacity=0.6]
+            (-1.5,0) circle (2);
+
+        \filldraw[fill=red!20, draw=red!60!black, opacity=0.6]
+            (1.5,0) circle (2);
+
+        % Labels
+        \node at (-2.2,2.5) { Machine Learning};
+        \node at ( 2.2,2.5) { Causal Inference};
+
+        % Arrow and annotation
+        \draw[->, ultra thick]
+            (0,-3) -- (0,-0.5);
+
+        \node[below, text width=8cm] at (0,-3) {\it "Any agent capable of adapting to a sufficiently large set of distributional shifts must have learned a causal model of the data generating process." (Richens et al., ICLR 2024)};
+
+        \end{tikzpicture}
+    }
+
+\end{frame}
+
+\begin{frame}[fragile]{A More Practical Perspective}
+    
+    \begin{columns}[T]
+        % Left: Venn diagram
+        \column{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.6]
+            
+        % Filled circles
+        \filldraw[fill=blue!20, draw=blue!60!black, opacity=0.6]
+            (-1.5,0) circle (2);
+
+        \filldraw[fill=red!20, draw=red!60!black, opacity=0.6]
+            (1.5,0) circle (2);
+
+        % Labels
+        \node at (-2.2,2.5) { ML};
+        \node at ( 2.2,2.5) { Causal };
+        \node[font=\footnotesize, align=center] at (0,0) {Robust\\Models};
+        \end{tikzpicture}
+
+        \vspace{0.5cm}
+
+        \textbf{Emerging approach:} 
+
+        \begin{itemize}
+        % \item<1-> \textbf{Challenge:} Causal Inference requires strong assumptions; ML lacks interpretability
+            
+            \item<1-> Learn causal representations that capture underlying structure
+            \begin{itemize}
+                \item[\tiny→] Causal Representation Learning (Schölkopf et al., 2021)
+            \end{itemize}
+            % \item<2-> Agents adapting to distribution shifts must learn causal models (Richens \& Everitt, ICLR 2024)
+        \end{itemize}
+        
+        % Right: Key ideas
+        \column{0.45\textwidth}
+        \vspace{0.3cm}
+
+        \begin{itemize}
+            
+            \item<3-> Tab-PFN, foundation model for tabular data (Hollman et al., ICLR 2023)
+            
+            \item<5-> Do-PFN for in-context causal effect estimation (Robertson et al., NeurIPS 2026)
+            
+            \item<6-> CLadder: Causal Chain-of-Thought  (Jin et al., NeurIPS 2023)
+            
+        \end{itemize}
+    \end{columns}
 
 
-% ---- FRAME 1: The Problem Worth Solving -------------------
-\begin{frame}{The Problem Worth Solving}
+\visible<4->{
+\source{Kalahasti, S., Faucher, B., Wang, B., \dots, \textbf{Baldo}, F., Valdano, E. Foundation models for time series forecasting and policy evaluation in infectious disease epidemics. Epidemics 2026
+}
+}
+\end{frame}
 
-  \begin{block}{Healthcare is full of causal questions}
+\begin{frame}[fragile]{A More Practical Perspective}
+
+    \textbf{Applications:}
     \begin{itemize}
-      \item \emph{"What will happen if we vaccinate this population segment?"}
-      \item \emph{"What would have happened to this patient under a different treatment?"}
+    \item Real-world problems as a forcing function for methodology:
+    health, epidemics, policy evaluation, and scientific decision-making
     \end{itemize}
-  \end{block}
 
-  \bigskip
-
-  \textbf{Foundation models can already attempt these questions} \\[0.4em]
-  {\small (as we saw with epidemic counterfactual scenarios)}
-
-  \bigskip
-
-  \textbf{But we cannot yet answer:}
-  \begin{itemize}
-    \item \emph{When} should we trust the model's answer?
-    \item \emph{How} did it arrive at it?
-    \item \emph{What} would it take to change the answer?
-  \end{itemize}
-
-  \bigskip
-  \begin{alertblock}{}
-    \centering
-    Reliability is not a footnote — it is the research problem.
-  \end{alertblock}
-
-\end{frame}
-
-
-% ---- FRAME 2: The Core Idea -------------------------------
-\begin{frame}{From Black-Box Prediction to Structured Reasoning}
-
-  \begin{columns}[T]
-    \begin{column}{0.47\textwidth}
-      \textbf{Today's pipeline}
-      \medskip
-      \begin{itemize}
-        \item Prompt an LLM with patient/epidemic data
-        \item Get a forecast or policy scenario
-        \item No insight into \emph{why}, no reliability signal
-      \end{itemize}
-    \end{column}
-    \hfill
-    \begin{column}{0.47\textwidth}
-      \textbf{The target}
-      \medskip
-      \begin{itemize}
-        \item Decompose the query into \textbf{expert reasoning steps}
-        \item Score each step for \textbf{internal consistency}
-        \item Aggregate into a forecast with an \textbf{explicit reliability certificate}
-      \end{itemize}
-    \end{column}
-  \end{columns}
-
-  \bigskip\bigskip
-
-  \begin{block}{Guiding intuition}
-    A public-health expert doesn't jump to conclusions — they reason
-    through exposure, transmission, vulnerability, and intervention pathways.
-    Can we encode that reasoning structure into the LLM's generation process?
-  \end{block}
-
-\end{frame}
-
-
-% ---- FRAME 3: Three Open Research Questions ---------------
-\begin{frame}{Three Open Questions I Want to Answer}
-
-  \bigskip
-
-  \begin{enumerate}
-    \setlength{\itemsep}{1.2em}
-
-    \item \textbf{What reasoning structures are sufficient?} \\
-    {\small
-      CLeaR shows consistency scoring works for causal \emph{order} recovery.
-      Can we extend it to full policy-relevant reasoning chains
-      (exposure $\to$ transmission $\to$ intervention $\to$ outcome)?
+    \visible<2->{
+    \textbf{Decision-Making}:
+    \begin{itemize}
+    \item Estimating the effect of possible interventions under incomplete knowledge
+    % \item Building systems that are explicit about uncertainty and failure modes
+    \item Reliability-aware methods that quantify when conclusions are stable enough to support downstream decisions
+    \end{itemize}
     }
 
-    \item \textbf{How do we certify reliability without ground truth?} \\
-    {\small
-      Ground-truth counterfactuals don't exist in healthcare.
-      Consistency between independently elicited reasoning paths
-      may be our best proxy — but under what conditions is it sufficient?
+    \visible<3->{
+    \textbf{Understanding}: 
+    \begin{itemize}
+    \item Extract either implicitly or explicitly knowledge from the black box
+    \end{itemize}
     }
 
-    \item \textbf{How do we operate at population scale?} \\
-    {\small
-      Individual reasoning chains are expensive.
-      How do we amortize structured reasoning across cohorts of
-      patients described in heterogeneous text (EHRs, reports, registries)?
-    }
-  \end{enumerate}
-
+% \vspace{0.9em}
+% \begin{block}{}
+% Develop learning systems that use \textbf{just enough structure}
+% to be more \textbf{robust, adaptable, and decision-relevant}
+% in real-world settings.
+% \end{block}
 \end{frame}
 
 
-% ---- FRAME 4: Why This Fits the imec Agenda ---------------
-\begin{frame}{Connection to Broader AI Research Challenges}
+% %========================================================
+% \begin{frame}{What I learned from causal inference}
+% \small
 
-  \textbf{This is not just a healthcare problem.}
+% \begin{itemize}
+%     \item \textbf{Causal inference provides the right language} to reason about
+%     interventions, distribution shifts, and decision-making.
 
-  \bigskip
+%     \vspace{0.35em}
+%     \item At the same time, \textbf{a strict adherence to full causal modeling is often unrealistic} in the settings I care about:
+%     \begin{itemize}
+%         \item data are distributed, partially observed, or noisy;
+%         \item prior knowledge is incomplete or inconsistent;
+%         \item the underlying system may be too complex to model faithfully end-to-end.
+%     \end{itemize}
 
-  The same architecture applies wherever agents must reason about
-  \emph{interventions in complex systems}:
+%     \vspace{0.35em}
+%     \item This leads to the question that currently drives my research:
+%     \begin{block}{Core question}
+%     \centering
+%     \textit{What structural information is actually needed to make learning and decision-making robust,}\\
+%     \textit{without requiring a complete and perfectly specified causal model?}
+%     \end{block}
 
-  \bigskip
+%     \vspace{0.2em}
+%     \item In that sense, I see \textbf{causality less as a dogma} and more as a
+%     \textbf{source of abstractions}:
+%     invariances, ordering constraints, intervention signals, and modular structure.
+% \end{itemize}
 
-  \begin{tabular}{ll}
-    \textbf{Healthcare}    & Counterfactual policy evaluation, patient trajectories \\[0.5em]
-    \textbf{Society}       & Agent-based forecasting of behavioural shifts \\[0.5em]
-    \textbf{Science}       & Hypothesis generation and experimental design \\[0.5em]
-    \textbf{HW/SW co-design} & Structured search guided by reasoning about constraints \\
-  \end{tabular}
+% \end{frame}
 
-  \bigskip\bigskip
+% %========================================================
+% \begin{frame}{My research direction}
+% \small
 
-  \begin{block}{Common denominator}
-    In each domain, the valuable query is not \emph{"predict $Y$"} but
-    \emph{"what happens to $Y$ if I act on $X$?"}
-    Reliable structured reasoning is the enabling layer.
-  \end{block}
+% \begin{columns}[T]
+% \column{0.49\textwidth}
+% \textbf{1. Structural learning under imperfect assumptions}
+% \begin{itemize}
+%     \item Causal discovery with distributed, missing, or heterogeneous data
+%     \item Learning with partial, uncertain, or inconsistent structural knowledge
+%     \item Methods that remain useful even when full identifiability is out of reach
+% \end{itemize}
 
-\end{frame}
+% \vspace{0.6em}
+% \textbf{2. Robust models beyond purely predictive fitting}
+% \begin{itemize}
+%     \item Learning representations that capture stable structure across environments
+%     \item Using intervention signals, invariances, or causal constraints when they improve transfer and reliability
+%     \item Bridging causal modeling with foundation models and modern ML pipelines
+% \end{itemize}
 
+% \column{0.49\textwidth}
+% \textbf{3. Decision-making, not only structure recovery}
+% \begin{itemize}
+%     \item Moving from \emph{``what is the graph?''} to
+%     \emph{``what can we reliably do with the available structural information?''}
+%     \item Counterfactual reasoning and policy evaluation under uncertainty
+%     \item Decision support systems that remain transparent about what is known, unknown, and assumed
+% \end{itemize}
 
-% ---- FRAME 5: What I Would Do Here -----------------------
-\begin{frame}{Research Direction at imec}
+% \vspace{0.8em}
+% \begin{block}{Long-term goal}
+% Develop learning systems that use \textbf{just enough structure} to be more
+% \textbf{robust, transferable, and actionable}, without assuming that a full causal model is always available.
+% \end{block}
 
-  \textbf{Short-term (year 1):} consolidate the reliability framework
-  \begin{itemize}
-    \item Extend CLeaR's consistency scoring to multi-step reasoning chains
-    \item Benchmark on healthcare datasets with known ground truth
-      (e.g.\ synthetic epidemic counterfactuals)
-    \item Formalise conditions under which consistency $\Rightarrow$ correctness
-  \end{itemize}
+% \end{columns}
 
-  \medskip
+% \end{frame}
 
-  \textbf{Medium-term (year 2–3):} scale and generalise
-  \begin{itemize}
-    \item Amortised structured reasoning over heterogeneous patient text
-    \item Interfaces with distributed / multi-agent settings
-      {\small (multiple agents, each with local patient cohort, jointly certifying a population-level forecast)}
-    \item Open-source toolkit for structured LLM reasoning in medicine
-  \end{itemize}
+% %========================================================
+% \begin{frame}{What I would like to explore next}
+% \small
 
-  \medskip\medskip
+% \textbf{Methodological direction}
+% % \begin{itemize}
+% %     \item Federated and partially observed causal/structural learning
+% %     \item Integration of weak prior knowledge, text-derived knowledge, or expert constraints
+% %     \item Reliability-aware methods that quantify when structural conclusions are stable enough to support decisions
+% % \end{itemize}
 
-  \begin{alertblock}{The common thread}
-    \centering
-    Expert-informed structure $+$ consistency-based reliability $=$ trustworthy AI for decisions that matter.
-  \end{alertblock}
+% % \vspace{0.5em}
+% % \textbf{ML direction}
+% % \begin{itemize}
+% %     \item Causal representation learning and foundation models for scientific / tabular / temporal data
+% %     \item Models that exploit structural regularities for generalization under shift
+% %     \item Hybrid systems combining predictive performance with intervention-aware reasoning
+% % \end{itemize}
 
-\end{frame}
+% \vspace{0.5em}
+% \textbf{Application direction}
+% \begin{itemize}
+%     \item 
+%     \item Using applications not only as benchmarks, but as a way to understand
+%     which causal abstractions are genuinely useful in practice
+% \end{itemize}
+
+% \
+
+% \vspace{0.7em}
+% \begin{alertblock}{In one sentence}
+% I want to study how far we can push \textbf{robust learning and decision-making}
+% using \textbf{partial causal structure}, rather than assuming that full causal knowledge is always available.
+% \end{alertblock}
+
+% \end{frame}
+% %========================================================
+
+% ```latex
+% %========================================================
+% \begin{frame}{A practical perspective}
+% \small
+
+% \begin{itemize}
+%     \item Many real-world learning problems are not limited by predictive performance alone, but by \textbf{reliability under changing conditions}:
+%     distribution shift, partial observability, limited supervision, or imperfect prior knowledge.
+
+%     \vspace{0.4em}
+%     \item My interest is in models that go beyond pattern matching and recover
+%     \textbf{some form of underlying structure} that helps them generalize, adapt,
+%     and support decisions.
+
+%     \vspace{0.4em}
+%     \item This structure does not need to be a complete or perfectly specified model of the world.
+%     In many settings, it is enough to identify:
+%     \begin{itemize}
+%         \item stable relations across environments,
+%         \item useful constraints on how variables interact,
+%         \item or compact abstractions that support intervention and planning.
+%     \end{itemize}
+
+%     \vspace{0.5em}
+%     \begin{block}{Core question}
+%     \centering
+%     \textit{What forms of structure are actually useful to make learning systems}\\
+%     \textit{more robust, transferable, and actionable in practice?}
+%     \end{block}
+% \end{itemize}
+
+% \end{frame}
+
+% %========================================================
+% \begin{frame}{My research direction}
+% \small
+
+% \begin{columns}[T]
+% \column{0.49\textwidth}
+
+% \vspace{0.7em}
+% \textbf{2. Robust models with structural inductive biases}
+% \begin{itemize}
+%     \item Learning representations that capture stable mechanisms or regularities
+%     \item Combining predictive models with structural constraints when this improves generalization
+%     \item Bridging modern ML with principled reasoning about interventions and adaptation
+% \end{itemize}
+
+% % \column{0.49\textwidth}
+% % \textbf{3. Decision-making under uncertainty}
+% % \begin{itemize}
+% %     \item Going beyond forecasting toward models that can support actions
+% %     \item Estimating the effect of possible interventions under incomplete knowledge
+% %     \item Building systems that are explicit about uncertainty and failure modes
+% % \end{itemize}
+
+% \vspace{0.9em}
+% \begin{block}{Long-term goal}
+% Develop learning systems that use \textbf{just enough structure}
+% to be more \textbf{robust, adaptable, and decision-relevant}
+% in real-world settings.
+% \end{block}
+
+% \end{columns}
+
+% \end{frame}
+
+% %========================================================
+% \begin{frame}{What I would like to explore next}
+% \small
+
+% \textbf{Methodological direction}
+% \begin{itemize}
+%     \item Learning from distributed, multimodal, or partially observed data
+%     \item Integrating weak domain knowledge, expert constraints, or text-derived information into learning pipelines
+%     \item Reliability-aware methods that quantify when conclusions are stable enough to support downstream decisions
+% \end{itemize}
+
+% \vspace{0.5em}
+% \textbf{ML direction}
+% \begin{itemize}
+%     \item Foundation models and representation learning for scientific, temporal, and tabular data
+%     \item Models that can adapt across environments rather than only interpolate within one dataset
+%     \item Hybrid systems that combine strong predictive performance with more structured reasoning
+% \end{itemize}
+
+% \vspace{0.5em}
+% \textbf{Application direction}
+% \begin{itemize}
+%     \item Health, epidemics, policy evaluation, and scientific decision-making
+%     \item Using real applications as a way to understand which modeling assumptions are actually useful in practice
+% \end{itemize}
+
+% \vspace{0.7em}
+% \begin{alertblock}{In one sentence}
+% I want to study how to build \textbf{robust learning systems} that can
+% \textbf{adapt, reason, and support decisions} under imperfect knowledge and changing environments.
+% \end{alertblock}
+
+% \end{frame}
+% %========================================================
+% ```

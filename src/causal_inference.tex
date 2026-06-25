@@ -45,7 +45,7 @@
 
 \centering
 
-Pearl's hierarchy ranks questions by what they \emph{require}.
+Pearl's hierarchy ranks questions by what they \emph{require}
 
 \includegraphics[width=0.95\textwidth]{img/ladder.png}
 
@@ -54,42 +54,42 @@ Pearl's hierarchy ranks questions by what they \emph{require}.
 \end{frame}
 
 
-\begin{frame}{Why correlation is not enough: The Simpson Paradox}
+% \begin{frame}{Why correlation is not enough: The Simpson Paradox}
 
-	In a study, we measure weekly exercise and cholesterol levels for various age groups.
+% 	In a study, we measure weekly exercise and cholesterol levels for various age groups.
 
-	\vspace{1em}
+% 	\vspace{1em}
 
-	\begin{minipage}[t]{0.45\textwidth}
-		\centering
-		\parbox[c][4cm][c]{\linewidth}{\centering
-			\includegraphics[width=0.8\linewidth]{img/simpson.jpg}}
+% 	\begin{minipage}[t]{0.45\textwidth}
+% 		\centering
+% 		\parbox[c][4cm][c]{\linewidth}{\centering
+% 			\includegraphics[width=0.8\linewidth]{img/simpson.jpg}}
 
-		\vspace{0.6em}
-		\visible<2->{{\scriptsize\color{softgray}Age acts as \alert{confounder}.}}
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.45\textwidth}
-		\centering
-		\parbox[c][4cm][c]{\linewidth}{\centering
-			\visible<3->{%
-			\begin{tikzpicture}[
-				vnode/.style={rectangle, rounded corners=3pt, draw=imecBlue, fill=imecBlue!10,
-					text=imecBlue!140!black, font=\footnotesize,
-					inner sep=2pt, minimum width=15mm, minimum height=7mm}]
-				\node[vnode] (x) {Exercise};
-				\node[vnode, right=14mm of x] (y) {Cholesterol};
-				\node[vnode, above=9mm of $(x)!0.5!(y)$] (z) {Age};
-				\draw[flow] (x) -- node[below,font=\tiny]{?} (y);
-				\draw[flow] (z) -- (x);
-				\draw[flow] (z) -- (y);
-			\end{tikzpicture}}}
+% 		\vspace{0.6em}
+% 		\visible<2->{{\scriptsize\color{softgray}Age acts as \alert{confounder}.}}
+% 	\end{minipage}
+% 	\hfill
+% 	\begin{minipage}[t]{0.45\textwidth}
+% 		\centering
+% 		\parbox[c][4cm][c]{\linewidth}{\centering
+% 			\visible<3->{%
+% 			\begin{tikzpicture}[
+% 				vnode/.style={rectangle, rounded corners=3pt, draw=imecBlue, fill=imecBlue!10,
+% 					text=imecBlue!140!black, font=\footnotesize,
+% 					inner sep=2pt, minimum width=15mm, minimum height=7mm}]
+% 				\node[vnode] (x) {Exercise};
+% 				\node[vnode, right=14mm of x] (y) {Cholesterol};
+% 				\node[vnode, above=9mm of $(x)!0.5!(y)$] (z) {Age};
+% 				\draw[flow] (x) -- node[below,font=\tiny]{?} (y);
+% 				\draw[flow] (z) -- (x);
+% 				\draw[flow] (z) -- (y);
+% 			\end{tikzpicture}}}
 
-		\vspace{0.6em}
-		\visible<3->{{\scriptsize\color{softgray}We can describe graphically what is happening through a \alert{Causal Graph}.}}
-	\end{minipage}
+% 		\vspace{0.6em}
+% 		\visible<3->{{\scriptsize\color{softgray}We can describe graphically what is happening through a \alert{Causal Graph}.}}
+% 	\end{minipage}
 
-\end{frame}
+% \end{frame}
 
 % ====================================================================
 % SLIDE 2 — why association is not enough
@@ -148,7 +148,7 @@ Pearl's hierarchy ranks questions by what they \emph{require}.
 \begin{frame}{Structural Causal Models: Seeing vs Doing}
 
 	A \alert{Structural Causal Model (SCM)} writes each variable as a function of its
-	direct causes plus some independent noise.
+	direct causes plus some independent noise
 
 	\vspace{0.5cm}
 
@@ -200,8 +200,8 @@ Pearl's hierarchy ranks questions by what they \emph{require}.
 			\draw[flow] (z) -- (y);
 			\draw[flow] (x) -- (y);
 			\draw[densely dashed, softgray] (z) -- (x);
-			\node[coral, font=\small\bfseries]
-				at ($(z)!0.5!(x)+(-2.5mm,1mm)$) {$\times$};
+			\node[red, font=\small\bfseries, inner sep=1pt]
+				at ($(z)!0.5!(x)$) {$\times$};
 		\end{tikzpicture}
 
         {\scriptsize \color{softgray} \alert{Doing}: $P(Y\mid do(X=x))$.}
@@ -211,7 +211,7 @@ Pearl's hierarchy ranks questions by what they \emph{require}.
     \visible<4->{
     \vspace{0.5cm}
     \centering
-    Can we express $P(Y\mid do(x))$ using $P$ over observed data? \visible<5>{\\\alert{Yes, if we know confounders}
+    Can we \alert{identify} $P(Y\mid do(X = x))$ using $P$ over observed data? \visible<5>{\\\alert{Yes, if we know common causes  (= confounders)}
     $$ P(Y\mid do(x)) = \sum_z P(Y\mid X, Z=z) P(Z = z) $$
     }
     }
@@ -273,16 +273,73 @@ Pearl's hierarchy ranks questions by what they \emph{require}.
 % SLIDE 4 — causal discovery
 % ====================================================================
 \begin{frame}{Causal Discovery}
+\small
 
-The graph can be drawn by experts, but often it is not possible: \\ 
-\textbf{Causal discovery} tries to \emph{recover} it from data $+$ assumptions.
+\textbf{Causal discovery} tries to \emph{recover} the causal graph from data $+$ assumptions
+\smallskip
 
+\visible<2->{\textbf{Constraint-based}: run conditional-independence tests, keep graphs consistent with them: $ \text{Skeleton} + \text{v-structures}$}
 
+\vspace{0.5cm}
+\visible<3->{
 
-\vspace{3mm}
 \begin{columns}[c]
-\column{0.46\textwidth}
+
+% ---------------- Left: True DAG ----------------
+\begin{column}{0.5\textwidth}
 \centering
+{\small\textbf{True DAG}}\\[3mm]
+\begin{tikzpicture}[>=Stealth,
+    gn/.style={circle, draw=imecBlue, fill=imecBlue!10, text=imecBlue!140!black,
+               thick, minimum size=9mm, font=\small, inner sep=1pt}]
+  \node[gn] (x1) at (-1.2,1.9) {$X$};
+  \node[gn] (x2) at (1.2,1.9)  {$Y$};
+  \node[gn] (x3) at (0,0)      {$Z$};
+  \only<3>{% fully connected DAG
+    \draw[->,thick] (x1) -- (x2);
+    \draw[->,thick] (x1) -- (x3);
+    \draw[->,thick] (x2) -- (x3);}
+  \only<4->{% v-structure (collider at X3)
+    \draw[->,thick] (x1) -- (x3);
+    \draw[->,thick] (x2) -- (x3);}
+\end{tikzpicture}
+\end{column}
+
+% ---------------- Right: CPDAG ----------------
+\begin{column}{0.5\textwidth}
+\centering
+{\small\textbf{CPDAG}}\\[3mm]
+\begin{tikzpicture}[>=Stealth,
+    gn/.style={circle, draw=imecBlue, fill=imecBlue!10, text=imecBlue!140!black,
+               thick, minimum size=9mm, font=\small, inner sep=1pt}]
+  \node[gn] (y1) at (-1.2,1.9) {$X$};
+  \node[gn] (y2) at (1.2,1.9)  {$Y$};
+  \node[gn] (y3) at (0,0)      {$Z$};
+  \only<3>{% skeleton: all undirected
+    \draw[thick] (y1) -- (y2);
+    \draw[thick] (y1) -- (y3);
+    \draw[thick] (y2) -- (y3);}
+  \only<4->{% v-structure recovered
+    \draw[->,thick] (y1) -- (y3);
+    \draw[->,thick] (y2) -- (y3);}
+\end{tikzpicture}
+\end{column}
+
+\end{columns}
+}
+
+\vfill
+
+\visible<5>{
+    Often, only the \alert{Markov equivalence class} is recoverable: several graphs fit the same data equally well.
+}
+
+\end{frame}
+
+% \vspace{3mm}
+% \begin{columns}[c]
+% \column{0.46\textwidth}
+% \centering
 % \begin{tikzpicture}[node distance=7mm]
 %   \node[font=\footnotesize, text=softgray] (data) {data $+$ independence tests};
 %   \node[draw=imecBlue, fill=imecBlue!8, rounded corners, font=\footnotesize,
@@ -296,173 +353,66 @@ The graph can be drawn by experts, but often it is not possible: \\
 %   \draw[flow] (data) -- (skel);
 %   \draw[flow] (skel) -- (orient);
 % \end{tikzpicture}
-\visible<3->{
-\begin{tikzpicture}[node distance=10mm,
-    vnode/.style={circle, draw=imecBlue, fill=imecBlue!10,
-                  text=imecBlue!140!black, font=\small, minimum size=8mm,
-                  inner sep=1pt}]
-  % Top: unshielded collider at C (A -> C <- B, A and B not adjacent)
-  \node[vnode] (a) {A};
-  \node[vnode, right=20mm of a] (b) {B};
-  \node[vnode, below=14mm of $(a)!0.5!(b)$] (c) {C};
+% \visible<3->{
+% \begin{tikzpicture}[node distance=10mm,
+%     vnode/.style={circle, draw=imecBlue, fill=imecBlue!10,
+%                   text=imecBlue!140!black, font=\small, minimum size=8mm,
+%                   inner sep=1pt}]
+%   % Top: unshielded collider at C (A -> C <- B, A and B not adjacent)
+%   \node[vnode] (a) {A};
+%   \node[vnode, right=20mm of a] (b) {B};
+%   \node[vnode, below=14mm of $(a)!0.5!(b)$] (c) {C};
   
 
-  % Bottom: shielded collider at E (C -> E <- D, C and D adjacent)
-  \node[vnode, below=28mm of a] (e) {E};
-  \node[vnode, below=28mm of b] (d) {D};
+%   % Bottom: shielded collider at E (C -> E <- D, C and D adjacent)
+%   \node[vnode, below=28mm of a] (e) {E};
+%   \node[vnode, below=28mm of b] (d) {D};
   
-  \only<3>{
-  \draw[flow] (a) -- (c);
-  \draw[flow] (b) -- (c);
-  \draw[flow] (c) -- (d);   % shielding edge
-  \draw[flow] (c) -- (e);
-  \draw[flow] (d) -- (e);
-  }
-  \only<4->{
-  \draw[flow, draw opacity=0.3, fill opacity=0.3] (a) -- (c);
-  \draw[-, thick] (a) -- (c);
-  \draw[flow, draw opacity=0.3, fill opacity=0.3] (b) -- (c);
-  \draw[-, thick] (b) -- (c);
-  \draw[flow, draw opacity=0.3, fill opacity=0.3] (c) -- (d);
-  \draw[-, thick] (c) -- (d);
-  \draw[flow, draw opacity=0.3, fill opacity=0.3] (c) -- (e);
-  \draw[-, thick] (c) -- (e);
-  \draw[flow, draw opacity=0.3, fill opacity=0.3] (d) -- (e);
-  \draw[-, thick] (d) -- (e);
-  }
-  \only<5->{
-  \draw[flow] (a) -- (c);
-  \draw[flow] (b) -- (c);
-  }
-\end{tikzpicture}
-}
-\column{0.54\textwidth}
+%   \only<3>{
+%   \draw[flow] (a) -- (c);
+%   \draw[flow] (b) -- (c);
+%   \draw[flow] (b) -- (d);
+%   \draw[flow] (d) -- (c);   % shielding edge
+%   \draw[flow] (e) -- (c);
+%   \draw[flow] (d) -- (e);
+%   \draw[flow] (a) -- (e);
+% %   \draw[flow] (a) -- (d);
+%   }
+%   \only<4->{
+%   \draw[flow, draw opacity=0.3, fill opacity=0.3] (a) -- (c);
+%   \draw[-, thick] (a) -- (c);
+%   \draw[flow, draw opacity=0.3, fill opacity=0.3] (b) -- (c);
+%   \draw[-, thick] (b) -- (c);
+%   \draw[flow, draw opacity=0.3, fill opacity=0.3] (d) -- (c);
+%   \draw[-, thick] (d) -- (c);
+%   \draw[flow, draw opacity=0.3, fill opacity=0.3] (e) -- (c);
+%   \draw[-, thick] (e) -- (c);
+%   \draw[flow, draw opacity=0.3, fill opacity=0.3] (d) -- (e);
+%   \draw[-, thick] (d) -- (e);
+%   \draw[flow, draw opacity=0.3, fill opacity=0.3] (a) -- (e);
+%   \draw[-, thick] (a) -- (e);
+%   \draw[flow, draw opacity=0.3, fill opacity=0.3] (b) -- (d);
+%   \draw[-, thick] (b) -- (d);
+%   }
+%   \only<5->{
+%   \draw[flow] (a) -- (c);
+%   \draw[flow] (b) -- (c);
+%   }
+% \end{tikzpicture}
+
+% \visible<6>{\small \alert{CPDAG}}
+% }
+% \column{0.54\textwidth}
 % \small\textbf{Families of methods}
 % \smallskip
-\visible<2->{
-\textbf{Constraint-based}: run conditional-independence tests, keep graphs consistent with them:
-$$ \text{Skeleton} + \text{v-structures}$$
-}
+% \visible<2->{\textbf{Constraint-based}: run conditional-independence tests, keep graphs consistent with them:
+% $$ \text{Skeleton} + \text{v-structures}$$
+% }
 % {\footnotesize
 % $\bullet$ \\
 % $\bullet$ \textbf{Score-based}: search graphs, score how well each fits\\
 % $\bullet$ \textbf{Noise-based}: exploit asymmetries in the noise structure}
 
-\end{columns}
-
-\visible<6>{
-\smallskip
-{\color{softgray}Often only an \alert{equivalence class} is
-recoverable: several graphs fit the same data equally well.}
-}
-\end{frame}
-
-
-\begin{frame}{My Contributions}
-
-\begin{columns}[c]
-
-% ===================== LEFT COLUMN: federated hospitals =====================
-\column{0.46\textwidth}
-\centering
-\resizebox{\columnwidth}{!}{%
-\begin{tikzpicture}[
-    varnode/.style={circle, draw, thick, minimum size=0.7cm, font=\small, inner sep=2pt},
-    hospital_box/.style={draw, rounded corners=8pt, thick, inner sep=14pt, fill=blue!5},
-    server_box/.style={draw, rounded corners=8pt, thick, inner sep=14pt, fill=orange!5, dashed},
-    causal_arrow/.style={->, >=Stealth, thick},
-    federated_arrow/.style={<->, >=Stealth, thick, dashed, gray},
-    label_style/.style={font=\bfseries\small}
-    ]
-    % fixed bounding box so the figure never jumps between overlays
-    \useasboundingbox (-1.0,2.2) rectangle (7.8,-6.9);
-
-    % ----- HOSPITAL 1 (left) -----
-    \node[varnode, fill=blue!15] (h1_X1) at (0, 0)     {$X_1$};
-    \node[varnode, fill=blue!15] (h1_X2) at (1.6, 0)   {$X_2$};
-    \node[varnode, fill=blue!15] (h1_X3) at (0.8,-1.5) {$X_3$};
-    \draw[causal_arrow] (h1_X1) -- (h1_X2);
-    \draw[causal_arrow] (h1_X2) -- (h1_X3);
-    \draw[causal_arrow] (h1_X1) -- (h1_X3);
-    \begin{pgfonlayer}{background}
-      \node[hospital_box, fit=(h1_X1)(h1_X2)(h1_X3)] (hop1_box) {};
-    \end{pgfonlayer}
-    \node[above=0.1cm of hop1_box.north, anchor=south]
-      {\includegraphics[width=1.2cm, keepaspectratio]{img/hop_1.png}};
-
-    % ----- HOSPITAL 2 (right) -----
-    \node[varnode, fill=green!20] (h2_X1) at (5.2, 0)   {$X_1$};
-    \node[varnode, fill=green!20] (h2_X2) at (6.8, 0)   {$X_2$};
-    \node[varnode, fill=green!20] (h2_X3) at (6.0,-1.5) {$X_3$};
-    \draw[causal_arrow] (h2_X1) -- (h2_X2);
-    \draw[causal_arrow] (h2_X2) -- (h2_X3);
-    \draw[causal_arrow] (h2_X1) -- (h2_X3);
-    \begin{pgfonlayer}{background}
-      \node[hospital_box, fill=green!5, fit=(h2_X1)(h2_X2)(h2_X3)] (hop2_box) {};
-    \end{pgfonlayer}
-    \node[above=0.1cm of hop2_box.north, anchor=south]
-      {\includegraphics[width=1.2cm, keepaspectratio]{img/hop_2.png}};
-
-    % ----- CENTRAL SERVER (box + question mark only) -----
-    \node[server_box, minimum width=3.2cm, minimum height=1.6cm,
-          label={[label_style, orange!80!black]above:Central Server}]
-          (server_box) at (3.4,-5.0) {};
-    \node[font=\fontsize{48}{48}\selectfont\bfseries, red!70!black, opacity=0.75]
-          at (server_box.center) {?};
-
-    % ----- federated links + privacy locks -----
-    \draw[federated_arrow, line width=1pt, blue!60]
-      (hop1_box.south) -- ++(0,-0.3) -- (server_box.north west);
-    \draw[federated_arrow, line width=1pt, green!60!black]
-      (hop2_box.south) -- ++(0,-0.3) -- (server_box.north east);
-    \visible<2->{
-      \node at ($(hop1_box.south)!0.5!(server_box.north west)+(0,0.15)$)
-        {\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}};
-      \node at ($(hop2_box.south)!0.5!(server_box.north east)+(0,0.15)$)
-        {\includegraphics[width=0.30cm, keepaspectratio]{img/lock.png}};
-    }
-\end{tikzpicture}%
-}
-
-% ===================== RIGHT COLUMN: LLM -> causal graph =====================
-\column{0.54\textwidth}
-\centering
-
-% --- Step 1: the question ---
-\resizebox{\columnwidth}{!}{%
-\begin{tikzpicture}[font=\scriptsize]
-  \node[minimum height=0.5cm, minimum width=1.5cm, draw] (A) at (0,0) {LLM};
-  \node[minimum height=0.5cm, minimum width=2cm, draw] (gra) at (3,0) {Causal graph};
-  \draw[->, >=latex, dashed] (A) -- (gra);
-\end{tikzpicture}%
-}
-
-\vspace{1.2em}
-
-% --- Step 2: the inferred graph (revealed on slide 2) ---
-\visible<2->{%
-\resizebox{0.85\columnwidth}{!}{%
-\begin{tikzpicture}[font=\scriptsize]
-  \node[draw, rounded corners=2pt, minimum width=4.2cm, minimum height=2.2cm] (box) {};
-  \node[inner sep=1.2pt] (x1) at ($(box.center)+(-1.3cm,-0.5cm)$) {Exercise};
-  \node[inner sep=1.2pt] (x2) at ($(box.center)+(1.2cm,-0.5cm)$) {Heart attack};
-  \node[inner sep=1.2pt] (x3) at ($(box.center)+(0,0.6cm)$) {Obesity};
-  \draw[->, thick] (x1) -- (x3);
-  \draw[->, thick] (x3) -- (x2);
-\end{tikzpicture}%
-}}
-
-\vspace{1em}
-
-% --- Step 3: the ground-truth narrative (revealed on slide 3) ---
-\visible<3->{%
-{\tiny\itshape Bob's uncle had a heart attack. The doctor said the cause was
-lack of exercise, which led to obesity, which caused the heart attack ---
-with no direct effect of inactivity once obesity is accounted for.\par}}
-
-\end{columns}
-
-\end{frame}
 
 % % ====================================================================
 % % SLIDE 5 — why it matters

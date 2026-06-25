@@ -1,3 +1,0 @@
-\beamer@subsectionintoc {0}{1}{Maximally Consistent Graph}{74}{0}{0}
-\beamer@subsectionintoc {0}{2}{Maximally Consistent Causal Orders}{79}{0}{0}
-\beamer@subsectionintoc {0}{3}{Reasoning with Classes of Acyclic Tournaments}{95}{0}{0}

@@ -51,7 +51,7 @@
 % \visible<3>{
 % ---------------- Transfer learning visualization ----------------
 {\bf Transfer (MAML).} Meta-learn across regions, adapt to a
-new outbreak from little data.
+new outbreak from little data
 
 \vspace{2mm}
 
@@ -89,7 +89,7 @@ new outbreak from little data.
 \end{center}
 
 
-\smallskip
+\vspace{0.2cm}
 
 \textbf{Influcast Project}: Hub aggregating multi-team epidemiological forecasts for acute respiratory infections at national and regional levels
 
@@ -98,31 +98,35 @@ new outbreak from little data.
 \begin{frame}{Collaborative Forecasting of Influenza in Italy}
     \only<1>{
     \small
-    Forecast for Italy with a 4 weeks horizon: predicting the peak.
+    Forecast for Italy with a 4-week horizon: predicting the peak.
+        \vfill
+
     \includegraphics[width=\textwidth]{img/italy_up.png}
     }
     \only<2>{
     \small
-    Forecast for Italy with a 4 weeks horizon: predicting the descent.
+    Forecast for Italy with a 4-week horizon: predicting the descent.
+        \vfill
+
     \includegraphics[width=\textwidth]{img/italy_desc.png}
     }
     \only<3>{
     \small
-    Forecast for Marche region with a 4 weeks horizon: predicting the peak.
+    Forecast for Marche region with a 4-week horizon: predicting the peak.
+        \vfill
+
     \includegraphics[width=\textwidth]{img/marche_up.png}
     }
-    \only<4>{
-    \small
-    Forecast for Marche region with a 4 weeks horizon: predicting the descent.
-    \includegraphics[width=\textwidth]{img/marche_desc.png}
-    }
+    % \only<4>{
+    % \small
+    % Forecast for Marche region with a 4 weeks horizon: predicting the descent.
+    %     \vfill
+
+    % \includegraphics[width=\textwidth]{img/marche_desc.png}
+    % }
 
 
-\vspace{2mm}
-\vfill
-{\tiny\raggedright
-\noindent Fiandrino, S., Bizzotto, A., Guzzetta, G., Merler, S., \textbf{Baldo, F.}, Valdano, E., ... Gozzi, N. Collaborative forecasting of influenza-like illness in Italy: The Influcast experience. Epidemics 2025.
-\par}
+\source{Fiandrino, S., Bizzotto, A., Guzzetta, G., Merler, S., \textbf{Baldo, F.}, Valdano, E., ... Gozzi, N. Collaborative forecasting of influenza-like illness in Italy: The Influcast experience. Epidemics 2025.}
 
 \end{frame}
 
@@ -139,7 +143,7 @@ new outbreak from little data.
 
   % --- left column: forecasting ---
   \node[tbox] (t0) {Forecasting};
-  \node[tbox, below=of t0] (t1) {Constrained deep learning\\
+  \node[tbox, below=of t0] (t1) {Informed Deep Learning\\
         {\scriptsize\itshape renewal eq.\ / SIR $+$ neural net}};
   \node[tbox, below=of t1] (t2) {``How many infected\\next week?''\\[1pt]
         {\scriptsize\itshape observational --- answerable}};
@@ -157,15 +161,16 @@ new outbreak from little data.
 
   % --- the wall: thin bar centered between columns ---
   \coordinate (wallx) at ($(t0)!0.5!(c0)$);
-  \node[draw=softgray, fill=softgray!18, minimum width=4mm,
-        minimum height=44mm, inner sep=0pt] (wall) at (wallx |- t1) {};
-  \node[font=\scriptsize, text=softgray, below=1mm of wall] {the wall};
+  \draw[softgray, dashed, line width=0.6pt]
+        ([yshift=22mm]wallx |- t1) -- ([yshift=-22mm]wallx |- t1);
 
 \end{tikzpicture}
 
 
-\vspace{2mm}
-Decision making requires to estimate the effect of interventions\visible<2>{: \alert{which is foundamentally a causal question}.}
+\vfill
+
+\small
+Effective decision making often requires estimating the effect of interventions\visible<2>{,\\ \alert{which is foundamentally a causal question}}
 
 \end{frame}
 

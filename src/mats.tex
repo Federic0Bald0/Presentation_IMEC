@@ -1,222 +1,399 @@
-\begin{frame}{Retrieving causal knowledge using LLMs}
-% \begin{tikzpicture}[overlay, remember picture]
-% \node[anchor=north east, yshift=0cm] at (current page.north east) {
-% \includegraphics[width=0.09\textwidth]{images/People/FedericoBaldo}
-% };
-% \end{tikzpicture}
- 
-\vspace{-0.8cm}
- 
-%\begin{center}
-% \underline{LLMs and causal knowledge}
-%\end{center}
- 
-\begin{minipage}[t]{\linewidth}
-\begin{tikzpicture}[font=\scriptsize]
- 
- 
- 
-\node[minimum height=0.5cm,minimum width=1.5cm, draw] (A) at (0,0) {LLM} ;
- 
-\node[draw=none] (question) at (1,0.3) {?} ;
- 
-\visible<-1>{
-\node[minimum height=0.5cm,minimum width=2.cm, draw] (gra) at (3,0) {Causal graph} ;
-\draw[->,>=latex, dashed] (A) -- (gra);
-}
- 
-\visible<2->{
-% --- Graph (right) ---
-\node[draw, rounded corners=2pt, minimum width=3cm, minimum height=1.8cm] (box) at (2.9, 0) {};
- 
-\draw[->,>=latex, dashed] (A) -- (box);
- 
-% Nodes of the causal graph
-\node[rectangle, draw=none, inner sep=1.2pt] (x1) at ($(box.center)+(-0.9cm,-0.35cm)$) {Exercise};
-\node[rectangle, draw=none, inner sep=1.2pt] (x2) at ($(box.center)+(0.7cm,-0.35cm)$) {Heart attack};
-\node[rectangle, draw=none, inner sep=1.2pt] (x3) at ($(box.center)+(-0.1cm,0.35cm)$) {Obesity};
- 
-% Directed edges
-\draw[->, thick] (x1) -- (x3);
-\draw[->, thick] (x3) -- (x2);
-}
- 
- 
-\visible<4->{
-\tikzset{cross/.style={cross out, draw=red, minimum size=45pt, line width=2pt}}
-\node[cross] (C) at (1.4,0) {} ;
-}
- 
- 
- 
+% Required: \usepackage{tikz}
+%           \usetikzlibrary{arrows}
+
+\begin{frame}{Topological Order}
+A topological order of a DAG is a linear arrangement of its vertices such that for every directed edge from vertex $u$ to vertex $v$, $u$ appears before $v$ in the sequence.
+\smallskip 
+
+\visible<2->{The topological order of a causal DAG is its \textbf{causal order}}
+
 \visible<3->{
-% --- Right box: causal reality ---
-\node[draw, rounded corners, fill=gray!15, text width=5.8cm, align=center, font=\tiny, align=left]
-(causal) at (7.5,0) {
-- Bob: My uncle had a heart attack. \\
-- Alice: Oh no... do they know why?\\
-- Bob: Yes. The doctor said it was because he never exercised,
-which caused obesity, which then caused the heart attack,
-and importantly there is no direct causal effect of physical inactivity on the heart attack once obesity is controlled for.
-};
- 
- 
-\visible<4->{
-\tikzset{cross/.style={cross out, draw=red, minimum size=45pt, line width=2pt}}
-\node[cross] (C) at (7.5,0) {} ;
-}
-}
+\vspace{0.5cm}
+
+\begin{columns}[c]
+
+% ---------------- LEFT: description + v-structure ----------------
+\column{0.5\textwidth}
+\small
+
+\vspace{0.8cm}
+\centering
+\begin{tikzpicture}[
+    vnode/.style={circle, draw, thick, minimum size=0.85cm, font=\small,
+                  inner sep=1pt, draw=imecBlue, fill=imecBlue!10, text=imecBlue!140!black},
+    arr/.style={->, >=Stealth, thick}]
+  \node[vnode] (x1) at (0,0)     {$X$};
+  \node[vnode] (x2) at (2.6,0)   {$Y$};
+  \node[vnode] (x3) at (1.3,-1.9){$Z$};
+  \draw[arr] (x1) -- (x3);
+  \draw[arr] (x2) -- (x3);
+  \visible<4->{\draw[arr] (x1) -- (x2);}
 \end{tikzpicture}
-\end{minipage}
- 
- 
- 
-\begin{minipage}{\linewidth}
-\visible<5->{
-\begin{tikzpicture}[font=\scriptsize]
- 
-\visible<6->{
-\node[minimum height=0.5cm,minimum width=1.5cm, draw] (A) at (0,0) {LLM} ;
- 
-% \visible<-6>{
-\node[minimum height=0.5cm,minimum width=2.cm, draw] (gra) at (2.8,0) {Causal order} ;
-\draw[->,>=latex, dashed] (A) -- (gra);
-% }
+\vspace{0.5cm}
+
+% ---------------- RIGHT: all orders ----------------
+\column{0.5\textwidth}
+% \small There are mutiple causal orders compatible with a causal DAG:
+\only<3>{
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{l l}
+
+$X \succ Y \succ Z$ \\
+$Y \succ X \succ Z$ \\
+% $X_1 \prec X_3 \prec X_2$ & {\color{black!40}invalid}\\
+% $X_2 \prec X_3 \prec X_1$ & {\color{black!40}invalid}\\
+% $X_3 \prec X_1 \prec X_2$ & {\color{black!40}invalid}\\
+% $X_3 \prec X_2 \prec X_1$ & {\color{black!40}invalid}\\
+\end{tabular}
 }
- 
- 
- 
-\node[draw, rounded corners, fill=gray!15, text width=5.8cm, align=center, font=\tiny, align=left]
-(causal) at (7.5,0) {
-- Bob: My uncle had a heart attack. \\
-- Alice: Oh no... do they know why?\\
-- Bob: Yes, the doctor said it was because he never exercised.
-};
-\end{tikzpicture}
+
+\only<4->{
+    \renewcommand{\arraystretch}{1.35}
+\begin{tabular}{l l}
+$X \succ Y \succ Z$ \\
+\end{tabular}
 }
-\end{minipage}
- 
- 
-\vfill 
- 
-\visible<7->{But LLMs hallucinates!}
- 
- 
-\vspace{0.3em}
- 
-\visible<8->{Contribution: Retrieval of an  \textcolor{sorbonnered}{abstraction} of causal orders robust to LLM hallucinations}
- 
-%\visible<9->{
-%\vspace{0.3em}
-%\hrule
-%\vspace{0.3em}
-%
-%\begin{center}
-% \underline{LLMs and SNDS} (with France Cohortes)
-%\end{center}
-%
-%
-%Non-causal contribution: a domain-specific LLM for medico-administrative data (SNDS) -  \textcolor{sorbonnered}{ChatSNDS}
-%}
-%
-%\visible<10->{
-%But a key enabler for future causal studies on SNDS
-%}
+\vspace{0.5cm}
+
+\visible<4>{\alert{Acyclic Tournament}: One edge is present between each pair of variables $\implies$ no ambiguity in the order}
+% \vspace{0.5em}
+% {\footnotesize Only \alert{2 of 6} permutations place $X_3$ last.}
+
+\end{columns}
+}
 \end{frame}
 
-\begin{frame}{Inconsistent Knowledge Bases}
-In the scope of this work we regard LLMs as Knowledge Bases (KBs) that can be inconsistent, i.e. they can contain contradictory information.
-\begin{itemize}
-    \item \textbf{Knowledge Base (KB):} a structured and factual collection of information about a domain provided by an experts.
-\end{itemize}
-\vspace{0.5cm}
-\visible<2>{
-    Consistency equates to \textbf{self-consistency} in this context:
-    \begin{itemize}
-        \item  The consistency of the LLM when queried multiple times with semantically equivalent prompts.
-    \end{itemize}
+
+\begin{frame}{Retrieving causal knowledge using LLMs}
+
+\begin{center}
+  \small\textit{%
+    LLMs encode world knowledge: can we extract causal knowledge from them?}
+\end{center}
+
+\vspace{-0.2cm}
+
+\begin{columns}[T]
+
+  %-------------------------------------------------
+  % Left: Approach 1 — Full causal graph
+  %-------------------------------------------------
+  \begin{column}{0.47\textwidth}
+    \visible<2->{
+      \begin{center}
+        \small\textbf{Approach 1: Full causal graph}
+      \end{center}
+
+      \vspace{0.2em}
+
+      \begin{center}
+        \begin{tikzpicture}[font=\scriptsize, >=latex]
+          \node[draw,  rounded corners=2pt,
+                minimum height=0.5cm, minimum width=1cm] (llm) at (0,0) {LLM};
+          \node[draw,  rounded corners=2pt,
+                minimum height=0.5cm, minimum width=1cm] (dag) at (3.2,0) {DAG};
+          \draw[->, dashed] (llm) -- (dag)
+            node[midway, above, align=center, font=\tiny]
+                {};
+        \end{tikzpicture}
+      \end{center}
+
+      \vspace{0.4em}
+
+      \begin{center}
+        \begin{tikzpicture}[font=\tiny, >=latex]
+          \node (e) at (0,0)     {Exercise};
+          \node (o) at (1.5,0.8) {Obesity};
+          \node (h) at (3,0)     {Heart att.};
+          \draw[->, thick] (e) -- (o);
+          \draw[->, thick] (o) -- (h);
+          \draw[->, dashed, red!70] (e) to[bend right=20]
+            node[below, font=\tiny] {direct?} (h);
+        \end{tikzpicture}
+      \end{center}
+    }
+
+    \visible<3->{
+        \vspace{-0.4cm}
+        
+      \begin{center}
+        \small\textcolor{red!80!black}{%
+          $\times$~Struggle to identify direct and indirect effects}
+      \end{center}
+    }
+  \end{column}
+
+  %-------------------------------------------------
+  % Right: Approach 2 — Causal ordering
+  %-------------------------------------------------
+  \begin{column}{0.47\textwidth}
+    \visible<4->{
+      \begin{center}
+        \small\textbf{Approach 2: Causal ordering}
+      \end{center}
+
+      \vspace{0.5em}
+
+      \begin{center}
+        \begin{tikzpicture}[font=\scriptsize, >=latex]
+          \node[draw,   rounded corners=2pt,
+                minimum height=0.5cm, minimum width=1cm] (llm) at (0,0) {LLM};
+          \node[draw,   rounded corners=2pt,
+                minimum height=0.5cm, minimum width=1.3cm] (ord) at (3.2,0) {Order};
+          \draw[->, dashed] (llm) -- (ord)
+            node[midway, above, align=center, font=\tiny]
+                {};
+        \end{tikzpicture}
+      \end{center}
+
+      \vspace{0.4cm}
+
+      \begin{center}
+        $\mathrm{Exercise} \succ \mathrm{Obesity} \succ \mathrm{Heart\;att.}$
+      \end{center}
+    }
+
+    \visible<5->{
+      \vspace{0.4cm}
+
+      \begin{center}
+        \small\textcolor{green!60!black}{%
+          $\checkmark$~Simpler, more direct, more tractable}
+      \end{center}
+    }
+  \end{column}
+
+\end{columns}
+\vspace{0.3cm}
+
+\visible<6>{
+\centering
+\small
+\textbf{Design} guided by \textbf{measuring uncertainty} over the response from the LLM
 }
+
+% \vfill
+
+% \visible<6->{
+%   \rule{\linewidth}{0.3pt}
+%   \vspace{0.2em}
+%   \par\noindent\small
+%   \textbf{Intuition:} Causal ordering is a more natural and tractable task for LLMs.
+% }
+
+% \visible<7->{
+%   \par\noindent\small
+%   \textbf{Challenge:} LLMs can hallucinate --- this requires careful treatment.
+% }
+
+\end{frame}
+
+% \begin{frame}{Retrieving causal knowledge using LLMs}
+% % \begin{tikzpicture}[overlay, remember picture]
+% % \node[anchor=north east, yshift=0cm] at (current page.north east) {
+% % \includegraphics[width=0.09\textwidth]{images/People/FedericoBaldo}
+% % };
+% % \end{tikzpicture}
+  
+% %\begin{center}
+% % \underline{LLMs and causal knowledge}
+% %\end{center}
+ 
+% \begin{minipage}[t]{\linewidth}
+% \begin{tikzpicture}[font=\scriptsize]
+ 
+ 
+ 
+% \node[minimum height=0.5cm,minimum width=1.5cm, draw] (A) at (0,0) {LLM} ;
+ 
+% \node[draw=none] (question) at (1,0.3) {?} ;
+ 
+% \visible<-1>{
+% \node[minimum height=0.5cm,minimum width=2.cm, draw] (gra) at (3,0) {Causal graph} ;
+% \draw[->,>=latex, dashed] (A) -- (gra);
+% }
+ 
+% \visible<2->{
+% % --- Graph (right) ---
+% \node[draw,  circle=2pt, minimum width=3cm, minimum height=1.8cm] (box) at (2.9, 0) {};
+ 
+% \draw[->,>=latex, dashed] (A) -- (box);
+ 
+% % Nodes of the causal graph
+% \node[rectangle, draw=none, inner sep=1.2pt] (x1) at ($(box.center)+(-0.9cm,-0.35cm)$) {Exercise};
+% \node[rectangle, draw=none, inner sep=1.2pt] (x2) at ($(box.center)+(0.7cm,-0.35cm)$) {Heart attack};
+% \node[rectangle, draw=none, inner sep=1.2pt] (x3) at ($(box.center)+(-0.1cm,0.35cm)$) {Obesity};
+ 
+% % Directed edges
+% \draw[->, thick] (x1) -- (x3);
+% \draw[->, thick] (x3) -- (x2);
+% }
+ 
+ 
+% \visible<4->{
+% \tikzset{cross/.style={cross out, draw=red, minimum size=45pt, line width=2pt}}
+% \node[cross] (C) at (1.4,0) {} ;
+% }
+ 
+ 
+ 
+% \visible<3->{
+% % --- Right box: causal reality ---
+% \node[draw,  circle, fill=gray!15, text width=5.8cm, align=center, font=\tiny, align=left]
+% (causal) at (7.5,0) {
+% - Bob: My uncle had a heart attack. \\
+% - Alice: Oh no... do they know why?\\
+% - Bob: Yes. The doctor said it was because he never exercised,
+% which caused obesity, which then caused the heart attack,
+% and importantly there is no direct causal effect of physical inactivity on the heart attack once obesity is controlled for.
+% };
+ 
+ 
+% \visible<4->{
+% \tikzset{cross/.style={cross out, draw=red, minimum size=45pt, line width=2pt}}
+% \node[cross] (C) at (7.5,0) {} ;
+% }
+% }
+% \end{tikzpicture}
+% \end{minipage}
+ 
+% \vspace{1cm}
+ 
+% \begin{minipage}{\linewidth}
+% \visible<5->{
+% \begin{tikzpicture}[font=\scriptsize]
+ 
+% \visible<6->{
+% \node[minimum height=0.5cm,minimum width=1.5cm, draw] (A) at (0,0) {LLM} ;
+ 
+% % \visible<-6>{
+% \node[minimum height=0.5cm,minimum width=2.cm, draw] (gra) at (2.8,0) {Causal order} ;
+% \draw[->,>=latex, dashed] (A) -- (gra);
+% % }
+% }
+ 
+ 
+ 
+% \node[draw,  circle, fill=gray!15, text width=5.8cm, align=center, font=\tiny, align=left]
+% (causal) at (7.5,0) {
+% - Bob: My uncle had a heart attack. \\
+% - Alice: Oh no... do they know why?\\
+% - Bob: Yes, the doctor said it was because he never exercised.
+% };
+% \end{tikzpicture}
+% }
+% \end{minipage}
+ 
+ 
+% \vfill 
+ 
+% \visible<7->{\textbf{Intuition}: Finding causal orders is a much more direct task for LLMs.}
+% \visible<8->{\textbf{Problem}: LLMs can hallucinate.}
+  
+
+% \end{frame}
+
+
+% Baldo, F., Ferreira, S., & Assaad, C. K. Retrieving Classes of Causal Orders with Inconsistent Knowledge Bases. CLeaR 2026.
+
+% \begin{frame}{Inconsistent Knowledge Bases}
+% In the scope of this work we regard LLMs as Knowledge Bases (KBs) that can be inconsistent, i.e. they can contain contradictory information.
+% \begin{itemize}
+%     \item \textbf{Knowledge Base (KB):} a structured and factual collection of information about a domain provided by an experts.
+% \end{itemize}
+% \vspace{0.5cm}
+% \visible<2>{
+%     Consistency equates to \textbf{self-consistency} in this context:
+%     \begin{itemize}
+%         \item  The consistency of the LLM when queried multiple times with semantically equivalent prompts.
+%     \end{itemize}
+% }
 
 % \visible<2>{
 %      \textbf{Self-Consistency:} consistency of the LLM when queried multiple times with semantically equivalent prompts.
 % }
 
-\end{frame}
+% \end{frame}
 
-\begin{frame}[fragile]{Inconsistent Knowledge Bases - Self-Consistency} 
-    
-    Computing self-consistency of a LLM:
+\begin{frame}[fragile]{A Proxy for Uncertainty} 
+
+Assume a set of variables $\mathbb{V}$, where each variable is associated with a metadata set $\mu$ describing its ontological meaning
+
+\visible<2->{
+We want to measure \textbf{Self-Consistency}:
     \begin{itemize}
-        \item We request the LLM to provide $n$ rephrasings of a question that refers to a causal relationship between two variables.
+        \item We request the LLM to provide $n$ rephrasings of a question that refers to a causal relationship between two variables (\textit{"Does $\mu_i$ cause $\mu_j$?})
                
-        \visible<2->{
-            \item We ask the LLM to provide a \texttt{Yes} or \texttt{No} answer to each rephrased question.
-        }
-        \visible<3->{
-        \item The ratio of positive answers is used to estimate the \textbf{consistency score} for a specific link.
+        \visible<4->{
+        \item The ratio of positive answers is used to estimate the \textbf{consistency score} for a specific link
        
-        $$C_{X_i \rightarrow X_j} = \frac{1}{n} \sum_k r_k $$
-        where $r_k$ is the $k$-th, which is $1$ if the answer is \texttt{Yes}, $0$ if the answer is \texttt{No}, $0.5$ otherwise.
+        % $$C_{V_i \rightarrow V_j} = \frac{1}{n} \sum_k r_k $$
+        % where $r_k$ is the $k$-th, which is $1$ if the answer is \texttt{Yes}, $0$ if the answer is \texttt{No}, $0.5$ otherwise.
         }
         
     \end{itemize}
-    \visible<4->{
+    \visible<6->{
         \vfill
-        N.B. $C_{X_i\rightarrow X_j}$ and $C_{X_j\rightarrow X_i}$ are computed independently of each other.
+        N.B. \alert{Symmetric consistencies are computed independently of each other}
     }
+}
+
+\source{
+\textbf{Baldo}, F., Ferreira, S., Assaad, C. K. Retrieving Classes of Causal Orders with Inconsistent Knowledge Bases. CLeaR 2026
+}
 
 \end{frame}
 
-\begin{frame}[fragile]{Inconsistent Knowledge Bases - Self-Consistency} 
+% \begin{frame}[fragile]{Maximally Consistent Graph} 
     
-    \begin{figure}
-    \centering
-    \begin{tikzpicture}
-        %%%% MATRIX
-        \matrix[matrix of nodes, nodes in empty cells, nodes={minimum size=0.5cm, font=\scriptsize, anchor=center}, column sep=0mm, row sep=0] (m) at (0, 0) {
-            & $Y$ & $W$ & $V$ & $X$ & $Z$    \\
-            $Y$   & -   & 0.6  & 0.2 & 0.4 & 0.9 \\
-            $W$   & 0.3 & -    & 0.7 & 0.4 & 0.4 \\
-            $V$   & 0.7 & 0.5  & -   & 0.9 & 0.6 \\
-            $X$ & 0.4 & 0.9  & 0.5 & -   & 0.8 \\
-            $Z$ & 0.9 & 0.4  & 0.6 & 0.7 & -   \\
-        };
-    \end{tikzpicture}
-    \caption{Consistency Matrix}
-    \end{figure}
+%     \begin{figure}
+%     \centering
+%     \begin{tikzpicture}
+%         %%%% MATRIX
+%         \matrix[matrix of nodes, nodes in empty cells, nodes={minimum size=0.5cm, font=\scriptsize, anchor=center}, column sep=0mm, row sep=0] (m) at (0, 0) {
+%             & $Y$ & $W$ & $V$ & $X$ & $Z$    \\
+%             $Y$   & -   & 0.6  & 0.2 & 0.4 & 0.9 \\
+%             $W$   & 0.3 & -    & 0.7 & 0.4 & 0.4 \\
+%             $V$   & 0.7 & 0.5  & -   & 0.9 & 0.6 \\
+%             $X$ & 0.4 & 0.9  & 0.5 & -   & 0.8 \\
+%             $Z$ & 0.9 & 0.4  & 0.6 & 0.7 & -   \\
+%         };
+%     \end{tikzpicture}
+%     \caption{Consistency Matrix}
+%     \end{figure}
             
-    \vfill
-    N.B. $C_{X_i\rightarrow X_j}$ and $C_{X_j\rightarrow X_i}$ are computed independently of each other.
+%     \vfill
+%     N.B. $C_{X_i\rightarrow X_j}$ and $C_{X_j\rightarrow X_i}$ are computed independently of each other.
     
-\end{frame}
+% \end{frame}
 
 
-\begin{frame}{Inconsistent Knowledge Bases} 
-    \begin{block}{Consistent Knowledge Base}
-        A knowledge base is said to be \textit{consistent} if, for every pair of variables $X_i$ and $X_j$, such that $X_i \succ X_j$ the consistency score $C_{X_i\rightarrow X_j} \geq C_{X_j\rightarrow X_i}$.
-    \end{block}
-    \begin{block}{Strictly Consistent Knowledge Base}
-        A knowledge base is said to be \textit{consistent} if, for every pair of variables $X_i$ and $X_j$, such that $X_i \succ X_j$ the consistency score $C_{X_i\rightarrow X_j} > C_{X_j\rightarrow X_i}$.
-    \end{block}
+% \begin{frame}{Inconsistent Knowledge Bases} 
+%     \begin{block}{Consistent Knowledge Base}
+%         A knowledge base is said to be \textit{consistent} if, for every pair of variables $X_i$ and $X_j$, such that $X_i \succ X_j$ the consistency score $C_{X_i\rightarrow X_j} \geq C_{X_j\rightarrow X_i}$.
+%     \end{block}
+%     \begin{block}{Strictly Consistent Knowledge Base}
+%         A knowledge base is said to be \textit{consistent} if, for every pair of variables $X_i$ and $X_j$, such that $X_i \succ X_j$ the consistency score $C_{X_i\rightarrow X_j} > C_{X_j\rightarrow X_i}$.
+%     \end{block}
 
-\end{frame}
+% \end{frame}
 
 
-\subsection{Maximally Consistent Graph}
+% \subsection{Maximally Consistent Graph}
 
-\begin{frame}{Maximally Consistent Graph}
-    Based on the consistency matrix, we can build a \textbf{partially directed graph} $\mathcal{S} = (\mathbb{V}, \mathbb{E})$ where:
-    \begin{itemize}
-        \item if $C_{X_i\rightarrow X_j} > C_{X_j\rightarrow X_i}$, we can include $X_i \rightarrow X_j$ to $\mathcal{S}$ 
-        \item if $C_{X_i\rightarrow X_j}=C_{X_j\rightarrow X_i}$ an undirected edge will be formed between $X_i$ and $X_j$
-        \visible<2>{\item $\mathcal{S}$ is a Semi-Complete Partially Directed Graph.}
-    \end{itemize}
-    \visible<2>{
-        \begin{block}{Semi-Complete Partially Directed Graph}
-            A Semi-Complete Partially Directed Graph (PDG) is a dense graph where there is at least one arc, either directed or undirected, between each pair of its vertices.
-        \end{block}
-    }
-\end{frame}
+% \begin{frame}{Maximally Consistent Graph}
+%     Based on the consistency matrix, we can build a \textbf{partially directed graph} $\mathcal{S} = (\mathbb{V}, \mathbb{E})$ where:
+%     \begin{itemize}
+%         \item if $C_{X_i\rightarrow X_j} > C_{X_j\rightarrow X_i}$, we can include $X_i \rightarrow X_j$ to $\mathcal{S}$ 
+%         \item if $C_{X_i\rightarrow X_j}=C_{X_j\rightarrow X_i}$ an undirected edge will be formed between $X_i$ and $X_j$
+%         \visible<2>{\item $\mathcal{S}$ is a Semi-Complete Partially Directed Graph.}
+%     \end{itemize}
+%     \visible<2>{
+%         \begin{block}{Semi-Complete Partially Directed Graph}
+%             A Semi-Complete Partially Directed Graph (PDG) is a dense graph where there is at least one arc, either directed or undirected, between each pair of its vertices.
+%         \end{block}
+%     }
+% \end{frame}
 
 \begin{frame}[fragile]{Maximally Consistent Graph}
     \begin{minipage}{0.45\textwidth}
@@ -255,7 +432,7 @@ In the scope of this work we regard LLMs as Knowledge Bases (KBs) that can be in
             };
             \end{onlyenv}
         \end{tikzpicture}
-        \caption{Consistency Matrix}
+        % \caption{Consistency Matrix}
         \end{figure}
         
     \end{minipage}
@@ -264,11 +441,11 @@ In the scope of this work we regard LLMs as Knowledge Bases (KBs) that can be in
         \begin{figure}
             \centering
             \begin{tikzpicture}
-                \node[draw, rounded corners] (Y) at (-1, 0) {$Y$};
-                \node[draw, rounded corners] (X) at (-2, -4) {$X$};
-                \node[draw, rounded corners] (Z) at (0, -4) {$Z$};
-                \node[draw, rounded corners] (W) at (0, -2) {$W$};
-                \node[draw, rounded corners] (V) at (-2, -2) {$V$};
+                \node[draw,  circle] (Y) at (-1, 0) {$Y$};
+                \node[draw,  circle] (X) at (-2, -4) {$X$};
+                \node[draw,  circle] (Z) at (0, -4) {$Z$};
+                \node[draw,  circle] (W) at (0, -2) {$W$};
+                \node[draw,  circle] (V) at (-2, -2) {$V$};
                 
                 \visible<2>{
                     \draw[->, thick,-{Stealth[length=2mm, width=2mm]},red] (V) -- (W);
@@ -298,91 +475,52 @@ In the scope of this work we regard LLMs as Knowledge Bases (KBs) that can be in
             \end{tikzpicture}
         \end{figure}
     \end{minipage}
+
+\source{
+\textbf{Baldo}, F., Ferreira, S., Assaad, C. K. Retrieving Classes of Causal Orders with Inconsistent Knowledge Bases. CLeaR 2026
+}
+
+
 \end{frame}
 
-\subsection{Maximally Consistent Causal Orders}
+% \begin{frame}{Reasoning with Maximally Consistent Graphs}
+%     If the Maximally Consistent Graphs does not contain cyclic compoents
+%     \begin{itemize}
+%         \item Identifiability reduces to check i
+%     \end{itemize}
 
-\begin{frame}{Maximally Consistent Causal Orders}
-    From the Semi-Complete PDG $\mathcal{S}$ we can derive all maximally consistent causal orders: 
-    % \begin{itemize}
-    %     \item To find all maximally consistent causal orders we need to convert $\mathcal{S}$ into a DAG.
-    % \end{itemize}
-    \visible<2->{
-        \begin{block}{Acyclic Tournament}
-            An acyclic tournament is a DAG with exactly one directed edge between each two vertices.
-        \end{block}
-    }
-    \visible<3->{
-        \vfill
-        {\bf An acyclic tournament provides a graphical representation that fully encodes a unique causal order}.
-    }
+%     % \vspace{0.2cm}
+%     % \visible<2->{
+%     %     \begin{enumerate}
+%     %         \item All directed edges in an SCC are substituted with undirected edges.
+%     %         \item Meek rules are applied to orient the remaining edges \textemdash since the graph is dense only Rule 2 can be enforced.
+%     %     \end{enumerate}    
+%     % }    
+%     \vfill
+% {\tiny\raggedright
+% \noindent \textbf{Baldo}, F., Ferreira, S., Assaad, C. K. Retrieving Classes of Causal Orders with Inconsistent Knowledge Bases. CLeaR 2026.
+% }
+% \vspace{-1cm}
 
-    \visible<4->{
-        \vspace{0.3cm}
-        We can find all maximally consistent acyclic tournaments, $\mathcal{T}$, that are \textbf{compatible} with the Semi-Complete PDG $\mathcal{S}$:
-        \begin{enumerate}
-            \item Find \textbf{all acyclic transformation of maximal consistence} of each the strongly connected component (SCC) in $\mathcal{S}$.
-            \item Finding all acyclic orientation of the undirected edges.
-        \end{enumerate}
-    }
-\end{frame}
+% \end{frame}
 
-\begin{frame}[fragile]{Maximally Weighted Acyclic Tournaments Search (MATS)}
-
-    The MATS algorithm is designed to find all maximally consistent acyclic tournaments compatible with the Semi-Complete PDG.
-    $$ MATS(\mathcal{S}) = \{ \mathcal{T}_1, \mathcal{T}_2, \ldots, \mathcal{T}_k \} $$
-    % \vspace{0.5cm}
-
-    \begin{block}{Theorem}
-        The MATS algorithm is sound, complete and terminates.
-    \end{block}
-\end{frame}
-
-\begin{frame}{Maximally Consistent Causal Orders}
-    \begin{block}{Proposition}
-        If the consistency matrix is provided by a consistent knowledge base, 
-        the MATS algorithm is guaranteed to return a class of acyclic tournaments
-        containing the true causal order.
-    \end{block}
-    \begin{block}{Proposition}
-        If the consistency matrix is provided by a strictly consistent knowledge base, 
-        the MATS algorithm is guaranteed to return the true causal order.
-    \end{block}
-\end{frame}
-
-\begin{frame}{Maximally Oriented Partially Directed Acyclic Graphs}
-    We can derive a Maximally Oriented Partially Directed Acyclic Graph (MPDAG) from the Semi-Complete PDG.
-
-    \begin{block}{Maximally Oriented Partially Directed Graphs (MPDAG)}
-        A Partially Directed Acyclic Graph (PDAG) is maximally oriented if none of the Meek rules can be applied to orient its edges.
-    \end{block}
-
-    \vspace{0.2cm}
-    \visible<2->{
-        \begin{enumerate}
-            \item All directed edges in an SCC are substituted with undirected edges.
-            \item Meek rules are applied to orient the remaining edges \textemdash since the graph is dense only Rule 2 can be enforced.
-        \end{enumerate}    
-    }    
-\end{frame}
-
-\begin{frame}{Maximally Oriented Partially Directed Acyclic Graphs}
-    \only<1,2>{
-        1. All directed edges in an SCC are substituted with undirected edges.
-    }
-    \only<3>{
-        2. Meek rules are applied to orient the remaining edges \textemdash since the graph is dense only Rule 2 can be enforced.
-    }
+\begin{frame}{Acyclic Maximally Consistent Graph}
+    \begin{enumerate}
+        \small
+        \item All directed edges in a cyclic component are substituted with undirected edges
+        \visible<3>{ \item We infer orientation enforcing the acyclicity constraint
+        }
+    \end{enumerate}
 
     \vspace{0.2cm}
     \begin{figure}
         \centering
         \begin{tikzpicture}
-            \node[draw, rounded corners] (Y) at (-1, 0) {$Y$};
-            \node[draw, rounded corners] (X) at (-2, -4) {$X$};
-            \node[draw, rounded corners] (Z) at (0, -4) {$Z$};
-            \node[draw, rounded corners] (W) at (0, -2) {$W$};
-            \node[draw, rounded corners] (V) at (-2, -2) {$V$};
+            \node[draw,  circle] (Y) at (-1, 0) {$Y$};
+            \node[draw,  circle] (X) at (-2, -4) {$X$};
+            \node[draw,  circle] (Z) at (0, -4) {$Z$};
+            \node[draw,  circle] (W) at (0, -2) {$W$};
+            \node[draw,  circle] (V) at (-2, -2) {$V$};
             \visible<1>{
                 \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (W);
                 \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Y) -- (V);
@@ -418,98 +556,46 @@ In the scope of this work we regard LLMs as Knowledge Bases (KBs) that can be in
             
         \end{tikzpicture}
     \end{figure}
+
+\source{
+\textbf{Baldo}, F., Ferreira, S., Assaad, C. K. Retrieving Classes of Causal Orders with Inconsistent Knowledge Bases. CLeaR 2026
+}
+
+
 \end{frame}
 
-\begin{frame}{Reasoning with Maximally Oriented Partially Directed Acyclic Graphs}
-    \only<1>{
-        We can estimate total effects using MPDAGs\footnote{Perkovic, E. (2020). Identifying causal effects in maximally oriented partially directed acyclic graphs. Proceedings of the 36th Conference on Uncertainty in Artificial Intelligence (UAI)}
-        \begin{block}{Proposition}
-            Let $\mathbb{X}$ and $\mathbb{Y}$ be two disjoint sets of variables in an MPDAG. 
-            The causal effect of $\mathbb{X}$ on $\mathbb{Y}$ is not identifyable if the is a proper causal path from $\mathbb{X}$ to $\mathbb{Y}$ that starts with an undirected edge.
-        \end{block}
-    }
-    \only<2->{
-        A simpler condition for univariate treatments and dense MPDAGs:
-        \begin{block}{Proposition}
-            Given a dense MPDAG and the treatment variable $X$ and an outcome variable $Y$, the total effect of $X$ on $Y$ is identifiable using the adjustment formula, iff there are no undirected edge related to $X$.
-        \end{block}
-    }
-    %     \emph{Intuition:} %Since the graph is dense, identifiability to triplets of nodes. If any of the following triples it present between $X$, $Y$ and $Z$, then the total effect is not identifiable:
-    %     \begin{figure}
-    %     \centering
-    %     \begin{tikzpicture}
-    %         \node[draw, rounded corners] (X) at (-2, 0)
-    %         {$X$};
-    %         \node[draw, rounded corners] (Y) at (0, 0)
-    %         {$Y$};
-    %         \node[draw, rounded corners] (Z) at (-1, -2)
-    %         {$Z$};
+\begin{frame}{Reasoning with Acyclic Maximally Consistent Graphs}
+    Causal effect estimation in Acyclic Maximally Consistent Graphs is identifiable if there is no undirected edge related to the treatment.
+    \vfill
 
-    %         \draw[-, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (Y);
-    %         \draw[-, thick] (Y) -- (Z);
-    %         \draw[-, thick] (X) -- (Z);
-
-    %         \node[draw, rounded corners] (X1) at (2, 0)
-    %         {$X$};
-    %         \node[draw, rounded corners] (Y1) at (4, 0)
-    %         {$Y$};
-    %         \node[draw, rounded corners] (Z1) at (3, -2)
-    %         {$Z$};
-
-    %         \draw[-, thick,-{Stealth[length=2mm, width=2mm]}] (X1) -- (Y1);
-    %         \draw[-, thick,-{Stealth[length=2mm, width=2mm]}] (Z1) -- (Y1);
-    %         \draw[-, thick] (X1) -- (Z1);
-
-    %         % \node[draw, rounded corners] (X2) at (6, 0)
-    %         % {$X$};
-    %         % \node[draw, rounded corners] (Y2) at (8, 0)
-    %         % {$Y$};
-    %         % \node[draw, rounded corners] (Z2) at (7, -2)
-    %         % {$Z$};
-
-    %         % \draw[-, thick] (X2) -- (Y2);
-    %         % \draw[*-*, thick] (Y2) -- (Z2);
-    %         % \draw[*-*, thick] (X2) -- (Z2);
-
-
-    %     \end{tikzpicture}
-    %     \end{figure} 
-    % }
-    % \vfill
-    % \visible<2>{
-    %     Additionally, it we restrict to cases in which we have just one intervetion and the MPDAG is dense, we can pro
-    % }
-\end{frame}
-
-\begin{frame}{Reasoning with Maximally Oriented Partially Directed Acyclic Graphs}
     \begin{minipage}{0.45\textwidth}
         \begin{figure}
             \centering
             \begin{tikzpicture}
                 \visible<1>{
-                    \node[draw, rounded corners] (Y) at (-1, 0) {$Y$};
-                    \node[draw, rounded corners] (X) at (-2, -4) {$X$};
-                    \node[draw, rounded corners] (Z) at (0, -4) {$Z$};
-                    \node[draw, rounded corners] (W) at (0, -2) {$W$};
+                    \node[draw,  circle] (Y) at (-1, 0) {$Y$};
+                    \node[draw,  circle] (X) at (-2, -4) {$X$};
+                    \node[draw,  circle] (Z) at (0, -4) {$Z$};
+                    \node[draw,  circle] (W) at (0, -2) {$W$};
 
                 }
                 \visible<2>{
-                    \node[draw, rounded corners, fill=cyan] (Y) at (-1, 0) {$Y$};
-                    \node[draw, rounded corners, fill=pink] (X) at (-2, -4) {$X$};
-                    \node[draw, rounded corners] (Z) at (0, -4) {$Z$};
-                    \node[draw, rounded corners] (W) at (0, -2) {$W$};
+                    \node[draw,  circle, fill=cyan] (Y) at (-1, 0) {$Y$};
+                    \node[draw,  circle, fill=pink] (X) at (-2, -4) {$X$};
+                    \node[draw,  circle] (Z) at (0, -4) {$Z$};
+                    \node[draw,  circle] (W) at (0, -2) {$W$};
 
                 }
 
                 \visible<3>{
-                    \node[draw, rounded corners, fill=cyan] (Y) at (-1, 0) {$Y$};
-                    \node[draw, rounded corners, fill=pink] (W) at (0, -2) {$W$};
-                    \node[draw, rounded corners] (X) at (-2, -4) {$X$};
-                    \node[draw, rounded corners] (Z) at (0, -4) {$Z$};
+                    \node[draw,  circle, fill=cyan] (Y) at (-1, 0) {$Y$};
+                    \node[draw,  circle, fill=pink] (W) at (0, -2) {$W$};
+                    \node[draw,  circle] (X) at (-2, -4) {$X$};
+                    \node[draw,  circle] (Z) at (0, -4) {$Z$};
                 }
                 
 
-                \node[draw, rounded corners] (V) at (-2, -2) {$V$};
+                \node[draw,  circle] (V) at (-2, -2) {$V$};
                
                 \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (Y);
                 \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (V);
@@ -539,57 +625,269 @@ In the scope of this work we regard LLMs as Knowledge Bases (KBs) that can be in
     \begin{minipage}{0.45\textwidth}
         \begin{itemize}
         \visible<2->{
-            \item $ P(Y | do(X = x)) $ is identifiable.
+            \item The effect of $X$ on $Y$ is identifiable
         }
 
         \visible<3->{
-            \item $ P(Y | do(W = w)) $ is not identifiable.
+            \item The effect of $W$ on $Y$ is not identifiable
         }
         \end{itemize}
     \end{minipage}
+
+\source{
+\textbf{Baldo}, F., Ferreira, S., Assaad, C. K. Retrieving Classes of Causal Orders with Inconsistent Knowledge Bases. CLeaR 2026
+}
+
+
 \end{frame}
 
+\begin{frame}[fragile]{What if the effect is not identifiable?}
 
-% \subsection{Overview of the Methodology}
+    \begin{figure}
+    \centering
+    \begin{tikzpicture}
+        \usetikzlibrary{shapes,arrows,fit,calc}
+        \tikzstyle{box} = [draw, rectangle,  rounded corners, thick, node distance=7em, text width=6em, text centered, minimum height=3.5em]
+        \tikzstyle{container} = [draw, rectangle, dashed, inner sep=2em]
+        \tikzstyle{line} = [draw, thick, -latex']
+        
+        \node[draw, rounded corners, align=center] (CM) at (0,0) {\footnotesize Consistency \\ \footnotesize Matrix};
+        \node[draw, rounded corners, align=center] (SCPDG) at (0, -1.5) {\footnotesize Maximally Consistent\\ \footnotesize Graph};
+        \node[draw, rounded corners, align=center] (CO) at (2, -3) {\footnotesize Maximally Consistent \\ \footnotesize Causal Orders};
+        \node[draw, rounded corners] (MPDAG) at (-2, -3) {\footnotesize MPDAG};
+        \node (id) at (-2, -4.5) {\footnotesize identifiable?};
+        \node (est0) at (-2, -6) {\footnotesize Estimate};
+        \node (est1) at (2, -6) {\footnotesize Estimate};
 
-\subsection{Reasoning with Classes of Acyclic Tournaments}
+        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}]  (CM) -- (SCPDG);
+        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}]  (SCPDG) -- (CO);
+        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (SCPDG) -- (MPDAG);
+        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (MPDAG) -- (id);
+        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (id) -- (est0) node[midway,left] { \footnotesize \textcolor{red}{Yes}};
+        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (CO) -- (est1);
+        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (id) -- (CO) node[midway,right] { \footnotesize \textcolor{red}{No}};
+    \end{tikzpicture}
+    \end{figure}
 
-\begin{frame}{Reasoning with Classes of Acyclic Tournaments}
-Can we estimate total effect with a causal order? 
-% \vfill
-\visible<2,3,4>{
-    \begin{itemize}
-        \item We can apply the backdoor criterion to estimate the total effect of a variable $X$, treatment, on a variable $Y$, outcome.   
-        \visible<4->{\item Any set of parents of $X$ is a valid backdoor adjustment set for estimating the total effect of $X$ on $Y$.}
-    \end{itemize}
+\source{
+\textbf{Baldo}, F., Ferreira, S., Assaad, C. K. Retrieving Classes of Causal Orders with Inconsistent Knowledge Bases. CLeaR 2026
 }
-\visible<3->{
-    \begin{block}{Backdoor Criterion}
-        {\scriptsize
-            A set of variables $\mathbb{Z}$ satisfies the backdoor criterion relative to an ordered pair $(X, Y)$ if:
-            \begin{itemize}
-                \item No node in $\mathbb{Z}$ is a descendant of $X$.
-                \item All directed paths from $X$ to $Y$ are blocked by $\mathbb{Z}$.
-            \end{itemize}
-            If $\mathbb{Z}$ satisfies the backdoor criterion, then the total effect of $X$ on $Y$ can be estimated as:
-            $$ P(Y | do(X)) = \sum_{z} P(Y = y | X = x, Z = z) P(Z = z) $$ 
+
+
+\end{frame}
+
+\begin{frame}{Maximally Consistent Causal Orders}
+    \small
+    From the maximally consistent graph we can derive \textbf{all} maximally consistent causal orders: 
+    \only<1-5>{
+        % \begin{minipage}{0.45\textwidth}
+            \vspace{0.2cm}
+            \begin{figure}
+                \centering
+                \begin{tikzpicture}
+                    \node[draw,  circle] (Y) at (-1, 0) {$Y$};
+                    \node[draw,  circle] (X) at (-2, -4) {$X$};
+                    \node[draw,  circle] (Z) at (0, -4) {$Z$};
+                    \node[draw,  circle] (W) at (0, -2) {$W$};
+                    \node[draw,  circle] (V) at (-2, -2) {$V$};
+                    
+                    \only<1>{
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (W);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Y) -- (V);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (W) -- (Y);
+                    }
+                    \only<2>{
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}, red] (V) -- (W);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}, red] (Y) -- (V);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}, red] (W) -- (Y);
+                    }
+                    \only<3>{
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (W);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}, red] (V) -- (Y);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (W) -- (Y);
+                    }
+                    \only<4>{
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (W);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (Y);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (W) -- (Y);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}, red] (Z) -- (Y);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}, red] (Z) -- (V);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}, red] (Z) -- (W);
+                    }
+                    \only<5>{
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (W);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (Y);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (W) -- (Y);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (Y);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (V);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (W);
+                    }
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (V);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (X);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (W);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (Y);
+                   
+                    \only<1-3>{
+                    \draw[-, thick] (Z) -- (Y);
+                    \draw[-, thick] (Z) -- (V);
+                    \draw[-, thick] (W) -- (Z);
+                    }
+                    
+                    \visible<5>{\node (ord1) at (-1, -5) {$Z \succ X \succ V \succ W \succ Y$};}
+                \end{tikzpicture}
+            \end{figure}
+
+        % \end{minipage}
+        % \hfill
+        % \begin{minipage}{0.45\textwidth}
+            
+        %     \visible<3->{
+        %     \vspace{0.2cm}
+
+        %     \begin{figure}
+        %         \centering
+        %         \begin{tikzpicture}
+        
+        %             \node[draw,  circle] (Y) at (-1, 0) {$Y$};
+        %             \node[draw,  circle] (X) at (-2, -4) {$X$};
+        %             \node[draw,  circle] (Z) at (0, -4) {$Z$};
+        %             \node[draw,  circle] (W) at (0, -2) {$W$};
+        %             \node[draw,  circle] (V) at (-2, -2) {$V$};
+        %             \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (W);
+        %             \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (Y);
+        %             \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (W) -- (Y);
+                    
+        
+        %             \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (V);
+        %             \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (X);
+        %             \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (W);
+        %             \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (Y);
+                
+        %             \draw[-, thick,-{Stealth[length=2mm, width=2mm]},red] (Z) -- (Y);
+        %             \draw[-, thick,-{Stealth[length=2mm, width=2mm]},red] (Z) -- (V);
+        %             \draw[-, thick,-{Stealth[length=2mm, width=2mm]},red] (Z) -- (W);
+                    
+                  
+        %         \end{tikzpicture}
+        %     \end{figure}
+        %     }
+        % \end{minipage}
         }
-    \end{block}
+    \only<6->{
+        % \begin{itemize}
+        %     \item There might be multiple maximally consistent acyclic transformations of the maximally consistent graph.
+        % \end{itemize}
+
+        \begin{minipage}{0.45\textwidth}
+            % {\centering $Y \rightarrow W$} 
+            
+            \begin{figure}
+                \centering
+                \begin{tikzpicture}
+    
+                    \node[draw,  circle] (Y) at (-1, 0) {$Y$};
+                    \node[draw,  circle] (X) at (-2, -4) {$X$};
+                    \node[draw,  circle] (Z) at (0, -4) {$Z$};
+                    \node[draw,  circle] (W) at (0, -2) {$W$};
+                    \node[draw,  circle] (V) at (-2, -2) {$V$};
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (W);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (Y);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (W) -- (Y);
+                    
+    
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (V);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (X);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (W);
+                    \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (Y);
+                
+                    \draw[-, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (Y);
+                    \draw[-, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (V);
+                    \draw[-, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (W);
+    
+                    \node (ord1) at (-1, -5) {$Z \succ X \succ V \succ W \succ Y$}; 
+        
+                \end{tikzpicture}
+            \end{figure}
+            
+        \end{minipage}
+        \hfill
+        \begin{minipage}{0.45\textwidth}
+            % {\centering $V \rightarrow Y$} 
+    
+            \begin{figure}
+                \centering
+                \begin{tikzpicture}
+    
+                
+                        \node[draw,  circle] (Y) at (-1, 0) {$Y$};
+                        \node[draw,  circle] (X) at (-2, -4) {$X$};
+                        \node[draw,  circle] (Z) at (0, -4) {$Z$};
+                        \node[draw,  circle] (W) at (0, -2) {$W$};
+                        \node[draw,  circle] (V) at (-2, -2) {$V$};
+                        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (W);
+                        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Y) -- (V);
+                        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Y) -- (W);
+                        
+    
+                        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (V);
+                        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (X);
+                        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (W);
+                        \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (X) -- (Y);
+                    
+                        \draw[-, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (Y);
+                        \draw[-, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (V);
+                        \draw[-, thick,-{Stealth[length=2mm, width=2mm]}] (Z) -- (W);
+                        \node (ord2) at (-1, -5) {$Z \succ X \succ Y \succ V \succ W$};
+    
+       
+                \end{tikzpicture}
+            \end{figure}
+            
+        \end{minipage}
+    }
+    
+    % % \begin{itemize}
+    % %     \item To find all maximally consistent causal orders we need to convert $\mathcal{S}$ into a DAG.
+    % % \end{itemize}
+    % \visible<2->{
+    %     \begin{block}{Acyclic Tournament}
+    %         An acyclic tournament is a DAG with exactly one directed edge between each two vertices.
+    %     \end{block}
+    % }
+    % \visible<3->{
+    %     \vfill
+    %     {\bf An acyclic tournament provides a graphical representation that fully encodes a unique causal order}.
+    % }
+
+    % \visible<2->{
+    %     \vspace{0.3cm}
+    %     We can find all maximally consistent acyclic tournaments, $\mathcal{T}$, that are \textbf{compatible} with the Semi-Complete PDG $\mathcal{S}$:
+    %     \begin{enumerate}
+    %         \item Find \textbf{all acyclic transformation of maximal consistence} of each the strongly connected component (SCC) in $\mathcal{S}$.
+    %         \item Finding all acyclic orientation of the undirected edges.
+    %     \end{enumerate}
+    % }
+\source{
+\textbf{Baldo}, F., Ferreira, S., Assaad, C. K. Retrieving Classes of Causal Orders with Inconsistent Knowledge Bases. CLeaR 2026
 }
+
 \end{frame}
 
 \begin{frame}{Reasoning with Classes of Acyclic Tournaments}
+
+    The set of predecessors of the treatment is always a valid adjustment set:
+    \vfill 
 
     \begin{minipage}{0.45\textwidth}
         
         \begin{figure}
             \centering
             \begin{tikzpicture}
-                \node[draw, rounded corners, fill=cyan] (Y) at (-4, 0) {$Y$};
-                \node[draw, rounded corners, fill=pink] (X) at (-5, -4) {$X$};
-                \node[draw, rounded corners] (Z) at (-3, -4) {$Z$};
-                \node[draw, rounded corners] (W) at (-3, -2) {$W$};
-                \node[draw, rounded corners] (V) at (-5, -2) {$V$};
+                \node[draw,  circle, fill=cyan] (Y) at (-4, 0) {$Y$};
+                \node[draw,  circle, fill=pink] (X) at (-5, -4) {$X$};
+                \node[draw,  circle] (Z) at (-3, -4) {$Z$};
+                \node[draw,  circle] (W) at (-3, -2) {$W$};
+                \node[draw,  circle] (V) at (-5, -2) {$V$};
                 \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (W);
                 \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (V) -- (Y);
                 \draw[->, thick,-{Stealth[length=2mm, width=2mm]}] (W) -- (Y);
@@ -606,37 +904,62 @@ Can we estimate total effect with a causal order?
             \end{tikzpicture}
         \end{figure}
         
-        \only<2>{
-            \begin{figure}
-                \centering
-                \begin{tikzpicture}
-                    \node (ord) at (-6, 0) {$Z \succ X \succ V \succ W \succ Y$};
-                \end{tikzpicture}
-            \end{figure}
-        }
+      
+        \begin{figure}
+            \centering
+            \begin{tikzpicture}
+                \node (ord) at (-6, 0) {$Z \succ X \succ V \succ W \succ Y$};
+            \end{tikzpicture}
+        \end{figure}
+        
     \end{minipage}
     \hfill
     \begin{minipage}{0.45\textwidth}
         \begin{itemize}
-            \item $P(Y | do(X = x))$.
-            \visible<1->{\item The parent set of $X$ is $\{Z\}$, which satisfies the backdoor criterion.} 
-            \visible<2->{\item The parent set of the treatment in an acyclic tournament is the set of its predecessors.}
+            \visible<2->{\item The parent set of $X$, $\{Z\}$, identifies all potential confounders}
+            \visible<3->{\item \alert{Important Note}: We need only data on treatment, $X$, outcome, $Y$, and the adjustment set, $\{Z\}$} 
         \end{itemize}
     \end{minipage}
 
+\source{\textbf{Baldo}, F., Ferreira, S., Assaad, C. K. Retrieving Classes of Causal Orders with Inconsistent Knowledge Bases. CLeaR 2026
+}
 \end{frame}
 
-\begin{frame}[fragile]{Reasoning with Classes of Acyclic Tournaments}
-
-    Can we estimate the total effect with a class of causal orders?
-    \vspace{0.5cm}
-
+\begin{frame}{Experimental Results - Causal Order Retrieval}
+    \only<1>{
     \begin{itemize}
-        \item For every casual order, if the treatment $X$ is a predecessor of the outcome $Y$ in the order, then we can apply the backoor criterion.
-        \item If the backdoor set is the same for two orders then the total effect of $X$ on $Y$ is the same.
+        \item Tested on $12$ graphs with $3$ to $11$ nodes
+        % \begin{itemize}
+        %     \item $2$ graphs are from the \texttt{bnlearn} library.
+        %     \item $9$ derived from scientific literature in public health and epidemiology.
+        % \end{itemize}
+        \item We compare to other methods for causal discovery, both data and text driven
+        % \item We experimented on an hybrid method orienting edges of the skeleton obtained by PC with the recovered orders.
+        \item $\mathcal{D}_{top}$, the number of parents sorted after children in the estimated orders
     \end{itemize}
+    }
+    \only<2>{
+        \input{tables/table_results.tex}
+        \small
+        $\mathcal{D}_{top}$ ($\downarrow$) of the estimated causal orders with non-linear synthetic data. Best results are highlighted in gray.
+
+    }
+\source{\textbf{Baldo}, F., Ferreira, S., Assaad, C. K. Retrieving Classes of Causal Orders with Inconsistent Knowledge Bases. CLeaR 2026}
 
 \end{frame}
+
+
+% \begin{frame}[fragile]{Reasoning with Classes of Acyclic Tournaments}
+
+%     Can we estimate the total effect with a class of causal orders?
+%     \vspace{0.5cm}
+
+%     \begin{itemize}
+%         \item For every casual order, if the treatment $X$ is a predecessor of the outcome $Y$ in the order, then we can apply the backoor criterion.
+%         \item If the backdoor set is the same for two orders then the total effect of $X$ on $Y$ is the same.
+%     \end{itemize}
+
+% \end{frame}
     
 % \begin{frame}[fragile]{Reasoning with Classes of Acyclic Tournaments}
     
@@ -653,9 +976,9 @@ Can we estimate total effect with a causal order?
                 
 %                 % draw rectangles around adjustment sets
 %                 \visible<3->{
-%                     \draw[draw=red, rounded corners] (-5.4, -0.8) rectangle (-4.9, -1.3);
-%                     \draw[draw=red, rounded corners] (-1.4, -0.8) rectangle (-0.9, -1.3);
-%                     \draw[draw=red, rounded corners] (2.6, -0.8) rectangle (3.9, -1.3);
+%                     \draw[draw=red,  circle] (-5.4, -0.8) rectangle (-4.9, -1.3);
+%                     \draw[draw=red,  circle] (-1.4, -0.8) rectangle (-0.9, -1.3);
+%                     \draw[draw=red,  circle] (2.6, -0.8) rectangle (3.9, -1.3);
 %                 }
 
 %                 \visible<3->{
@@ -699,14 +1022,14 @@ Can we estimate total effect with a causal order?
 %     \centering
 %     \begin{tikzpicture}
 %         \usetikzlibrary{shapes,arrows,fit,calc}
-%         \tikzstyle{box} = [draw, rectangle, rounded corners, thick, node distance=7em, text width=6em, text centered, minimum height=3.5em]
+%         \tikzstyle{box} = [draw, rectangle,  circle, thick, node distance=7em, text width=6em, text centered, minimum height=3.5em]
 %         \tikzstyle{container} = [draw, rectangle, dashed, inner sep=2em]
 %         \tikzstyle{line} = [draw, thick, -latex']
         
-%         \node[draw,rounded corners, align=center] (CM) at (0,0) {\footnotesize Consistency \\ \footnotesize Matrix};
-%         \node[draw,rounded corners, align=center] (SCPDG) at (0, -1.5) {\footnotesize Semi-Complete\\ \footnotesize PDG};
-%         \node[draw,rounded corners, align=center] (CO) at (2, -3) {\footnotesize Maximally Consistent \\ \footnotesize Acyclic Tournament};
-%         \node[draw,rounded corners] (MPDAG) at (-2, -3) {\footnotesize MPDAG};
+%         \node[draw, circle, align=center] (CM) at (0,0) {\footnotesize Consistency \\ \footnotesize Matrix};
+%         \node[draw, circle, align=center] (SCPDG) at (0, -1.5) {\footnotesize Semi-Complete\\ \footnotesize PDG};
+%         \node[draw, circle, align=center] (CO) at (2, -3) {\footnotesize Maximally Consistent \\ \footnotesize Acyclic Tournament};
+%         \node[draw, circle] (MPDAG) at (-2, -3) {\footnotesize MPDAG};
 %         \node (id) at (-2, -4.5) {\footnotesize Identifiable?};
 %         \node (est0) at (-2, -6) {\footnotesize Estimate};
 %         \node (est1) at (2, -6) {\footnotesize Estimate};
@@ -722,3 +1045,23 @@ Can we estimate total effect with a causal order?
 %     \end{figure}
 
 % \end{frame}
+
+\begin{frame}{Summary}
+        \textbf{Limitations}:
+
+        \begin{itemize}
+            \item The computational complexity of the method can increase significantly with larger graphs:
+            \begin{itemize}
+                \item The solution to the Feedback Arc Set problem is NP-hard
+                \item Calculation of the consistency matrix
+            \end{itemize}
+        \end{itemize}
+
+        \textbf{Future Works}:
+
+        \begin{itemize}
+        \item Extension to real-world applications (In Progress) 
+        \item If a collection of documents relevant to a specific domain is available, we can possibly improve consistency of the LLM by using Retrieval-Augmented Generation (RAG)
+        \end{itemize}
+    
+\end{frame}

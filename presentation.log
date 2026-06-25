@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.10.14)  20 JUN 2026 14:51
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.10.14)  25 JUN 2026 11:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -832,35 +832,56 @@ Package caption Info: New subtype `subfigure' on input line 238.
 \c@subfigure=\count392
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count393
+) (/usr/local/texlive/2024/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2021/03/15 v2.8 Span multiple rows of a table
+\multirow@colwidth=\skip77
+\multirow@cntb=\count394
+\multirow@dima=\skip78
+\bigstrutjot=\dimen351
+) (/usr/local/texlive/2024/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2024/02/20 v1.0g Color table columns (DPC)
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/tools/array.sty
+Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen352
+\ar@mcellbox=\box87
+\extrarowheight=\dimen353
+\NC@list=\toks59
+\extratabsurround=\skip79
+\backup@length=\skip80
+\ar@cellbox=\box88
+)
+\everycr=\toks60
+\minrowclearance=\skip81
+\rownum=\count395
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/beamertheme-metropolis/pgfplotsthemetol.sty
 Package: pgfplotsthemetol 2017/01/23 PGFplots colors based on Paul Tol's SRON technical note
 ) (./presentation.aux)
 \openout1 = `presentation.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 175.
-LaTeX Font Info:    ... okay on input line 175.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 175.
-LaTeX Font Info:    ... okay on input line 175.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 175.
-LaTeX Font Info:    ... okay on input line 175.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 175.
-LaTeX Font Info:    ... okay on input line 175.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 175.
-LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 175.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 250.
+LaTeX Font Info:    ... okay on input line 250.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 250.
+LaTeX Font Info:    ... okay on input line 250.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 250.
+LaTeX Font Info:    ... okay on input line 250.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 250.
+LaTeX Font Info:    ... okay on input line 250.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 250.
+LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 250.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/base/ts1cmr.fd
 File: ts1cmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 175.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 175.
-LaTeX Font Info:    ... okay on input line 175.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 175.
-LaTeX Font Info:    ... okay on input line 175.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 175.
-LaTeX Font Info:    ... okay on input line 175.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 175.
-LaTeX Font Info:    ... okay on input line 175.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 175.
-LaTeX Font Info:    ... okay on input line 175.
+LaTeX Font Info:    ... okay on input line 250.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 250.
+LaTeX Font Info:    ... okay on input line 250.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 250.
+LaTeX Font Info:    ... okay on input line 250.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 250.
+LaTeX Font Info:    ... okay on input line 250.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 250.
+LaTeX Font Info:    ... okay on input line 250.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 250.
+LaTeX Font Info:    ... okay on input line 250.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -896,53 +917,53 @@ LaTeX Font Info:    ... okay on input line 175.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring OFF on input line 175.
+Package hyperref Info: Link coloring OFF on input line 250.
 (./presentation.out) (./presentation.out)
 \@outlinefile=\write5
 \openout5 = `presentation.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 175.
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 250.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 175.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 250.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmr/m/n on input line 175.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 175.
+(Font)                  OT1/cmss/m/n --> TU/lmr/m/n on input line 250.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> TU/lmss/b/n on input line 175.
+(Font)                  OT1/cmr/bx/n --> TU/lmss/b/n on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/lmss/b/n on input line 175.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 175.
+(Font)                  OT1/cmr/bx/n --> TU/lmss/b/n on input line 250.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 175.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/m/n on input line 175.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 175.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/m/n on input line 250.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> TU/lmss/m/it on input line 175.
+(Font)                  OT1/cmr/m/it --> TU/lmss/m/it on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> TU/lmss/m/it on input line 175.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 175.
+(Font)                  OT1/cmr/bx/it --> TU/lmss/m/it on input line 250.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 175.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 175.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 250.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  TU/lmss/m/n --> TU/lmss/b/n on input line 175.
+(Font)                  TU/lmss/m/n --> TU/lmss/b/n on input line 250.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  TU/lmss/m/it --> TU/lmss/b/it on input line 175.
+(Font)                  TU/lmss/m/it --> TU/lmss/b/it on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> TU/lmr/b/n on input line 175.
+(Font)                  OT1/cmss/b/n --> TU/lmr/b/n on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  TU/lmss/b/n --> TU/lmss/b/n on input line 175.
+(Font)                  TU/lmss/b/n --> TU/lmss/b/n on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  TU/lmss/m/n --> TU/lmss/b/n on input line 175.
+(Font)                  TU/lmss/m/n --> TU/lmss/b/n on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  TU/lmss/m/it --> TU/lmss/b/it on input line 175.
+(Font)                  TU/lmss/m/it --> TU/lmss/b/it on input line 250.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  TU/lmtt/m/n --> TU/lmtt/b/n on input line 175.
+(Font)                  TU/lmtt/m/n --> TU/lmtt/b/n on input line 250.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/translator/translator-basic-dictionary-English.dict
 Dictionary: translator-basic-dictionary, Language: English 
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/translator/translator-bibliography-dictionary-English.dict
@@ -961,12 +982,45 @@ Package pgfplots notification 'compat/show suggested version=true': you might be
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
 (./presentation.nav)
-Overfull \vbox (13.79993pt too high) detected at line 177
+Overfull \vbox (13.79993pt too high) detected at line 252
  []
 
 [1
 
+] (./src/intro.tex
+Overfull \hbox (107.61119pt too wide) in paragraph at lines 159--159
+[][]  
+ []
+
+
+Overfull \vbox (88.73756pt too high) detected at line 159
+ []
+
+[2
+
 ]
+Overfull \hbox (107.61119pt too wide) in paragraph at lines 159--159
+[][]  
+ []
+
+
+Overfull \vbox (88.73756pt too high) detected at line 159
+ []
+
+[3
+
+]
+Overfull \hbox (107.61119pt too wide) in paragraph at lines 159--159
+[][]  
+ []
+
+
+Overfull \vbox (88.73756pt too high) detected at line 159
+ []
+
+[4
+
+])
 \openout4 = `presentation.vrb'.
 
  (./presentation.vrb
@@ -986,108 +1040,86 @@ LaTeX Font Info:    Font shape `TU/lmss/m/it' in size <5> not available
 (Font)              Font shape `TU/lmss/m/sl' tried instead on input line 5.
 LaTeX Font Info:    Font shape `TU/lmss/m/it' in size <9> not available
 (Font)              Font shape `TU/lmss/m/sl' tried instead on input line 9.
-) [2
+) [5
 
 ] (./src/constrained_DL.tex
-Overfull \hbox (18.78688pt too wide) in paragraph at lines 108--108
+Overfull \hbox (18.78688pt too wide) in paragraph at lines 105--105
  [] 
  []
 
-[3
+[6
 
 ]
-LaTeX Font Info:    Font shape `TU/lmss/m/it' in size <6> not available
-(Font)              Font shape `TU/lmss/m/sl' tried instead on input line 204.
 LaTeX Font Info:    Font shape `TU/lmss/m/it' in size <8> not available
-(Font)              Font shape `TU/lmss/m/sl' tried instead on input line 204.
- [4
-
-] [5
+(Font)              Font shape `TU/lmss/m/sl' tried instead on input line 195.
+LaTeX Font Info:    Font shape `TU/lmss/m/it' in size <6> not available
+(Font)              Font shape `TU/lmss/m/sl' tried instead on input line 195.
+ [7
 
 ])
 \openout4 = `presentation.vrb'.
 
- (./presentation.vrb) [6
+ (./presentation.vrb) [8
 
-] (./src/DL_epidemics.tex [7
+] (./src/DL_epidemics.tex [9
 
 ]
 File: img/italy_up.png Graphic file (type bmp)
 <img/italy_up.png>
 
-Overfull \vbox (13.28998pt too high) detected at line 127
- []
-
-[8
-
-]
-File: img/italy_desc.png Graphic file (type bmp)
-<img/italy_desc.png>
-
-Overfull \vbox (13.28998pt too high) detected at line 127
- []
-
-[9
-
-]
-File: img/marche_up.png Graphic file (type bmp)
-<img/marche_up.png>
-
-Overfull \vbox (13.28998pt too high) detected at line 127
+Overfull \vbox (10.20546pt too high) detected at line 131
  []
 
 [10
 
 ]
-File: img/marche_desc.png Graphic file (type bmp)
-<img/marche_desc.png>
+File: img/italy_desc.png Graphic file (type bmp)
+<img/italy_desc.png>
 
-Overfull \vbox (13.28998pt too high) detected at line 127
+Overfull \vbox (10.20546pt too high) detected at line 131
  []
 
 [11
 
-] [12
+]
+File: img/marche_up.png Graphic file (type bmp)
+<img/marche_up.png>
+
+Overfull \vbox (10.20546pt too high) detected at line 131
+ []
+
+[12
 
 ] [13
+
+] [14
 
 ])
 \openout4 = `presentation.vrb'.
 
- (./presentation.vrb) [14
+ (./presentation.vrb) [15
 
 ] (./src/causal_inference.tex
-File: img/ladder.png Graphic file (type bmp)
-<img/ladder.png>
- [15
-
-]
 File: img/ladder.png Graphic file (type bmp)
 <img/ladder.png>
  [16
 
 ]
-File: img/simpson.jpg Graphic file (type bmp)
-<img/simpson.jpg>
+File: img/ladder.png Graphic file (type bmp)
+<img/ladder.png>
  [17
 
-]
-File: img/simpson.jpg Graphic file (type bmp)
-<img/simpson.jpg>
- [18
-
-]
-File: img/simpson.jpg Graphic file (type bmp)
-<img/simpson.jpg>
- [19
-
-] [20
+] [18
 
 ]
 Overfull \vbox (9.88506pt too high) detected at line 224
  []
 
-[21
+[19
+
+] [20
+
+] [21
 
 ] [22
 
@@ -1101,11 +1133,20 @@ Overfull \vbox (9.88506pt too high) detected at line 224
 
 ] [27
 
-] [28
+]) [28
 
 ] [29
 
-] [30
+] (./src/iperi.tex
+File: img/hop_1.png Graphic file (type bmp)
+<img/hop_1.png>
+File: img/hop_2.png Graphic file (type bmp)
+<img/hop_2.png>
+File: img/lock.png Graphic file (type bmp)
+<img/lock.png>
+File: img/lock.png Graphic file (type bmp)
+<img/lock.png>
+ [30
 
 ]
 File: img/hop_1.png Graphic file (type bmp)
@@ -1140,7 +1181,7 @@ File: img/lock.png Graphic file (type bmp)
 <img/lock.png>
  [33
 
-]) (./src/iperi.tex
+]
 File: img/hop_1.png Graphic file (type bmp)
 <img/hop_1.png>
 File: img/hop_2.png Graphic file (type bmp)
@@ -1154,6 +1195,8 @@ File: img/lock.png Graphic file (type bmp)
 ]
 File: img/hop_1.png Graphic file (type bmp)
 <img/hop_1.png>
+File: img/hammer.png Graphic file (type bmp)
+<img/hammer.png>
 File: img/hop_2.png Graphic file (type bmp)
 <img/hop_2.png>
 File: img/lock.png Graphic file (type bmp)
@@ -1165,6 +1208,8 @@ File: img/lock.png Graphic file (type bmp)
 ]
 File: img/hop_1.png Graphic file (type bmp)
 <img/hop_1.png>
+File: img/hammer.png Graphic file (type bmp)
+<img/hammer.png>
 File: img/hop_2.png Graphic file (type bmp)
 <img/hop_2.png>
 File: img/lock.png Graphic file (type bmp)
@@ -1174,48 +1219,15 @@ File: img/lock.png Graphic file (type bmp)
  [36
 
 ]
-File: img/hop_1.png Graphic file (type bmp)
-<img/hop_1.png>
-File: img/hammer.png Graphic file (type bmp)
-<img/hammer.png>
-File: img/hop_2.png Graphic file (type bmp)
-<img/hop_2.png>
-File: img/lock.png Graphic file (type bmp)
-<img/lock.png>
-File: img/lock.png Graphic file (type bmp)
-<img/lock.png>
+LaTeX Font Info:    Font shape `TU/lmss/m/it' in size <12> not available
+(Font)              Font shape `TU/lmss/m/sl' tried instead on input line 399.
  [37
 
-]
-File: img/hop_1.png Graphic file (type bmp)
-<img/hop_1.png>
-File: img/hammer.png Graphic file (type bmp)
-<img/hammer.png>
-File: img/hop_2.png Graphic file (type bmp)
-<img/hop_2.png>
-File: img/lock.png Graphic file (type bmp)
-<img/lock.png>
-File: img/lock.png Graphic file (type bmp)
-<img/lock.png>
- [38
+] [38
 
-]
-File: img/hop_1.png Graphic file (type bmp)
-<img/hop_1.png>
-File: img/hammer.png Graphic file (type bmp)
-<img/hammer.png>
-File: img/hop_2.png Graphic file (type bmp)
-<img/hop_2.png>
-File: img/lock.png Graphic file (type bmp)
-<img/lock.png>
-File: img/lock.png Graphic file (type bmp)
-<img/lock.png>
- [39
+] [39
 
-]
-LaTeX Font Info:    Font shape `TU/lmss/m/it' in size <12> not available
-(Font)              Font shape `TU/lmss/m/sl' tried instead on input line 285.
- [40
+] [40
 
 ] [41
 
@@ -1229,7 +1241,18 @@ LaTeX Font Info:    Font shape `TU/lmss/m/it' in size <12> not available
 
 ] [46
 
-] [47
+]
+File: img/hop_1.png Graphic file (type bmp)
+<img/hop_1.png>
+File: img/hammer.png Graphic file (type bmp)
+<img/hammer.png>
+File: img/hop_2.png Graphic file (type bmp)
+<img/hop_2.png>
+File: img/lock.png Graphic file (type bmp)
+<img/lock.png>
+File: img/lock.png Graphic file (type bmp)
+<img/lock.png>
+ [47
 
 ]
 File: img/hop_1.png Graphic file (type bmp)
@@ -1258,63 +1281,290 @@ File: img/lock.png Graphic file (type bmp)
 
 ] [55
 
-]
-File: img/hammer.png Graphic file (type bmp)
-<img/hammer.png>
- [56
+] [56
 
 ] [57
 
-]) (./src/mats.tex
-Overfull \hbox (13.69125pt too wide) in paragraph at lines 125--125
-[][] 
- []
-
-
-Overfull \hbox (13.69125pt too wide) in paragraph at lines 125--125
-[][][]
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 125--125
-
- []
-
-[58
+] [58
 
 ]
-Overfull \hbox (13.69125pt too wide) in paragraph at lines 125--125
-[][] 
- []
-
-
-Overfull \hbox (13.69125pt too wide) in paragraph at lines 125--125
-[][][]
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 125--125
-
- []
-
-[59
+File: img/hammer.png Graphic file (type bmp)
+<img/hammer.png>
+ [59
 
 ]
-Overfull \hbox (13.69125pt too wide) in paragraph at lines 125--125
-[][] 
- []
+File: img/comparison_ucpdag_cpdag.png Graphic file (type bmp)
+<img/comparison_ucpdag_cpdag.png>
 
-
-Overfull \hbox (13.69125pt too wide) in paragraph at lines 125--125
-[][][]
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 125--125
-
+Overfull \hbox (30.72852pt too wide) in paragraph at lines 1027--1027
+ [] 
  []
 
 [60
 
+] [61
+
+]) [62
+
+] (./src/mats.tex [63
+
+] [64
+
 ]
-Overfull \hbox (13.69125pt too 
+
+Package fontspec Warning: \addfontfeature(s) ignored on line 64; it cannot be
+(fontspec)                used with a font that wasn't selected by a fontspec
+(fontspec)                command.
+(fontspec)                 
+(fontspec)                 The current font is "\TU/lmss/m/it/5 ".
+(fontspec)                  The requested feature is "Numbers={Monospaced}". 
+
+[65
+
+]
+
+Package fontspec Warning: \addfontfeature(s) ignored on line 64; it cannot be
+(fontspec)                used with a font that wasn't selected by a fontspec
+(fontspec)                command.
+(fontspec)                 
+(fontspec)                 The current font is "\TU/lmss/m/it/5 ".
+(fontspec)                  The requested feature is "Numbers={Monospaced}". 
+
+[66
+
+] [67
+
+] [68
+
+] [69
+
+] [70
+
+] [71
+
+] [72
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb) [73
+
+] (./presentation.vrb) [74
+
+] (./presentation.vrb) [75
+
+] (./presentation.vrb) [76
+
+] (./presentation.vrb) [77
+
+] (./presentation.vrb) [78
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb) [79
+
+] (./presentation.vrb) [80
+
+] (./presentation.vrb) [81
+
+] [82
+
+] [83
+
+] [84
+
+] [85
+
+] [86
+
+] [87
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.code.tex
+File: tikzlibraryshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.symbols.code.tex
+File: tikzlibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.symbols.code.tex
+File: pgflibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.arrows.code.tex
+File: tikzlibraryshapes.arrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.arrows.code.tex
+File: pgflibraryshapes.arrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.callouts.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.callouts.code.tex)) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.multipart.code.tex
+File: tikzlibraryshapes.multipart.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.multipart.code.tex
+File: pgflibraryshapes.multipart.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodepartlowerbox=\box89
+\pgfnodeparttwobox=\box90
+\pgfnodepartthreebox=\box91
+\pgfnodepartfourbox=\box92
+\pgfnodeparttwentybox=\box93
+\pgfnodepartnineteenbox=\box94
+\pgfnodeparteighteenbox=\box95
+\pgfnodepartseventeenbox=\box96
+\pgfnodepartsixteenbox=\box97
+\pgfnodepartfifteenbox=\box98
+\pgfnodepartfourteenbox=\box99
+\pgfnodepartthirteenbox=\box100
+\pgfnodeparttwelvebox=\box101
+\pgfnodepartelevenbox=\box102
+\pgfnodeparttenbox=\box103
+\pgfnodepartninebox=\box104
+\pgfnodeparteightbox=\box105
+\pgfnodepartsevenbox=\box106
+\pgfnodepartsixbox=\box107
+\pgfnodepartfivebox=\box108
+))) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryarrows.code.tex
+File: tikzlibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.code.tex
+File: pgflibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\arrowsize=\dimen354
+)))
+Overfull \vbox (0.43362pt too high) detected at line 677
+ []
+
+[88
+
+]
+Overfull \vbox (2.65442pt too high) detected at line 874
+ []
+
+[89
+
+]
+Overfull \vbox (2.65442pt too high) detected at line 874
+ []
+
+[90
+
+]
+Overfull \vbox (2.65442pt too high) detected at line 874
+ []
+
+[91
+
+]
+Overfull \vbox (2.65442pt too high) detected at line 874
+ []
+
+[92
+
+]
+Overfull \vbox (2.65442pt too high) detected at line 874
+ []
+
+[93
+
+] [94
+
+] [95
+
+] [96
+
+] [97
+
+] [98
+
+] (./tables/table_results.tex
+
+Package fontspec Warning: \addfontfeature(s) ignored on line 24; it cannot be
+(fontspec)                used with a font that wasn't selected by a fontspec
+(fontspec)                command.
+(fontspec)                 
+(fontspec)                 The current font is "\TU/lmss/m/n/8 ".
+(fontspec)                  The requested feature is "Numbers={Monospaced}". 
+
+) [99
+
+] [100
+
+])
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb) [101
+
+] (./src/next.tex
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb)
+Overfull \vbox (11.01836pt too high) detected at line 33
+ []
+
+[102
+
+] (./presentation.vrb)
+Overfull \vbox (11.01836pt too high) detected at line 33
+ []
+
+[103
+
+] (./presentation.vrb)
+Overfull \vbox (11.01836pt too high) detected at line 33
+ []
+
+[104
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb) [105
+
+] (./presentation.vrb) [106
+
+] (./presentation.vrb) [107
+
+] (./presentation.vrb) [108
+
+] (./presentation.vrb) [109
+
+] (./presentation.vrb) [110
+
+]
+\openout4 = `presentation.vrb'.
+
+ (./presentation.vrb) [111
+
+] (./presentation.vrb) [112
+
+] (./presentation.vrb) [113
+
+])
+File: img/dj.jpeg Graphic file (type bmp)
+<img/dj.jpeg>
+ [114
+
+]
+\tf@nav=\write6
+\openout6 = `presentation.nav'.
+
+\tf@toc=\write7
+\openout7 = `presentation.toc'.
+
+\tf@snm=\write8
+\openout8 = `presentation.snm'.
+
+ (./presentation.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-02-20>
+ ***********
+Package rerunfilecheck Info: File `presentation.out' has not changed.
+(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
+ ) 
+Here is how much of TeX's memory you used:
+ 45048 strings out of 474773
+ 1110273 string characters out of 5757723
+ 1957839 words of memory out of 5000000
+ 66252 multiletter control sequences out of 15000+600000
+ 567487 words of font info for 103 fonts, out of 8000000 for 9000
+ 1348 hyphenation exceptions out of 8191
+ 128i,17n,139p,1955b,1992s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on presentation.xdv (114 pages, 1954140 bytes).
